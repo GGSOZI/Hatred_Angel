@@ -1,16 +1,11 @@
 -- Hatred Angel moveset (Yuji base) | M1 combo = DGM1_1/2/3/FINAL (1-3 keep your legs walking), 4 ability tools = absolusionSlash, dashies, NewShoot, Slash,
 -- Q dash, F block (Yuji block anim), run/walk/jump/fall/land, mobile buttons
 --
----------------------------------------------------------------------
--- PARTE A: animacoes novas
----------------------------------------------------------------------
 local ANIMS = {}
 
 local function fist(t) return { t = t, id = "rbxassetid://4571259077", vol = 2, speed = 1.1 } end
 local function water(t, speed) return { t = t, id = "rbxassetid://5639243489", vol = 0.5, speed = speed or 0.9 } end
 
--- ===== HATRED ANGEL MOVES (M1 combo + 4 abilities) =====
--- M1 #1 = DGM1_1 (legs keep walking)
 ANIMS.Punch1 = {
 	length = 0.6175,
 	loop = false,
@@ -40,7 +35,6 @@ ANIMS.Punch1 = {
 	},
 }
 
--- M1 #2 = DGM1_2 (legs keep walking)
 ANIMS.Punch2 = {
 	length = 0.5661,
 	loop = false,
@@ -68,7 +62,6 @@ ANIMS.Punch2 = {
 	},
 }
 
--- M1 #3 = DGM1_3 (legs keep walking)
 ANIMS.Punch3 = {
 	length = 0.7172,
 	loop = false,
@@ -101,7 +94,6 @@ ANIMS.Punch3 = {
 	},
 }
 
--- M1 #4 = DGM1_FINAL (full body, legs move)
 ANIMS.Punch4 = {
 	length = 1.1515,
 	loop = false,
@@ -146,7 +138,6 @@ ANIMS.Punch4 = {
 	},
 }
 
--- ABILITY absolusionSlash
 ANIMS.HatAbsolusionSlash = {
 	length = 1.2987,
 	loop = false,
@@ -195,7 +186,6 @@ ANIMS.HatAbsolusionSlash = {
 	},
 }
 
--- ABILITY dashies
 ANIMS.HatDashies = {
 	length = 2.8305,
 	loop = false,
@@ -290,7 +280,6 @@ ANIMS.HatDashies = {
 	},
 }
 
--- ABILITY Crystal shot (GunShot, 2.5s, the shot is at 1.53s)
 ANIMS.HatCrystalShot = {
 	length = 2.5,
 	loop = false,
@@ -343,7 +332,6 @@ ANIMS.HatCrystalShot = {
 	},
 }
 
--- ABILITY Crystal charge (BugFlight, 1.26s)
 ANIMS.HatCrystalCharge = {
 	length = 1.2553,
 	loop = false,
@@ -375,8 +363,6 @@ ANIMS.HatCrystalCharge = {
 	},
 }
 
--- ===== HATRED ANGEL MOVEMENT (replaces Yuji run / side walks / back walk) =====
--- sprint
 ANIMS.Run = {
 	length = 2.6649,
 	loop = true,
@@ -1041,7 +1027,6 @@ ANIMS.Run = {
 	},
 }
 
--- backward walk
 ANIMS.WalkBack = {
 	length = 1.3325,
 	loop = true,
@@ -1386,7 +1371,6 @@ ANIMS.WalkBack = {
 	},
 }
 
--- leftside walk
 ANIMS.WalkLeft = {
 	length = 1.3325,
 	loop = true,
@@ -1731,7 +1715,6 @@ ANIMS.WalkLeft = {
 	},
 }
 
--- rightside walk
 ANIMS.WalkRight = {
 	length = 1.3325,
 	loop = true,
@@ -2076,8 +2059,6 @@ ANIMS.WalkRight = {
 	},
 }
 
-
--- WALK (3o paste) - anda devagar (analogico leve no mobile ou segurando Ctrl no PC)
 ANIMS.Walk = {
 	length = 0.6667,
 	loop = true,
@@ -2263,7 +2244,6 @@ ANIMS.Walk = {
 	},
 }
 
--- AIR (4o paste) - tecla 3 / botao 3 enquanto esta no ar
 ANIMS.AirSkill = {
 	length = 0.5,
 	loop = false,
@@ -2706,7 +2686,6 @@ ANIMS.AirSkill = {
 	},
 }
 
--- BLACK FLASH (5o paste) - botao X (mobile) / tecla R
 ANIMS.BlackFlash = {
 	length = 2.75,
 	loop = false,
@@ -4675,7 +4654,6 @@ ANIMS.BlackFlash = {
 	},
 }
 
--- PARKOUR 1-4 (6o ao 9o paste) - tocam em ordem quando voce anda ate um obstaculo baixo
 ANIMS.Parkour1 = {
 	length = 0.3667,
 	loop = false,
@@ -4984,7 +4962,6 @@ ANIMS.Parkour4 = {
 	},
 }
 
--- HIT 1-4 (anims que o NPC faz quando leva o soco 1-4)
 ANIMS.NpcHit1 = {
 	length = 0.3,
 	loop = false,
@@ -5121,7 +5098,6 @@ ANIMS.NpcHit4 = {
 	},
 }
 
--- DASH LATERAL (D / joystick pra direita = DashRight, A / esquerda = DashLeft)
 ANIMS.DashRight = {
 	length = 0.4833,
 	loop = false,
@@ -5597,7 +5573,6 @@ ANIMS.DashLeft = {
 	},
 }
 
--- DASH PRA TRAS (S / analogico pra baixo)
 ANIMS.DashBack = {
 	length = 0.2,
 	loop = false,
@@ -5860,7 +5835,6 @@ ANIMS.DashBack = {
 	},
 }
 
--- BLOCK (botao liga/desliga, fica em loop)
 ANIMS.Block = {
 	length = 0.1,
 	loop = true,
@@ -5879,9 +5853,6 @@ ANIMS.Block = {
 	},
 }
 
-
-
--- BLOCK HIT (reacao ao apanhar bloqueando)
 ANIMS.BlockHit1 = {
 	length = 0.3,
 	loop = false,
@@ -5980,7 +5951,6 @@ ANIMS.BlockHit2 = {
 	},
 }
 
--- MANJI KICK (tool): ManjiStance = 1o paste (espera o contra-ataque), ManjiCounter = 2o paste (a partir da pose de espera)
 ANIMS.ManjiStance = {
 	length = 1.0545,
 	loop = false,
@@ -6407,7 +6377,6 @@ ANIMS.ManjiCounter = {
 	},
 }
 
--- PAREDE: pulo duplo encostado na parede (2o paste = parede da direita, 3o paste = esquerda, com som)
 ANIMS.WallRight = {
 	length = 0.4,
 	loop = false,
@@ -6624,7 +6593,6 @@ ANIMS.WallLeft = {
 	},
 }
 
--- ROLL (cair de lugar alto), CLIMB (escalar), CRUSHING BLOW (tool)
 ANIMS.Roll = {
 	length = 0.4,
 	loop = false,
@@ -9172,12 +9140,6 @@ ANIMS.CrushingBlow = {
 	},
 }
 
----------------------------------------------------------------------
--- CURSED STRIKES (tool): 2 anims do logger
---   CursedIdle    = sem alvo (1o paste)
---   CursedStrikes = com alvo: dash curto + agarra + 7 golpes (2o paste)
--- Os 23 primeiros frames sao iguais nos dois pastes, entao ficam num prefixo so.
----------------------------------------------------------------------
 do
 	local I = CFrame.new()
 	local C = CFrame.new
@@ -9214,7 +9176,6 @@ do
 		F(0.0333, C(0.6657,0.011,0.5421,0.1847,-0.8794,-0.4388,0.9455,0.0371,0.3236,-0.2683,-0.4746,0.8383), C(-0.961,-0.6999,0.3573,-0.792,0.5981,0.1227,-0.0368,-0.2474,0.9682,0.6095,0.7623,0.218), C(0.0202,0.3617,0.0203,0.956,-0.1364,-0.2598,0.2142,0.9296,0.2999,0.2006,-0.3424,0.9179), C(-0.2197,0.3584,0.1787,0.9392,-0.1191,0.322,-0.0024,0.9355,0.3532,-0.3433,-0.3325,0.8784), C(0,0,0,0.8869,0.4619,-0.0017,-0.4619,0.8869,0.0068,0.0046,-0.0053,1), C(0.0413,-0.0527,-0.4734,0.8792,-0.4044,0.2518,0.4257,0.9042,-0.0345,-0.2137,0.1375,0.9672)),
 	}
 
-	-- 1o paste: o que vem depois do prefixo
 	local IDLE_TAIL = {
 		F(0.0333, C(0.9054,0.1154,0.8251,0.4695,-0.4391,-0.766,0.8683,0.0722,0.4908,-0.1602,-0.8956,0.4151), C(-1.1251,-0.7011,0.5882,-0.8605,0.5071,0.0484,0,-0.095,0.9955,0.5094,0.8566,0.0818), C(0.2054,0.0471,0.1436,0.9969,-0.0755,0.0223,0.0595,0.9085,0.4136,-0.0515,-0.411,0.9102), C(-0.3296,0.5376,0.268,0.8733,-0.1434,0.4656,-0.1048,0.878,0.467,-0.4757,-0.4567,0.7517), C(0,0,0,0.5462,0.8367,-0.0399,-0.8344,0.5392,-0.1142,-0.0741,0.0957,0.9926), C(0.0431,-0.055,-0.5245,0.3964,-0.9056,0.1507,0.8935,0.4183,0.1634,-0.211,0.0699,0.975)),
 		F(0.0667, C(0.6392,0.1847,0.4201,0.4695,-0.3653,-0.8038,0.8683,0.0259,0.4954,-0.1602,-0.9305,0.3293), C(-1.1251,-0.7011,0.5882,-0.8605,0.5071,0.0484,0,-0.095,0.9955,0.5094,0.8566,0.0818), C(0.4417,0.119,0.1051,0.9923,0.1217,0.0223,-0.12,0.9025,0.4136,0.0302,-0.413,0.9102), C(-0.3296,0.5376,0.268,0.8556,0.1528,0.4947,-0.3258,0.9014,0.2852,-0.4023,-0.4052,0.821), C(0,0,0,0.5462,0.8367,-0.0399,-0.8344,0.5392,-0.1142,-0.0741,0.0957,0.9926), C(0.0431,-0.055,-0.6869,0.3065,-0.9252,0.2239,0.9137,0.3519,0.2033,-0.2669,0.1423,0.9532)),
@@ -9222,7 +9183,6 @@ do
 		F(0.4709, C(0.5726,0.202,0.3189,0.4696,-0.3463,-0.8122,0.8683,0.0142,0.4959,-0.1602,-0.938,0.3073), C(-1.1251,-0.7011,0.5882,-0.8605,0.5071,0.0484,0,-0.095,0.9955,0.5094,0.8566,0.0818), C(0.5007,0.137,0.0955,0.9851,0.1706,0.0223,-0.1644,0.8955,0.4136,0.0506,-0.4111,0.9102), C(-0.3296,0.5376,0.268,0.8403,0.226,0.4927,-0.3801,0.8936,0.2385,-0.3864,-0.3877,0.8368), C(0,0,0,0.5462,0.8367,-0.0399,-0.8344,0.5392,-0.1142,-0.0741,0.0957,0.9926), C(0.0431,-0.055,-0.7275,0.2831,-0.9282,0.2413,0.9174,0.3354,0.214,-0.2796,0.1608,0.9466)),
 	}
 
-	-- 2o paste: o que vem depois do prefixo (49 frames)
 	local STRIKE_TAIL = {
 		F(0.0355, C(0.9167,0.0824,0.8571,0.4194,-0.4539,-0.7862,0.8919,0.0447,0.45,-0.1691,-0.8899,0.4236), C(-1.0955,-0.7009,0.5465,-0.849,0.525,0.0606,-0.0052,-0.1231,0.9924,0.5284,0.8422,0.1073), C(0.1236,0.0891,0.1292,0.9917,-0.1253,-0.0292,0.1266,0.9096,0.3957,-0.023,-0.3961,0.9179), C(-0.3098,0.5053,0.2519,0.8817,-0.1972,0.4286,-0.0394,0.8745,0.4834,-0.4702,-0.4431,0.7633), C(0,0,0,0.5364,0.8432,-0.0368,-0.842,0.5316,-0.0919,-0.058,0.0803,0.9951), C(0.0428,-0.0546,-0.482,0.4256,-0.8908,0.1589,0.884,0.4468,0.1373,-0.1933,0.0821,0.9777)),
 		F(0.006, C(0.9719,0.0981,0.9264,0.4695,-0.4569,-0.7555,0.8683,0.0838,0.489,-0.1602,-0.8856,0.4361), C(-1.1251,-0.7011,0.5882,-0.8605,0.5071,0.0484,0,-0.095,0.9955,0.5094,0.8566,0.0818), C(0.1463,0.0291,0.1532,0.9919,-0.1246,0.0223,0.1043,0.9045,0.4136,-0.0717,-0.4079,0.9102), C(-0.3296,0.5376,0.268,0.8668,-0.2161,0.4493,-0.0502,0.8587,0.5099,-0.4961,-0.4646,0.7335), C(0,0,0,0.5462,0.8367,-0.0399,-0.8344,0.5392,-0.1142,-0.0741,0.0957,0.9926), C(0.0431,-0.055,-0.4839,0.4178,-0.8989,0.1317,0.8871,0.435,0.1542,-0.1959,0.0524,0.9792)),
@@ -9282,7 +9242,6 @@ do
 		return t
 	end
 
-	-- efeitos (mesmo formato do logger; objetos transparentes/flash "obj" ficaram de fora)
 	local NS, NSK, CS_, CSK = NumberSequence.new, NumberSequenceKeypoint.new, ColorSequence.new, ColorSequenceKeypoint.new
 	local WHITE = CS_({ CSK(0, Color3.new(1, 1, 1)), CSK(1, Color3.new(1, 1, 1)) })
 	local RED = CS_({ CSK(0, Color3.new(1, 0, 0)), CSK(1, Color3.new(1, 0, 0)) })
@@ -9415,15 +9374,6 @@ do
 		frames = joinFrames(STRIKE_TAIL),
 	}
 end
-
----------------------------------------------------------------------
--- PARTE A2: COLA AQUI (do seu script antigo) os blocos:
---   ANIMS.Dash = { ... }
---   ANIMS.Jump = { ... }
---   ANIMS.Fall = { ... }
---   ANIMS.Land = { ... }
--- (NAO cola ANIMS.Punch1..Punch4 antigos, senao sobrescreve os novos)
----------------------------------------------------------------------
 
 ANIMS.Dash = {
 	length = 1.5,
@@ -10350,20 +10300,12 @@ ANIMS.Land = {
 	},
 }
 
----------------------------------------------------------------------
--- PARTE A3: Dash / Jump / Fall / Land PADRAO
--- (so valem se voce NAO colou os seus na PARTE A2 - os seus tem prioridade)
--- campos opcionais por anim: blendIn / blendOut (segundos) = suavidade de entrar/sair
----------------------------------------------------------------------
 local rad = math.rad
--- fwd = graus pra frente (negativo = pra tras), out = graus pra fora
 local function RS(fwd, out) return CFrame.Angles(0, 0, rad(fwd or 0)) * CFrame.Angles(rad(-(out or 0)), 0, 0) end
 local function LS(fwd, out) return CFrame.Angles(0, 0, rad(-(fwd or 0))) * CFrame.Angles(rad(-(out or 0)), 0, 0) end
 local function RH(fwd, out) return CFrame.Angles(0, 0, rad(fwd or 0)) * CFrame.Angles(rad(-(out or 0)), 0, 0) end
 local function LH(fwd, out) return CFrame.Angles(0, 0, rad(-(fwd or 0))) * CFrame.Angles(rad(-(out or 0)), 0, 0) end
--- lean = inclina pra frente, yaw = gira, down = abaixa o corpo (studs)
 local function TORSO(lean, yaw, down) return CFrame.new(0, 0, -(down or 0)) * CFrame.Angles(rad(lean or 0), 0, rad(yaw or 0)) end
--- tilt positivo = olha pra baixo
 local function HEAD(tilt, yaw) return CFrame.Angles(rad(tilt or 0), 0, rad(yaw or 0)) end
 local function F(dt, rs, ls, rh, lh, root, neck)
 	return { dt = dt, j = {
@@ -10373,7 +10315,6 @@ local function F(dt, rs, ls, rh, lh, root, neck)
 	} }
 end
 
--- DASH: se encolhe, joga o corpo pra frente com os bracos pra tras
 ANIMS.Dash = ANIMS.Dash or {
 	length = 0.3, loop = false, blendIn = 0.08, blendOut = 0.3,
 	frames = {
@@ -10384,7 +10325,6 @@ ANIMS.Dash = ANIMS.Dash or {
 	},
 }
 
--- JUMP: bracos sobem, pernas encolhem (depois vira Fall sozinho)
 ANIMS.Jump = ANIMS.Jump or {
 	length = 0.27, loop = false, blendIn = 0.06, blendOut = 0.2,
 	frames = {
@@ -10394,7 +10334,6 @@ ANIMS.Jump = ANIMS.Jump or {
 	},
 }
 
--- FALL: loop no ar, bracos pra cima balancando
 ANIMS.Fall = ANIMS.Fall or {
 	length = 0.7, loop = true, blendIn = 0.15, blendOut = 0.2,
 	frames = {
@@ -10404,7 +10343,6 @@ ANIMS.Fall = ANIMS.Fall or {
 	},
 }
 
--- LAND: agacha amortecendo e levanta devagar
 ANIMS.Land = ANIMS.Land or {
 	length = 0.32, loop = false, blendIn = 0.05, blendOut = 0.25,
 	frames = {
@@ -10414,10 +10352,6 @@ ANIMS.Land = ANIMS.Land or {
 	},
 }
 
-
----------------------------------------------------------------------
--- PARTE B: logica
----------------------------------------------------------------------
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -10454,7 +10388,6 @@ local CONFIG = {
 	ComboWindow = 1.5,       -- segundos pra apertar M1 de novo e continuar o combo (senao volta pro soco 1)
 	ComboEndCooldown = 1,    -- cooldown depois do soco 4
 	DashCooldown = 1.5,      -- cooldown do dash (Q / botao DASH)
-	-- variantes no ar
 	CrushAirForward = 26,    -- Crushing Blow no ar: studs que vai pra frente ate a 1a batida
 	CrushAirSlam1 = 0.385,   -- segundo da anim da 1a batida (impacto)
 	CrushAirSlam2 = 0.51,    -- 2a batida
@@ -10483,7 +10416,6 @@ local CONFIG = {
 	RunAnim = true,          -- animacao de andar/correr
 	Effects = true,          -- particulas/trails dos moves (dash, move do ar)
 	WalkMaxRatio = 0.25,     -- ate 25% da sua velocidade maxima = Walk; acima disso = Run
-	-- dano em NPCs (nunca em jogadores): M1, M1 do dash, M1 no ar (3o soco) e Black Flash
 	Damage = true,
 	NpcDamageMult = 1,       -- multiplicador de dano nos NPCs (1 = normal, 2 = dobro, 0.5 = metade; 100 = mata em 1 hit)
 	DamageValues = { M1 = 10, DashM1 = 18, AirM1 = 25, BlackFlash = 100, Manji = 40, Crush = 30, CursedHit = 10, Rush = 60 },
@@ -10505,7 +10437,6 @@ local CONFIG = {
 	CameraShake = 1,         -- tremida ao correr / impactos (0 = sem tremida)
 	RagdollTime = 3,         -- segundos que o NPC fica em ragdoll (4o soco / M1 do ar); se morrer fica no chao
 	OwnershipTrick = true,   -- puxa o network ownership dos NPCs (SimulationRadius) pro dano/kill replicar
-	-- parkour: andar ate um obstaculo baixo (meio corpo) toca as anims Parkour1-4 em ordem
 	Vault = true,
 	VaultMinHeight = 1.3,    -- altura minima do obstaculo (studs)
 	VaultMaxHeight = 4.0,    -- altura maxima no chao (4 = ate o torso)
@@ -10516,10 +10447,8 @@ local CONFIG = {
 	VaultCooldown = 0.5,     -- espera depois de cada pulo
 	VaultSpeed = 1,          -- velocidade das anims de parkour (1 = original 0.35s; menor = mais lento)
 
-	-- botoes mobile (so aparecem em R6): tamanho e distancia minima do botao de pulo
 	ButtonSize = 70,
 	ButtonJumpGap = 70,
-	-- extras
 	SimRadius = 200,         -- SimulationRadius ao usar dash / M1 / M1 do ar / Black Flash / block
 	BlockSpeedMult = 0.5,    -- bloqueando = perde 50% da velocidade
 	BackwardSpeedMult = 1, -- andando de costas (olhando pra frente) = perde 15% e toca Walk
@@ -10528,7 +10457,6 @@ local CONFIG = {
 	DashHitCone = -0.3,      -- cone do M1 do dash (-1 = ao redor)
 	KnockUnanchored = true,  -- golpes tambem empurram partes soltas (unanchored)
 
-	-- PvP entre 2 jogadores com este script (relay via Firebase Realtime Database). Sem dano: so efeitos.
 	Pvp = true,
 	PvpUrl = "https://jjs-multiplayer-default-rtdb.firebaseio.com", -- URL do seu Firebase Realtime Database, sem / no final
 	PvpRoom = "DuaKNoIsTheGoatBetterThanDiddy",  -- mesmo codigo nos 2 (so letras e numeros, 4-32)
@@ -10540,7 +10468,6 @@ local CONFIG = {
 	PvpDebug = false,        -- true = mostra notificacoes dos eventos do PvP (pra descobrir o que falha)
 	PvpSend = 0.08,          -- junta os eventos e manda no maximo 1 requisicao a cada X s (menos lag)
 
-	-- Cursed Strikes (tool): sem alvo toca a anim parada; com alvo (NPC ou jogador) faz dash curto, agarra e bate
 	CursedCooldown = 7.5,
 	CursedRange = 20,        -- distancia pra achar o alvo
 	AimCone = 0.75,          -- Crushing Blow / Cursed Strikes / Rush only pick targets in front of you (1 = dead ahead). They no longer go to the nearest one by themselves
@@ -10557,7 +10484,6 @@ local CONFIG = {
 	CursedAdvanceStop = 0.4, -- com alvo: para de avancar X s antes de soltar
 	DashM1Lead = 0.12,       -- dash M1: o soco sai nos ultimos X segundos do dash
 
-	-- HUD (desligado por padrao, ligue quando for usar): feito a partir dos 2 arquivos que voce mandou
 	UltBar = false,           -- barra de ultimate (genv.YujiUlt.onActivate = function() ... end pra ligar numa ult)
 	UltPos = UDim2.new(0, 378, 0, 344), -- posicao da barra (a mesma que voce copiou)
 	UltName = "King of Curses",
@@ -10573,13 +10499,11 @@ local CONFIG = {
 	UltKey = Enum.KeyCode.G,
 	PvpKnockTime = 1.5,      -- segundos que voce fica caido (queda segura)
 
-	-- barra de ult: so sobe quando o golpe ACERTA (nao quando voce usa)
 	CursedUltMin = 1.2,       -- cada pancada do Cursed Strikes que acerta da entre Min e Max %
 	CursedUltMax = 1.6,
 	BlackFlashUltGain = 10,  -- no momento do Black Flash (hit)
 	ManjiUltGain = 3,        -- so quando o Manji Kick chuta (contra-ataque)
 	FugaDamagePct = 0.7,     -- Open(fuga) tira 70% da vida maxima do NPC
-	-- Rush (tool da ult)
 	RushCooldown = 7.5,
 	RushRange = 40,          -- distancia pra achar NPC / jogador
 	RushMissDash = 28,       -- sem alvo: studs que avanca
@@ -10607,7 +10531,6 @@ local function track(conn)
 	return conn
 end
 
--- ULT (2 anims do logger): UltActivate = ao ativar (2o paste), Fuga = tool Open(fuga) (3o paste)
 do
 	ANIMS.UltActivate = {
 		length = 2.25, loop = false, blendIn = 0.06, blendOut = 0.3,
@@ -12302,8 +12225,6 @@ do
 	}
 end
 
--- RUSH (tool da ult): 3 pastes do logger. Rush = o rush todo (2o paste), RushMiss = sem alvo (1o paste),
--- NpcRush = anim de quem apanha do rush (4o paste)
 do
 	local C = CFrame.new
 	local function F(dt, rs, ls, rh, lh, nk, rj)
@@ -12431,7 +12352,6 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 	local WHITE = ColorSequence.new(Color3.new(1, 1, 1))
 	local FADE = NS({ K(0, 0), K(1, 1) })
 
-	-- emissor com os padroes do logger; so passa o que muda
 	local function PE(t, name, enabled, emit, dur, mount, p)
 		local d = {
 			Rate = 20, Lifetime = NumberRange.new(0.5, 0.5), Speed = NumberRange.new(0, 0), Size = NS(1),
@@ -12478,7 +12398,6 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 		Size = NS({ K(0, 5), K(1, 0) }), Transparency = NS(0), LightEmission = emission, LightInfluence = 0,
 		Orientation = Enum.ParticleOrientation.VelocityParallel, Brightness = bright } end
 
-	-- efeitos do impacto no chao (a ultima pancada): o codigo do Rush dispara na hora que bate
 	local groundRingP = {}
 	for k, v in pairs(ringP) do groundRingP[k] = v end
 	groundRingP.Size = NS({ K(0, 0), K(0.0322, 6.36, 3.48), K(0.1302, 12.04, 3.78), K(0.3742, 15.3, 3.48), K(0.6482, 17.2, 2.78), K(1, 17.78, 2.76) })
@@ -12518,7 +12437,6 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 			Color = ColorSequence.new(Color3.new(0.333, 1, 1)), LightEmission = 1, LightInfluence = 0,
 			Orientation = Enum.ParticleOrientation.FacingCamera, Brightness = 5 }),
 	}
-	-- faisca de golpe (usada em cada pancada no alvo)
 	local hitFx = PE(0, "Hit", false, 15, 0.65, ROOT, {
 		Texture = "rbxassetid://8303971558", Lifetime = NumberRange.new(0.15, 0.15), Size = NS({ K(0, 0), K(1, 8) }),
 		Rotation = NumberRange.new(0, 360), LightInfluence = 0, EmissionDirection = Enum.NormalId.Top,
@@ -12547,9 +12465,7 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 		PE(0.5, "Dash", false, 1, 1, { part = nil, cf = CFrame.new(2.39, -1.6017, -0.0099, 0.9623, -0.2578, 0.0872, 0.2588, 0.9659, 0, -0.0842, 0.0226, 0.9962) }, dashTex(0.06, 6)),
 		SFX(0.65621, "Water", 5639243489, 0.5, 1, 0.53156),
 		SFX(0.89057, "Water", 5639243489, 0.5, 0.9, 0.59063),
-		-- chute (1.10-1.50)
 		SFX(1.15, "Hit4", 8595975458, 1, 1.1, 0.34619),
-		-- corrida (1.51-2.00)
 		{ t = 1.55, kind = "vfx", class = "Trail", name = "Trail", enabled = true, dur = 0.45,
 			mount = TORSO, att0 = { part = "Torso", cf = CFrame.new(0.5, 0, 0) }, att1 = { part = "Torso", cf = CFrame.new(-0.5, 0, 0) },
 			props = { { "Texture", "" }, { "TextureMode", Enum.TextureMode.Stretch }, { "Color", WHITE }, { "Transparency", FADE },
@@ -12559,13 +12475,11 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 		PE(1.56, "Wind1", true, 0, 0.45, TORSO, windP(1, 1)),
 		SFX(1.75, "RushHit", 3763467977, 1, 1.2, 3),
 		SFX(1.88371, "Water", 5639243489, 0.5, 0.9, 0.59063),
-		-- chute pra cima (2.01-2.55)
 		SFX(2.1, "Hit1", 8595975878, 1, 1, 3),
 		SFX(2.3, "RushBreak", 4086172909, 2, 0.9, 3),
 		PE(2.36617, "Ring", false, 10, 1, GROUND, groundRingP),
 		SFX(2.36731, "GroundImpact", 7093763783, 1, 1.25, 3),
 		SFX(2.5, "Impact1", 9118617342, 1, 1, 0.86402),
-		-- slam (3.01-3.90)
 		SFX(3.01764, "Hit2", 9118614717, 1, 1.25, 3),
 		SFX(3.02757, "RushLaunch", 9114362943, 2, 1, 3),
 		SFX(3.32201, "Impact2", 9118615862, 1, 1, 3),
@@ -12588,8 +12502,6 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 	ANIMS.RushMiss = { length = 1.01, loop = false, blendIn = 0.06, blendOut = 0.3, fx = missFx, frames = missFrames }
 	ANIMS.NpcRush = { length = 1.35, loop = false, blendIn = 0.04, blendOut = 0.2, frames = npcFrames }
 
-	-- ---------- VARIANTES NO AR (pastes do logger) ----------
-	-- CrushingBlowAir: Crushing Blow usado no ar (vai pra frente e desce batendo)
 	ANIMS.CrushingBlowAir = {
 		length = 0.9618, loop = false, blendIn = 0.05, blendOut = 0.3,
 		fx = {
@@ -13598,8 +13510,6 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 	} },
 },
 	}
-	-- CursedAir: Cursed Strikes usado no ar. Em loop (FallAnim): carrega (0-0.12), mergulha (0.12+) ate achar o chao;
-	-- impactFx roda quando bate no chao (os efeitos de 0.80 da anim)
 	ANIMS.CursedAir = {
 		length = 0.8, loop = true, blendIn = 0.05, blendOut = 0.3,
 		fx = {
@@ -14074,7 +13984,6 @@ F(0.1317, C(0.2484,-0.037,0.3587,0.492,-0.8687,-0.0579,0.1519,0.0202,0.9882,-0.8
 	} },
 },
 	}
-	-- Cursed Strikes usa as particulas do dash (fumaca) no comeco do avanco
 	do
 		local dashFx = {}
 		for _, e in ipairs((ANIMS.Dash and ANIMS.Dash.fx) or {}) do
@@ -14117,7 +14026,6 @@ do
 	} }
 end
 
--- ===== GOJO ANIMATIONS (to SEE other players using the Gojo moveset) =====
 ANIMS.GojoBlueMax = {
 	length = 1.7333, loop = false, blendIn = 0.06, blendOut = 0.3,
 	fx = {
@@ -24756,7 +24664,6 @@ ANIMS.GojoUlt = {
 	} },
 	},
 }
--- ===== end Gojo animations =====
 
 for _, anim in pairs(ANIMS) do
 	local times, joints, t = {}, {}, 0
@@ -24793,9 +24700,6 @@ state.castOnEquip = function(tool, fn) -- v2: tap the tool (mobile) / press its 
 end
 state.savedAnimator = setmetatable({}, { __mode = "k" }) -- humanoid -> Animator original
 
--- registro de CanCollide: quando 2 efeitos (Crush / Rush / Fuga) pegam o mesmo personagem ao mesmo tempo,
--- o 2o lia "false" como valor original e o personagem ficava sem colisao pra sempre (caia no chao).
--- Agora o valor original e guardado UMA vez e so volta quando o ultimo efeito solta.
 do
 	local reg = setmetatable({}, { __mode = "k" })
 	local released = setmetatable({}, { __mode = "k" })
@@ -24844,7 +24748,6 @@ local DASH_ANIMS = { Dash = true, DashLeft = true, DashRight = true, DashBack = 
 local airborne = false
 local stateConn = nil
 
--- hit-stop: segura a pose da anim por alguns centesimos quando o golpe ACERTA (da peso ao soco)
 state.hitStop = function(sec)
 	local cur = current
 	if cur and cur.layer == "action" then
@@ -24854,11 +24757,10 @@ end
 
 local function notify(text, dur)
 	pcall(function()
-		StarterGui:SetCore("SendNotification", { Title = "Yuji", Text = text, Duration = dur or 3 })
+		StarterGui:SetCore("SendNotification", { Title = "Hatred Angel", Text = text, Duration = dur or 3 })
 	end)
 end
 
--- this script only works on R6: stop right away if you execute it on R15
 do
 	local c0 = lp.Character
 	local h0 = c0 and c0:FindFirstChildOfClass("Humanoid")
@@ -24868,7 +24770,6 @@ do
 	end
 end
 
--- o corpo pode nao ter HumanoidRootPart (reanimate etc): usa Torso/UpperTorso/Head/qualquer parte
 local BODY_NAMES = { "HumanoidRootPart", "Torso", "UpperTorso", "LowerTorso", "Head" }
 local function bodyOf(char)
 	if not char then return nil end
@@ -24947,7 +24848,6 @@ local function startDash(root, dirOverride, faceDir)
 	end)
 end
 
--- volta suave pra pose normal: motor -> { from, t, dur }
 local fades = {}
 local function fadeToRest(motor, dur)
 	local ok, from = pcall(function() return motor.Transform end)
@@ -24968,7 +24868,6 @@ track(RunService.Heartbeat:Connect(function(dt)
 	end
 end))
 
--- devolve Animator, Animate e poses ao normal (de uma vez, so depois do fade)
 local restoreBase
 local function releaseBase(cur, dur)
 	for _, motor in pairs(cur.motors) do
@@ -25004,8 +24903,6 @@ function restoreBase(cur)
 	end
 end
 
--- tira o Animator ORIGINAL (o que replica pros outros) sem destruir: depois volta o mesmo objeto.
--- Antes ele era destruido e recriado so no seu cliente -> o idle/walk (Animate ou idle custom) parava de replicar.
 local function removeAnimator(cur)
 	local animator = cur.hum:FindFirstChildOfClass("Animator")
 	if animator then
@@ -25018,7 +24915,6 @@ local function removeAnimator(cur)
 	end
 end
 
--- natural = terminou sozinha (chama onDone e deixa ela passar o estado base pra proxima)
 local function endCurrent(natural)
 	local cur = current
 	if not cur then return end
@@ -25032,12 +24928,10 @@ local function endCurrent(natural)
 		pcall(cur.onDone)
 	end
 	if donor == cur then
-		-- ninguem assumiu: volta pra pose normal suavemente (donor continua valido durante o fade)
 		releaseBase(cur, cur.anim.blendOut or CONFIG.BlendOut)
 	end
 end
 
--- aplica a pose; nos primeiros instantes mistura da pose anterior pra nova
 local function applyPose(cur, jointName, motor, cf)
 	local from = cur.blendFrom and cur.blendFrom[jointName]
 	if from then
@@ -25311,7 +25205,6 @@ local function spawnFx(e, char, root)
 	end
 end
 
--- sons: lista {t,id,vol,speed}; scale = velocidade da anim (anims com walkScaled)
 function playSfxList(cur, root, list, scale)
 	if not CONFIG.Sounds or not list then return end
 	for _, s in ipairs(list) do
@@ -25331,7 +25224,6 @@ function playSfxList(cur, root, list, scale)
 	end
 end
 
--- sons (sfx, loopSfx) e efeitos completos (anim.fx, formato do logger)
 local function playSfx(cur, root)
 	local anim = cur.anim
 	local speed = anim.speed or 1
@@ -25481,6 +25373,40 @@ do -- editable FX lists: M1 swings, M1 impacts and the 4 crystal phases (Ability
 		snd(0, "Crystal slash", "rbxassetid://110086889584801", 1, 1.3, 2.2),
 		burst("Crystal hit", 18, 3, 0.3, 22, Color3.fromRGB(255, 90, 200)),
 	} }
+	local function blood(t, name, emit, size, life, speed)
+		local e = burst(name, emit, size, life, speed, Color3.fromRGB(190, 0, 20))
+		e.t = t
+		for _, pr in ipairs(e.props) do
+			if pr[1] == "LightEmission" then pr[2] = 0.15 end
+		end
+		e.props[#e.props + 1] = { "Acceleration", Vector3.new(0, -70, 0) }
+		return e
+	end
+	ANIMS.CrystalMerge = { fx = {
+		snd(0, "Crystal merge", "rbxassetid://85164048354891", 2, 1.7, 1.2),
+		burst("Crystal merge flash", 36, 5, 0.5, 14, Color3.new(1, 1, 1)),
+	} }
+	ANIMS.CrystalBlood = { fx = {
+		snd(0, "Blood splat", "rbxassetid://5639243489", 2, 0.7, 1.2),
+		blood(0, "Blood splatter", 70, 1.5, 1.1, 48),
+		blood(0.1, "Blood splatter 2", 50, 1.1, 1.3, 30),
+		blood(0.2, "Blood mist", 40, 3.2, 0.8, 16),
+	} }
+	ANIMS.CrystalDashStart = { fx = {
+		snd(0, "Dash crystal gather", "rbxassetid://85164048354891", 1, 1.4, 0.6),
+		burst("Dash crystal gather", 8, 1.2, 0.4, 3, Color3.fromRGB(190, 120, 255)),
+	} }
+	ANIMS.CrystalDashLaunch = { fx = {
+		snd(0, "Dash crystal launch", "rbxassetid://72207603154132", 1, 1.3, 1.5),
+		burst("Dash crystal launch", 12, 2, 0.3, 14, Color3.new(1, 1, 1)),
+	} }
+	ANIMS.CrystalDashAttack = { fx = {
+		snd(0, "Dash crystal slash", "rbxassetid://110086889584801", 1, 1.5, 1.5),
+		burst("Dash crystal hit", 12, 2.4, 0.3, 18, Color3.fromRGB(255, 90, 200)),
+	} }
+	ANIMS.CrystalDashReturn = { fx = {
+		snd(0, "Dash crystal return", "rbxassetid://82405804083158", 0.6, 1.4, 1.5),
+	} }
 	ANIMS.CrystalStrike = { fx = {
 		snd(0, "Crystal M1 strike", "rbxassetid://110086889584801", 1, 1.5, 2.2),
 		burst("Crystal strike burst", 14, 2.2, 0.3, 16, Color3.new(1, 1, 1)),
@@ -25489,7 +25415,6 @@ do -- editable FX lists: M1 swings, M1 impacts and the 4 crystal phases (Ability
 		snd(0, "Crystal return", "rbxassetid://82405804083158", 1, 1.2, 2.2),
 	} }
 
-	-- plays one of those lists on a part (NPC hit, or one of the crystals)
 	state.fxAt = function(listName, model, part, mountName, withSound)
 		local a = ANIMS[listName]
 		if not (a and a.fx and part) then return end
@@ -25516,8 +25441,6 @@ do -- editable FX lists: M1 swings, M1 impacts and the 4 crystal phases (Ability
 	end
 end
 do
--- ===== R15: as anims foram gravadas em R6. Cada junta R6 vira a junta R15 equivalente e a rotacao e
--- convertida (os Motor6D do R6 tem C0/C1 rotacionados, os do R15 nao): Transform15 = R * Transform6 * R^-1
 local R15_NAME = { RightShoulder = "Right Shoulder", LeftShoulder = "Left Shoulder", RightHip = "Right Hip", LeftHip = "Left Hip", Neck = "Neck", Root = "RootJoint" }
 local R15_ROT = {
 	["Right Shoulder"] = CFrame.new(0, 0, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0),
@@ -25548,7 +25471,6 @@ local function r15Proxy(motor, r6name)
 	r15Proxies[motor] = p
 	return p
 end
--- junta -> motor (R6) ou proxy (R15), pelo nome R6 da anim
 state.collectMotors = function(model, want, into)
 	into = into or {}
 	local r15 = model:FindFirstChild("UpperTorso") ~= nil
@@ -25572,8 +25494,6 @@ end
 local PVP = {} -- ganchos do PvP (preenchido no fim do script)
 state.PVP = PVP
 
--- layers: "action" (soco/dash) > "air" (pulo/queda/pouso) > "move" (correr)
--- uma layer mais forte interrompe a mais fraca, o contrario nao acontece
 local function play(name, onDone, layer)
 	layer = layer or "action"
 	local anim = ANIMS[name]
@@ -25589,7 +25509,6 @@ local function play(name, onDone, layer)
 	if count == 0 then return false end
 	if PVP.anim then pcall(PVP.anim, name) end
 
-	-- pega o estado base da animacao anterior pra nao reativar o Animate entre transicoes
 	local inherited = nil
 	if current then
 		inherited = current
@@ -25606,8 +25525,6 @@ local function play(name, onDone, layer)
 		restoreBase(inherited)
 		inherited = nil
 	end
-	-- juntas da anim anterior que a nova nao usa: voltam suave pra pose normal
-	-- (ficam na lista de motors da nova anim pra serem restauradas no fim)
 	local fadeTime = anim.blendIn or CONFIG.BlendIn
 	if inherited then
 		for jointName, m in pairs(inherited.motors) do
@@ -25617,7 +25534,6 @@ local function play(name, onDone, layer)
 			end
 		end
 	end
-	-- pose atual de cada junta = ponto de partida da mistura
 	local blendFrom = {}
 	for jointName, m in pairs(motors) do
 		if anim.joints[jointName] then
@@ -25687,13 +25603,6 @@ local function refreshAir()
 	end
 end
 
--- M1: soco 1 -> 2 -> 3 -> 4. Apertou de novo dentro de ComboWindow (2s) = proximo soco.
--- Passou o tempo sem apertar = volta pro soco 1.
--- DANO EM NPCs
--- Acerta so NPCs (modelos com Humanoid que NAO sao jogadores) na frente de voce, no momento do golpe.
--- "Ownership trick": sobe o SimulationRadius pra ganhar o network ownership das partes do NPC;
--- sendo o dono da fisica, o knockback e o estado Dead do Humanoid replicam pro servidor.
--- (a vida do NPC e controlada aqui: damos o dano numa vida virtual e matamos quando zera)
 local HIT_DEF = {
 	Punch1 = { t = 0.25, kind = "M1" },
 	Punch2 = { t = 0.22, kind = "M1" },
@@ -25728,7 +25637,6 @@ local function ownsPart(part)
 	return true -- executor sem isnetworkowner: assume que sim
 end
 
--- camera: segue a cabeca (balanco das anims) + tremida leve ao correr / impactos
 local camKick = 0
 local function kickCamera(a)
 	camKick = math.max(camKick, a * CONFIG.CameraShake)
@@ -25743,18 +25651,15 @@ do
 			if not char then return end
 			local head = char:FindFirstChild("Head")
 			if not head then return end
-			-- onde a cabeca esta em relacao a onde ela ficaria sem animacao
 			local delta = head.Position - (root.Position + Vector3.new(0, 1.5, 0))
 			local off = Vector3.zero -- no head sway: the camera stays steady while you move
 			if off.Magnitude > 2.5 then off = off.Unit * 2.5 end
-			-- balanco de andar/correr
 			local vel = root.AssemblyLinearVelocity
 			local ratio = math.clamp(Vector3.new(vel.X, 0, vel.Z).Magnitude / math.max(hum.WalkSpeed, 1), 0, 1.5)
 			if false and hum.FloorMaterial ~= Enum.Material.Air and ratio > 0.1 then
 				local ph = os.clock() * (7 + 5 * ratio)
 				off += Vector3.new(math.cos(ph * 0.5) * 0.09, math.abs(math.sin(ph)) * 0.14 - 0.07, 0) * ratio * CONFIG.CameraShake
 			end
-			-- tremida de impacto
 			if camKick > 0.01 then
 				off += Vector3.new(camRng:NextNumber(-1, 1), camRng:NextNumber(-1, 1), camRng:NextNumber(-1, 1)) * camKick * 0.3
 				camKick = camKick * math.max(1 - dt * 9, 0)
@@ -25767,7 +25672,6 @@ do
 	end
 end
 
--- sons de impacto no NPC
 local HIT_SFX = {
 	Hit3 = { id = "rbxassetid://8595975878", vol = 1, speed = 0.8, dur = 0.93 },   -- socos 1, 2 e 3
 	Hit4 = { id = "rbxassetid://8595975458", vol = 1, speed = 1.1, dur = 0.35 },   -- soco 4 e M1 do ar
@@ -25791,8 +25695,6 @@ local function playSoundAt(part, s)
 	Debris:AddItem(snd, s.dur + 0.5)
 end
 
--- BLOCK: sobrepoe so bracos/cabeca/torso em cima da anim de andar (pernas continuam andando)
--- e reage quando voce apanha bloqueando (BlockHit1/2 + VFX + sons Block1-3)
 local BLOCK_SFX = {
 	{ id = "rbxassetid://4306994267", vol = 1, speed = 1.02, dur = 0.27 },  -- Block1
 	{ id = "rbxassetid://4306994664", vol = 1, speed = 0.97, dur = 0.38 },  -- Block2
@@ -25878,7 +25780,6 @@ ovApply = function()
 	end
 end
 
--- LEGS LAYER: anims with keepLegs (M1 1-3) only move arms / torso / head. The legs keep your run / walk (or stand idle) underneath.
 do
 	local legMotors, legChar, legT, legLast = nil, nil, 0, os.clock()
 	local baseOv = ovApply
@@ -25916,8 +25817,45 @@ do
 	end
 end
 
--- reaplica o block em varios pontos do frame (nada sobrescreve os bracos nem por 1 frame)
 track(RunService.Heartbeat:Connect(function() ovApply() end))
+do -- glitchy idle: only the head twitches
+	local rng = Random.new()
+	local g = { untilAt = 0, nextAt = 0 }
+	local applied, motors, motorsFor = {}, {}, nil
+	local function jitter(a)
+		return CFrame.Angles(rng:NextNumber(-a, a), rng:NextNumber(-a, a), rng:NextNumber(-a, a))
+	end
+	track(RunService.RenderStepped:Connect(function()
+		for m, r in pairs(applied) do -- an animation that did not rewrite the joint gets its pose back
+			if m.Parent and m.Transform == r.post then m.Transform = r.pre end
+			applied[m] = nil
+		end
+		local char = lp.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if not (hum and hum.Health > 0 and current and current.name == "WalkBack" and current.layer == "move"
+			and hum.MoveDirection.Magnitude < 0.1) then
+			g.untilAt = 0
+			return
+		end
+		if motorsFor ~= char then
+			motorsFor, motors = char, {}
+			for _, d in ipairs(char:GetDescendants()) do
+				if d:IsA("Motor6D") then motors[d.Name] = d end
+			end
+		end
+		local now = os.clock()
+		if now >= g.untilAt and now >= g.nextAt then
+			g.untilAt = now + 0.1
+			g.nextAt = g.untilAt + rng:NextNumber(2, 4)
+		end
+		if now >= g.untilAt then return end
+		local m = motors["Neck"]
+		if not m or not m.Parent then return end
+		local pre = m.Transform
+		m.Transform = pre * CFrame.new(rng:NextNumber(-0.15, 0.15), rng:NextNumber(-0.15, 0.15), rng:NextNumber(-0.15, 0.15)) * jitter(0.8)
+		applied[m] = { pre = pre, post = m.Transform }
+	end))
+end
 track(RunService.Stepped:Connect(function() ovApply() end))
 
 pcall(function() RunService:UnbindFromRenderStep("YujiOverlay") end)
@@ -25936,13 +25874,11 @@ RunService:BindToRenderStep("YujiOverlay", Enum.RenderPriority.Last.Value, funct
 		ovMotors = state.collectMotors(char, want)
 		ovLastHp = hum.Health
 	end
-	-- bloqueando: perde 75% da velocidade + simulation radius
 	do
 		local mult = (overlay.blocking and CONFIG.BlockSpeedMult or 1) * (speedState.backWalk and CONFIG.BackwardSpeedMult or 1)
 		if os.clock() < speedState.frozenUntil then mult = 0 end
 		local cur = hum.WalkSpeed
 		if speedState.applied and math.abs(cur - speedState.applied) > 0.01 then
-			-- outro script (ou respawn) mudou o WalkSpeed: esse valor vira a nova base
 			speedState.base = cur
 			speedState.applied = nil
 		end
@@ -25955,13 +25891,11 @@ RunService:BindToRenderStep("YujiOverlay", Enum.RenderPriority.Last.Value, funct
 			if speedState.applied and speedState.base then hum.WalkSpeed = speedState.base end
 			speedState.applied = nil
 			speedState.base = nil
-			-- never slower than CONFIG.MoveSpeed (0 = leave the game's speed alone)
 			local ms = CONFIG.MoveSpeed or 0
 			if hum.WalkSpeed > 0 and hum.WalkSpeed < ms then hum.WalkSpeed = ms end
 		end
 	end
 	if overlay.blocking then boostFor(1) end
-	-- apanhou (vida caiu) enquanto bloqueando
 	if overlay.blocking and ovLastHp and hum.Health < ovLastHp - 0.01 then
 		triggerBlockHit(root)
 	end
@@ -25987,7 +25921,6 @@ RunService:BindToRenderStep("YujiOverlay", Enum.RenderPriority.Last.Value, funct
 	ovApply()
 end)
 
--- anim de "levou soco" no NPC (so NPCs R6; so voce ve, igual o resto do script)
 local npcAnimToken = setmetatable({}, { __mode = "k" })
 local npcAnimator = setmetatable({}, { __mode = "k" })
 
@@ -26059,7 +25992,6 @@ local function playNpcAnim(model, name, onDone)
 	end)
 end
 
--- para a anim que esta rodando num corpo (usado quando outro jogador para de andar / bloquear)
 state.stopAnim = function(model)
 	npcAnimToken[model] = (npcAnimToken[model] or 0) + 1
 	local all = { ["Right Shoulder"] = true, ["Left Shoulder"] = true, ["Right Hip"] = true, ["Left Hip"] = true, ["Neck"] = true, ["RootJoint"] = true }
@@ -26071,7 +26003,6 @@ state.stopAnim = function(model)
 	npcAnimator[model] = nil
 end
 
--- ragdoll: troca os Motor6D por BallSocketConstraint (as partes soltam; com o ownership a fisica replica)
 local ragdolled = setmetatable({}, { __mode = "k" })
 
 local function ragdollNpc(model, hum, mroot, push, permanent, manual)
@@ -26127,7 +26058,6 @@ local function ragdollNpc(model, hum, mroot, push, permanent, manual)
 	task.delay(CONFIG.RagdollTime, restore)
 end
 
--- pedrinhas da mesma cor do chao
 local function groundColor(r)
 	local inst = r.Instance
 	if inst and inst:IsA("Terrain") then
@@ -26139,8 +26069,6 @@ local function groundColor(r)
 	return Color3.fromRGB(125, 115, 100), Enum.Material.Pebble
 end
 
--- ===== EFEITOS DE CHAO v2 =====
--- poeira (cor do chao), onda de choque, pedras voando, cratera em camadas e rachaduras que "correm" pra fora
 state.gfx = {}
 do
 	local TweenService = game:GetService("TweenService")
@@ -26152,7 +26080,6 @@ do
 		return NumberSequence.new(k)
 	end
 
-	-- base do chao no ponto do impacto (Y = normal da superficie)
 	function G.base(r)
 		local n = r.Normal
 		if n.Magnitude < 0.5 then n = Vector3.new(0, 1, 0) end
@@ -26163,7 +26090,6 @@ do
 		return CFrame.fromMatrix(r.Position, right, n, right:Cross(n))
 	end
 
-	-- ponto do chao NA FRENTE do personagem (efeitos de chao das variantes no ar nascem aqui)
 	function G.groundPoint(char, root)
 		local params = RaycastParams.new()
 		params.FilterType = Enum.RaycastFilterType.Exclude
@@ -26234,7 +26160,6 @@ do
 			p.Transparency = tr
 			return p
 		end
-		-- flash do impacto
 		local f = solid(Enum.PartType.Ball, Enum.Material.Neon, Color3.new(1, 1, 1), 0.3)
 		f.Size = Vector3.new(1.5, 1.5, 1.5) * s
 		f.CFrame = base * CFrame.new(0, 0.6, 0)
@@ -26242,7 +26167,6 @@ do
 		TweenService:Create(f, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 			{ Size = Vector3.new(9, 9, 9) * s, Transparency = 1 }):Play()
 		Debris:AddItem(f, 0.5)
-		-- anel de blocos que corre pra fora e sobe (onda de choque de verdade, nao um disco chapado)
 		local n = math.max(10, math.floor(22 * s + 0.5))
 		local off = rng:NextNumber(0, math.pi * 2)
 		for i = 1, n do
@@ -26304,7 +26228,6 @@ local function groundBurst(r, scale)
 	end
 end
 
--- chao quebrado v4: so pedacos de chao de verdade (sem ancora, com fisica) que sobem, ficam flutuando e caem
 local function breakGround(r, scale)
 	scale = scale or 1
 	if CONFIG.GroundFx == false then return end
@@ -26369,7 +26292,6 @@ local function breakGround(r, scale)
 	end
 end
 
--- M1 do ar: NPC sobe um tiquinho e e jogado no chao, pedrinhas voam
 local function slamNpc(model, hum, mroot, push, dead)
 	ragdollNpc(model, hum, mroot, Vector3.new(push.X * 4, 24, push.Z * 4), dead)
 	task.delay(0.14, function()
@@ -26436,14 +26358,12 @@ local function damageNpc(model, hum, mroot, root, dmg, kind, punchIdx)
 	push = Vector3.new(push.X, 0, push.Z)
 	push = push.Magnitude > 0.01 and push.Unit or root.CFrame.LookVector
 
-	-- som do impacto: socos 1-3 = Hit3, soco 4 e M1 do ar = Hit4
 	if kind == "AirM1" or punchIdx == 4 then
 		state.fxAt("ImpactHeavy", model, mroot)
 	elseif punchIdx then
 		state.fxAt("ImpactLight", model, mroot)
 	end
 
-	-- anim de hit (Hit1-4) e ragdoll (soco 4 depois da anim, M1 do ar na hora)
 	local function doRagdoll()
 		ragdollNpc(model, hum, mroot,
 			push * CONFIG.Knockback * 1.2 + Vector3.new(0, CONFIG.Knockback * 0.5, 0), dead)
@@ -26453,7 +26373,6 @@ local function damageNpc(model, hum, mroot, root, dmg, kind, punchIdx)
 	end
 	if kind == "AirM1" then slamNpc(model, hum, mroot, push, dead) end
 	if kind ~= "AirM1" and kind ~= "BlackFlash" then
-		-- M1 normal: mesmo efeito de impacto do M1 do ar (pedrinhas da cor do chao), menor
 		task.delay(0.1, function()
 			if not mroot.Parent then return end
 			local params = RaycastParams.new()
@@ -26471,7 +26390,7 @@ local function damageNpc(model, hum, mroot, root, dmg, kind, punchIdx)
 			boostSimulation()
 			task.wait()
 		end
-		if kind ~= "AirM1" then
+		if kind ~= "AirM1" and kind ~= "Timeline" then
 			pcall(function()
 				mroot.AssemblyLinearVelocity = push * CONFIG.Knockback + Vector3.new(0, CONFIG.Knockback * 0.35, 0)
 			end)
@@ -26484,7 +26403,6 @@ local function damageNpc(model, hum, mroot, root, dmg, kind, punchIdx)
 	end)
 end
 
--- dano direto em NPC (usa a vida virtual igual aos socos) + tremida de camera longa
 state.hurtNpc = function(model, hum, mroot, dmg)
 	if dmg then dmg = dmg * (CONFIG.NpcDamageMult or 1) end -- damage multiplier for NPCs
 	if not hum or not hum.Parent or not dmg or dmg <= 0 then return false end
@@ -26519,7 +26437,6 @@ state.shake = function(amount, dur)
 	end)
 end
 
--- empurra partes soltas (unanchored) na frente do golpe
 local function pushLooseParts(root, range, cone, flatLook)
 	if not CONFIG.KnockUnanchored then return end
 	local params = OverlapParams.new()
@@ -26605,7 +26522,541 @@ state.hitAt = function(pos, root, dmg, idx, radius, seen, noSend) -- NPC damage 
 	end
 end
 
+do -- NPC effects per ability (edited in the NPC tab)
+	local function ev(t, action, power, dur, range, cone)
+		return { t = t, action = action, power = power, dur = dur, range = range, cone = cone }
+	end
+	state.npcKeys = { "M1 #1", "M1 #2", "M1 #3", "M1 #4", "absolusionSlash", "dashies", "Crystal shot", "Crystal charge" }
+	state.npcActions = { "hit", "push", "pull", "launch", "slam", "float", "carry", "spin", "stun", "freeze", "ragdoll",
+		"gather", "shrink", "kill", "sweep", "crystals", "limbs", "limb", "scatter", "grab", "blood" }
+	state.dashNames = { charging = "CrystalDashStart", launch = "CrystalDashLaunch", attack = "CrystalDashAttack", back = "CrystalDashReturn", noFlash = true }
+	state.npcDefaults = {
+		["M1 #1"] = { ev(0.25, "hit", 10, 0, 7, 0.2), ev(0.27, "push", 14, 0.2, 7, 0.2) },
+		["M1 #2"] = { ev(0.22, "hit", 10, 0, 7, 0.2), ev(0.24, "push", 14, 0.2, 7, 0.2) },
+		["M1 #3"] = { ev(0.3, "hit", 10, 0, 7, 0.2), ev(0.32, "push", 18, 0.25, 7, 0.2) },
+		["M1 #4"] = { ev(0.5, "hit", 15, 0, 9, 0), ev(0.52, "push", 65, 0.35, 9, 0), ev(0.6, "ragdoll", 0, 2, 25, 0), ev(0.5, "limb", 0, 0.45, 14, 0) },
+		["absolusionSlash"] = {
+			ev(0.3, "gather", 5, 1.25, 22, -1), ev(0.55, "hit", 8, 0, 22, -1), ev(0.9, "hit", 8, 0, 22, -1),
+			ev(1.0, "shrink", 0.05, 0.45, 22, -1), ev(1.1, "hit", 8, 0, 22, -1), ev(1.5, "kill", 0, 0, 22, -1),
+		},
+		["dashies"] = {
+			ev(0.25, "sweep", 25, 0.45, 7, 0.2), ev(0.25, "crystals", 14, 0.28, 22, -1),
+			ev(0.55, "limb", 0, 0.6, 22, -1), ev(0.83, "limb", 0, 0.6, 22, -1), ev(1.11, "limb", 0, 0.6, 22, -1),
+		},
+		["Crystal shot"] = {
+			ev(1.56, "hit", 40, 0, 150, 0.96), ev(1.58, "push", 120, 0.6, 150, 0.96), ev(1.62, "ragdoll", 0, 2.5, 150, 0.9), ev(1.6, "limb", 0, 0.3, 150, 0.96),
+		},
+		["Crystal charge"] = {
+			ev(0.62, "stun", 0, 2.1, 30, 0.3), ev(0.79, "hit", 12, 0, 30, 0.3), ev(0.8, "limb", 0, 1.8, 30, 0.3),
+			ev(0.82, "float", 3, 1.15, 30, 0.3), ev(1.13, "hit", 12, 0, 32, 0.3), ev(1.14, "limb", 0, 1.45, 32, 0.3),
+			ev(1.47, "hit", 12, 0, 32, 0.3), ev(1.48, "limb", 0, 1.1, 32, 0.3), ev(1.81, "hit", 30, 0, 34, 0.3),
+			ev(1.82, "limb", 0, 0.8, 34, 0.3), ev(1.98, "grab", 0, 0.75, 34, 0.3), ev(2.6, "blood", 0, 0, 40, -1),
+			ev(2.64, "kill", 0, 0, 40, -1),
+		},
+	}
+	local function copyList(list)
+		local o = {}
+		for i, e in ipairs(list or {}) do o[i] = table.clone(e) end
+		return o
+	end
+	state.npcCopy = copyList
+	state.npcProfiles = {}
+	local EMBED_NPC = {["M1 #1"] = {
+		{ t = 0.25, action = "hit", power = 10, dur = 0, range = 7, cone = 0.2 },
+		{ t = 0.27, action = "push", power = 14, dur = 0.2, range = 7, cone = 0.2 },
+	},
+	["M1 #2"] = {
+		{ t = 0.22, action = "hit", power = 10, dur = 0, range = 7, cone = 0.2 },
+		{ t = 0.24, action = "push", power = 14, dur = 0.2, range = 7, cone = 0.2 },
+	},
+	["M1 #3"] = {
+		{ t = 0.3, action = "hit", power = 10, dur = 0, range = 7, cone = 0.2 },
+		{ t = 0.32, action = "push", power = 18, dur = 0.25, range = 7, cone = 0.2 },
+	},
+	["M1 #4"] = {
+		{ t = 0.5, action = "hit", power = 15, dur = 0, range = 9, cone = 0 },
+		{ t = 0.52, action = "push", power = 65, dur = 0.35, range = 9, cone = 0 },
+		{ t = 0.5, action = "limb", power = 0, dur = 0.45, range = 14, cone = 0 },
+		{ t = 0.6, action = "ragdoll", power = 0, dur = 2, range = 25, cone = 0 },
+	},
+	["absolusionSlash"] = {
+		{ t = 0.3, action = "gather", power = 5, dur = 1.25, range = 22, cone = -1 },
+		{ t = 0.55, action = "hit", power = 8, dur = 0, range = 22, cone = -1 },
+		{ t = 0.9, action = "hit", power = 8, dur = 0, range = 22, cone = -1 },
+		{ t = 1, action = "shrink", power = 0.05, dur = 0.45, range = 22, cone = -1 },
+		{ t = 1.1, action = "hit", power = 8, dur = 0, range = 22, cone = -1 },
+		{ t = 1.5, action = "kill", power = 0, dur = 0, range = 22, cone = -1 },
+	},
+	["dashies"] = {
+		{ t = 0.25, action = "sweep", power = 25, dur = 0.45, range = 7, cone = 0.2 },
+		{ t = 0.25, action = "crystals", power = 14, dur = 0.28, range = 22, cone = -1 },
+		{ t = 0.55, action = "limb", power = 0, dur = 0.6, range = 22, cone = -1 },
+		{ t = 0.83, action = "limb", power = 0, dur = 0.6, range = 22, cone = -1 },
+		{ t = 1.11, action = "limb", power = 0, dur = 0.6, range = 22, cone = -1 },
+	},
+	["Crystal shot"] = {
+		{ t = 1.56, action = "hit", power = 40, dur = 0, range = 150, cone = 0.96 },
+		{ t = 1.58, action = "push", power = 120, dur = 0.6, range = 150, cone = 0.96 },
+		{ t = 1.6, action = "limb", power = 0, dur = 0.3, range = 150, cone = 0.96 },
+		{ t = 1.62, action = "ragdoll", power = 0, dur = 2.5, range = 150, cone = 0.9 },
+	},
+	["Crystal charge"] = {
+		{ t = 0.62, action = "stun", power = 0, dur = 1.4, range = 30, cone = 0.3 },
+		{ t = 0.79, action = "hit", power = 12, dur = 0, range = 30, cone = 0.3 },
+		{ t = 0.8, action = "limbs", power = 3, dur = 0, range = 30, cone = 0.3 },
+		{ t = 0.82, action = "float", power = 3, dur = 1.2, range = 30, cone = 0.3 },
+		{ t = 1.13, action = "hit", power = 12, dur = 0, range = 32, cone = 0.3 },
+		{ t = 1.47, action = "hit", power = 12, dur = 0, range = 32, cone = 0.3 },
+		{ t = 1.81, action = "hit", power = 30, dur = 0, range = 34, cone = 0.3 },
+		{ t = 2, action = "scatter", power = 0, dur = 0, range = 0, cone = 0 },
+		{ t = 2.1, action = "kill", power = 0, dur = 0, range = 40, cone = 0.3 },
+	},
+}
+	local saved = ((getgenv and getgenv()) or _G).ABILITY_NPC_SAVED
+	local keepYours = { ["Crystal charge"] = false } -- all your NPC settings are used, except Crystal charge (it has the new grab + kaboom)
+	for _, key in ipairs(state.npcKeys) do
+		local list = type(saved) == "table" and saved[key]
+		if list and (key == "M1 #4" or key == "dashies" or key == "Crystal shot") then -- old saved timelines without the body part event are ignored
+			local has = false
+			for _, e in ipairs(list) do if e.action == "limb" then has = true end end
+			if not has then list = nil end
+		end
+		if not list and keepYours[key] ~= false then list = EMBED_NPC[key] end
+		state.npcProfiles[key] = copyList(list or state.npcDefaults[key])
+	end
+
+	local function targets(root, range, cone)
+		local out, seen = {}, {}
+		local look = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
+		if look.Magnitude < 0.01 then return out end
+		look = look.Unit
+		local params = OverlapParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.FilterDescendantsInstances = { lp.Character }
+		for _, part in ipairs(workspace:GetPartBoundsInRadius(root.Position, range, params)) do
+			local model = part:FindFirstAncestorOfClass("Model")
+			local hum = model and model:FindFirstChildOfClass("Humanoid")
+			if hum and not seen[hum] and hum.Health > 0 and not Players:GetPlayerFromCharacter(model) then
+				seen[hum] = true
+				local mroot = bodyOf(model) or part
+				local to = mroot.Position - root.Position
+				local flat = Vector3.new(to.X, 0, to.Z)
+				if flat.Magnitude < 3 or flat.Unit:Dot(look) >= cone then
+					out[#out + 1] = { model = model, hum = hum, root = mroot }
+				end
+			end
+		end
+		return out
+	end
+
+	local function holdAt(mroot, dur, goal, resp) -- keeps the NPC on a moving spot
+		local att = Instance.new("Attachment")
+		att.Parent = mroot
+		local force = Instance.new("AlignPosition")
+		force.Mode = Enum.PositionAlignmentMode.OneAttachment
+		force.Attachment0 = att
+		force.MaxForce = math.huge
+		force.Responsiveness = resp or 60
+		force.Position = goal()
+		force.Parent = mroot
+		local conn = RunService.Heartbeat:Connect(function()
+			if force.Parent then force.Position = goal() end
+		end)
+		task.delay(dur, function()
+			conn:Disconnect()
+			force:Destroy()
+			att:Destroy()
+		end)
+	end
+
+	local busy = setmetatable({}, { __mode = "k" }) -- newest effect decides when the NPC gets control back
+	local function loose(hum, dur)
+		local token = (busy[hum] or 0) + 1
+		busy[hum] = token
+		hum.PlatformStand = true
+		task.delay(dur, function()
+			if busy[hum] == token and hum.Parent then
+				hum.PlatformStand = false
+				pcall(function() hum:ChangeState(Enum.HumanoidStateType.GettingUp) end)
+			end
+		end)
+	end
+
+	local function apply(e, hit, root, index)
+		local model, hum, mroot = hit.model, hit.hum, hit.root
+		if not mroot.Parent then return end
+		if CONFIG.OwnershipTrick then
+			ownershipUntil = os.clock() + 4
+			boostSimulation()
+		end
+		local power, dur = e.power or 0, math.max(e.dur or 0, 0)
+		local away = mroot.Position - root.Position
+		away = Vector3.new(away.X, 0, away.Z)
+		away = away.Magnitude > 0.1 and away.Unit or root.CFrame.LookVector
+		local function fling(v)
+			loose(hum, math.max(dur, 0.2))
+			mroot.AssemblyLinearVelocity = v
+		end
+		local action = e.action
+		if action == "hit" then
+			damageNpc(model, hum, mroot, root, power, "Timeline", (index - 1) % 3 + 1)
+		elseif action == "push" then
+			fling(away * power + Vector3.new(0, power * 0.3, 0))
+		elseif action == "pull" then
+			local far = (mroot.Position - root.Position).Magnitude
+			fling(-away * math.min(power, math.max(far - 4, 0) / math.max(dur, 0.2)) + Vector3.new(0, 8, 0))
+		elseif action == "launch" then
+			fling(Vector3.new(0, power, 0) + away * 3)
+		elseif action == "slam" then
+			fling(Vector3.new(0, -power, 0))
+			task.delay(0.25, function()
+				if not mroot.Parent then return end
+				local params = RaycastParams.new()
+				params.FilterType = Enum.RaycastFilterType.Exclude
+				params.FilterDescendantsInstances = { model, lp.Character }
+				local ground = workspace:Raycast(mroot.Position + Vector3.new(0, 2, 0), Vector3.new(0, -12, 0), params)
+				if ground then groundBurst(ground, 0.8) end
+			end)
+		elseif action == "float" then
+			local spot = mroot.Position + Vector3.new(0, power, 0)
+			loose(hum, dur)
+			holdAt(mroot, dur, function() return spot end)
+		elseif action == "carry" then
+			loose(hum, dur)
+			holdAt(mroot, dur, function() return root.Position + root.CFrame.LookVector * math.max(power, 3) end)
+		elseif action == "spin" then
+			loose(hum, dur)
+			mroot.AssemblyLinearVelocity = Vector3.new(0, 14, 0)
+			mroot.AssemblyAngularVelocity = Vector3.new(0, power, 0)
+		elseif action == "stun" then
+			loose(hum, dur)
+		elseif action == "freeze" then
+			local was = mroot.Anchored
+			mroot.Anchored = true
+			task.delay(dur, function()
+				if mroot.Parent then mroot.Anchored = was end
+			end)
+		elseif action == "gather" then -- pulled to a spot in front of you (where the absorb effect is)
+			loose(hum, dur)
+			holdAt(mroot, dur, function()
+				local f = root.CFrame.LookVector
+				return root.Position + Vector3.new(f.X, 0, f.Z).Unit * math.max(power, 2) + Vector3.new(0, 1.5, 0)
+			end, 22)
+		elseif action == "shrink" then
+			local from = model:GetScale()
+			local goal = from * math.clamp(power, 0.02, 1)
+			local t0 = os.clock()
+			local conn
+			conn = RunService.Heartbeat:Connect(function()
+				if not model.Parent then conn:Disconnect() return end
+				local k = math.clamp((os.clock() - t0) / math.max(dur, 0.05), 0, 1)
+				pcall(function() model:ScaleTo(from + (goal - from) * k) end)
+				if k >= 1 then conn:Disconnect() end
+			end)
+			task.delay(dur + 5, function() -- an NPC that did not die gets its size back
+				if model.Parent and hum.Health > 0 then pcall(function() model:ScaleTo(from) end) end
+			end)
+		elseif action == "kill" then
+			pcall(damageNpc, model, hum, mroot, root, 100000, "Timeline", 4)
+			pcall(function() hum.Health = 0 end)
+		elseif action == "grab" then -- one crystal carries the NPC to where the crystals return
+			loose(hum, dur)
+			holdAt(mroot, dur, function()
+				if state.meetPoint and state.meetEnd and os.clock() < state.meetEnd then return state.meetPoint end
+				local c = state.crystals and state.crystals[2]
+				if c and c.shown then return c.shown end
+				return root.Position + root.CFrame.LookVector * 4 + Vector3.new(0, 1.5, 0)
+			end, 45)
+		elseif action == "blood" then
+			state.fxAt("CrystalBlood", model, mroot)
+		elseif action == "limb" then
+			state.limbHit(hit, dur)
+		elseif action == "limbs" then
+			state.limbSteal(hit, math.max(math.floor(power), 1))
+		elseif action == "ragdoll" then
+			local up = ragdollNpc(model, hum, mroot, mroot.AssemblyLinearVelocity, false, true)
+			if up then task.delay(math.max(dur, 0.3), up) end
+		end
+	end
+
+	state.limbCarry = nil
+	state.limbSteal = function(hit, count, only)
+		local carry = state.limbCarry or {}
+		for _, d in ipairs(hit.model:GetChildren()) do
+			if #carry >= 3 or count <= 0 then break end
+			if d:IsA("BasePart") and (not only or d == only) and d.Transparency < 0.9 and (d.Name:find("Arm") or d.Name:find("Leg") or d.Name:find("Hand") or d.Name:find("Foot")) then
+				count -= 1
+				local copy
+				local ok, whole = pcall(function() return hit.model:Clone() end)
+				local keep = ok and whole and whole:FindFirstChild(d.Name)
+				if keep then -- the clothes / skin colors live on the NPC, so keep its Humanoid and Shirt / Pants / BodyColors
+					for _, x in ipairs(whole:GetDescendants()) do
+						if x ~= keep and x.Parent == whole and (x:IsA("BasePart") or x:IsA("Accessory") or x:IsA("LuaSourceContainer")) then
+							x:Destroy()
+						elseif x:IsA("JointInstance") or x:IsA("LuaSourceContainer") or x:IsA("Constraint") then
+							x:Destroy()
+						end
+					end
+					local h = whole:FindFirstChildOfClass("Humanoid")
+					if h then
+						h.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+						h.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+						h.BreakJointsOnDeath, h.RequiresNeck = false, false
+						h.Health = h.MaxHealth
+					end
+					whole.Name = "NpcLimb"
+					whole.Parent = workspace
+					copy = keep
+				else
+					copy = d:Clone()
+					for _, x in ipairs(copy:GetDescendants()) do
+						if x:IsA("JointInstance") or x:IsA("LuaSourceContainer") or x:IsA("Constraint") or x:IsA("Attachment") then x:Destroy() end
+					end
+					copy.Parent = workspace
+				end
+				copy.Anchored, copy.CanCollide, copy.CanQuery, copy.CanTouch, copy.Massless = true, false, false, false, true
+				carry[#carry + 1] = copy
+				local hidden = { [d] = d.Transparency }
+				d.Transparency = 1
+				for _, x in ipairs(d:GetChildren()) do
+					if x:IsA("Decal") or x:IsA("Texture") then hidden[x] = x.Transparency x.Transparency = 1 end
+				end
+				task.delay(12, function()
+					if hit.hum.Parent and hit.hum.Health > 0 then
+						for obj, was in pairs(hidden) do pcall(function() obj.Transparency = was end) end
+					end
+				end)
+			end
+		end
+		state.limbCarry = carry
+		task.delay(8, function() if state.limbCarry == carry then state.limbScatter() end end)
+	end
+	local function flingLimb(d)
+		if not d.Parent then return end
+		d.Anchored, d.CanCollide = false, true
+		d.AssemblyLinearVelocity = Vector3.new(math.random(-60, 60), math.random(25, 60), math.random(-60, 60))
+		d.AssemblyAngularVelocity = Vector3.new(math.random(-20, 20), math.random(-20, 20), math.random(-20, 20))
+		Debris:AddItem(d.Parent ~= workspace and d.Parent or d, 4)
+	end
+	state.limbScatter = function()
+		local carry = state.limbCarry
+		state.limbCarry = nil
+		for _, d in ipairs(carry or {}) do flingLimb(d) end
+	end
+	state.limbThrow = function(d)
+		local carry = state.limbCarry
+		for i, x in ipairs(carry or {}) do
+			if x == d then table.remove(carry, i) break end
+		end
+		flingLimb(d)
+	end
+	state.limbUsed = setmetatable({}, { __mode = "k" })
+	state.limbHit = function(hit, dur) -- one body part per NPC: 50% it shrinks (color changing), 50% it is taken off
+		local model, hum = hit.model, hit.hum
+		local used = state.limbUsed[model]
+		if not used then
+			used = {}
+			state.limbUsed[model] = used
+		end
+		local pool = {}
+		for _, d in ipairs(model:GetChildren()) do
+			if d:IsA("BasePart") and not used[d] and d.Transparency < 0.9
+				and (d.Name:find("Arm") or d.Name:find("Leg") or d.Name:find("Hand") or d.Name:find("Foot")) then
+				pool[#pool + 1] = d
+			end
+		end
+		if #pool == 0 then return end
+		local d = pool[math.random(#pool)]
+		used[d] = true
+		local carry = state.limbCarry
+		if math.random(2) == 1 and not (carry and #carry >= 3) then
+			local before = carry and #carry or 0
+			state.limbSteal(hit, 1, d)
+			local now = state.limbCarry
+			local decoy = now and #now > before and now[#now]
+			if decoy then
+				task.delay(math.max(dur or 0, 0.3), function() state.limbThrow(decoy) end)
+			end
+			return
+		end
+		local joint
+		for _, m in ipairs(model:GetDescendants()) do
+			if m:IsA("Motor6D") and m.Part1 == d then
+				joint = m
+				break
+			end
+		end
+		local size0, c10, color0, mat0 = d.Size, joint and joint.C1, d.Color, d.Material
+		local t0, lastColor, conn = os.clock(), -1, nil
+		conn = RunService.Heartbeat:Connect(function()
+			if not d.Parent then conn:Disconnect() return end
+			local age = os.clock() - t0
+			if age > 20 and hum.Parent and hum.Health > 0 then
+				d.Size, d.Color, d.Material = size0, color0, mat0
+				if joint and c10 then joint.C1 = c10 end
+				conn:Disconnect()
+				return
+			end
+			local f = 1 - 0.65 * math.clamp(age / 0.25, 0, 1)
+			d.Size = size0 * f
+			if joint and c10 then joint.C1 = CFrame.new(c10.Position * f) * c10.Rotation end
+			if age - lastColor >= 0.05 then
+				lastColor = age
+				d.Material = Enum.Material.Neon
+				d.Color = state.newColor()
+			end
+		end)
+	end
+
+	state.npcGlobal = function(e, root, index)
+		local a = e.action
+		if a == "scatter" then
+			state.limbScatter()
+			return true
+		elseif a == "sweep" then -- hits and pushes everything you touch while it lasts
+			local seen, t0, conn = {}, os.clock(), nil
+			conn = RunService.Heartbeat:Connect(function()
+				if not root.Parent or os.clock() - t0 > math.max(e.dur or 0.3, 0.05) then conn:Disconnect() return end
+				for _, hit in ipairs(targets(root, e.range or 7, e.cone or 0.2)) do
+					if not seen[hit.hum] then
+						seen[hit.hum] = true
+						pcall(apply, { action = "hit", power = e.power }, hit, root, index)
+						pcall(apply, { action = "push", power = 70, dur = 0.4 }, hit, root, index)
+					end
+				end
+			end)
+			return true
+		elseif a == "crystals" then -- the crystals attack the closest NPC
+			local list = targets(root, e.range or 22, -1)
+			table.sort(list, function(x, y)
+				return (x.root.Position - root.Position).Magnitude < (y.root.Position - root.Position).Magnitude
+			end)
+			local look = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
+			look = look.Magnitude > 0.01 and look.Unit or Vector3.new(0, 0, -1)
+			local spot = list[1] and list[1].root.Position or (root.Position + look * math.max((e.range or 22) * 0.6, 12)) -- no NPC: attack where you are dashing
+			local power = e.power or 10
+			state.charge = {
+				def = { charge = { time = 0.12, pass = math.max(e.dur or 0.28, 0.1), passes = 6, reach = e.range or 22 },
+					dmg = power, lastDmg = power * 1.5, idx = 2, lastIdx = 3, range = 9, dashCrystals = true },
+				root = root,
+				base = CFrame.lookAt(root.Position, root.Position + look),
+				target = spot,
+				names = state.dashNames,
+			}
+			return true
+		end
+		return false
+	end
+
+	state.npcRun = function(key, root, cur)
+		local list = state.npcProfiles[key]
+		if not list then return false end
+		if not CONFIG.Damage then return true end
+		local length = cur and cur.anim.length and cur.anim.length / (cur.anim.speed or 1) or 0
+		for index, e in ipairs(list) do
+			task.delay(e.t or 0, function()
+				if not root.Parent then return end
+				if cur and (e.t or 0) < length - 0.05 and current ~= cur then return end -- ability was cancelled
+				local range, cone = e.range or 10, e.cone or 0
+				if state.npcGlobal(e, root, index) then return end
+				if e.action == "hit" and PVP.send then
+					pcall(PVP.send, root, "M1", "Punch" .. ((index - 1) % 3 + 1), math.min(range, 20), cone)
+				end
+				for _, hit in ipairs(targets(root, range, cone)) do
+					local ok, err = pcall(apply, e, hit, root, index)
+					if not ok then warn("[NPC] ignored:", err) end
+				end
+			end)
+		end
+		return true
+	end
+
+	local dummies = {}
+	local function buildDummy(cf)
+		local model = Instance.new("Model")
+		model.Name = "TestNPC"
+		local function part(name, size, offset, color)
+			local p = Instance.new("Part")
+			p.Name, p.Size, p.Color = name, size, color
+			p.CFrame = cf * CFrame.new(offset)
+			p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+			p.Parent = model
+			return p
+		end
+		local skin, shirt, pants = Color3.fromRGB(245, 205, 48), Color3.fromRGB(13, 105, 172), Color3.fromRGB(75, 151, 75)
+		local hrp = part("HumanoidRootPart", Vector3.new(2, 2, 1), Vector3.zero, shirt)
+		hrp.Transparency = 1
+		local torso = part("Torso", Vector3.new(2, 2, 1), Vector3.zero, shirt)
+		local head = part("Head", Vector3.new(2, 1, 1), Vector3.new(0, 1.5, 0), skin)
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Head
+		mesh.Scale = Vector3.new(1.25, 1.25, 1.25)
+		mesh.Parent = head
+		local ra = part("Right Arm", Vector3.new(1, 2, 1), Vector3.new(1.5, 0, 0), skin)
+		local la = part("Left Arm", Vector3.new(1, 2, 1), Vector3.new(-1.5, 0, 0), skin)
+		local rl = part("Right Leg", Vector3.new(1, 2, 1), Vector3.new(0.5, -2, 0), pants)
+		local ll = part("Left Leg", Vector3.new(1, 2, 1), Vector3.new(-0.5, -2, 0), pants)
+		local function joint(name, p0, p1, c0, c1)
+			local m = Instance.new("Motor6D")
+			m.Name, m.Part0, m.Part1, m.C0, m.C1 = name, p0, p1, c0, c1
+			m.Parent = p0
+		end
+		local back = CFrame.new(0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0)
+		local right = CFrame.new(0, 0, 0, 0, 0, 1, 0, 1, 0, -1, 0, 0)
+		local left = CFrame.new(0, 0, 0, 0, 0, -1, 0, 1, 0, 1, 0, 0)
+		joint("RootJoint", hrp, torso, back, back)
+		joint("Neck", torso, head, CFrame.new(0, 1, 0) * back, CFrame.new(0, -0.5, 0) * back)
+		joint("Right Shoulder", torso, ra, CFrame.new(1, 0.5, 0) * right, CFrame.new(-0.5, 0.5, 0) * right)
+		joint("Left Shoulder", torso, la, CFrame.new(-1, 0.5, 0) * left, CFrame.new(0.5, 0.5, 0) * left)
+		joint("Right Hip", torso, rl, CFrame.new(1, -1, 0) * right, CFrame.new(0.5, 1, 0) * right)
+		joint("Left Hip", torso, ll, CFrame.new(-1, -1, 0) * left, CFrame.new(-0.5, 1, 0) * left)
+		local hum = Instance.new("Humanoid")
+		hum.RigType = Enum.HumanoidRigType.R6
+		hum.DisplayName = "Test NPC"
+		hum.MaxHealth, hum.Health = 500, 500
+		hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOn
+		hum.Parent = model
+		model.PrimaryPart = hrp
+		return model, hum
+	end
+
+	state.npcSpawn = function(at)
+		local char = lp.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if not root then return end
+		local look = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
+		look = look.Magnitude > 0.01 and look.Unit or Vector3.new(0, 0, -1)
+		local pos = at or (root.Position + look * 8 + Vector3.new((#dummies % 3 - 1) * 4, 0.5, 0))
+		local model, hum = buildDummy(CFrame.lookAt(pos, pos - look))
+		model.Parent = workspace
+		dummies[#dummies + 1] = model
+		hum.Died:Connect(function() -- it comes back so you can keep testing
+			task.delay(3, function()
+				local i = table.find(dummies, model)
+				if i then
+					table.remove(dummies, i)
+					model:Destroy()
+					state.npcSpawn(pos)
+				end
+			end)
+		end)
+		return model
+	end
+	state.npcClear = function()
+		for _, model in ipairs(dummies) do model:Destroy() end
+		table.clear(dummies)
+	end
+	state.npcAlive = function()
+		for _, model in ipairs(dummies) do
+			if model.Parent then return true end
+		end
+		return false
+	end
+end
+
 function scheduleHit(cur, root)
+	local punchNo = string.match(cur.name, "^Punch(%d)$")
+	if punchNo and state.npcRun("M1 #" .. punchNo, root, cur) then return end
 	local def = HIT_DEF[cur.name]
 	if not def or not CONFIG.Damage then return end
 	task.delay(def.t / (cur.anim.speed or 1), function()
@@ -26617,7 +27068,6 @@ end
 local function punch(forced)
 	local now = os.clock()
 	local dashing = (current ~= nil and DASH_ANIMS[current.name] == true) or forced == "dash"
-	-- M1 1-3 can be followed by the next one right after their hit, no waiting for the whole anim
 	local chain = current ~= nil and current.layer == "action" and string.sub(current.name, 1, 5) == "Punch"
 		and current.name ~= "Punch4" and now >= state.punchLockedUntil and now >= (state.hurtUntil or 0)
 	if chain then
@@ -26636,13 +27086,11 @@ local function punch(forced)
 		state.lastPunchEnd = now -- keep the combo going
 	end
 	if not chain and ((actionBusy() and not dashing) or now < state.punchLockedUntil) then
-		-- input buffer: M1 pressed while the previous punch is still playing = the next punch comes out right after it
 		if now >= state.punchLockedUntil and current and current.layer == "action" and (string.sub(current.name, 1, 5) == "Punch" or current.name == "AirSkill") then
 			state.m1Buffer = now
 		end
 		return
 	end
-	-- dash M1: o dash continua e o soco sai so no ultimo instante dele
 	if dashing and forced ~= "dash" then
 		if state.dashM1Pending then return end
 		local wait = (state.dashEndsAt or now) - now - CONFIG.DashM1Lead
@@ -26736,7 +27184,6 @@ local function dash()
 	boostFor(3)
 	stopVault()
 	state.combo = 1
-	-- direcao do analogico / A-D (relativo a camera): lado direito = DashRight, esquerdo = DashLeft
 	local animName, dirVec, faceVec = "Dash", nil, nil
 	local cam = workspace.CurrentCamera
 	local md = hum and hum.MoveDirection or Vector3.zero
@@ -26768,7 +27215,6 @@ local function dash()
 	startDash(root, dirVec, faceVec) -- o impulso acontece mesmo se a anim falhar
 end
 
--- pulo / queda / pouso
 local S = Enum.HumanoidStateType
 local LAND_STATES = { [S.Landed] = true, [S.Running] = true, [S.RunningNoPhysics] = true }
 local BREAK_STATES = {
@@ -26777,7 +27223,6 @@ local BREAK_STATES = {
 	[S.Dead] = true,
 }
 
--- queda: guarda a altura mais alta do pulo/queda pra saber de onde voce caiu
 local fall = { maxY = nil }
 track(RunService.Heartbeat:Connect(function()
 	local _, _, root = getRig()
@@ -26856,8 +27301,6 @@ local function bindCharacter(char)
 	end)
 end
 
--- PARKOUR: andando ate um obstaculo baixo (~meio corpo) na frente, pula por cima (ou sobe nele)
--- tocando Parkour1 -> 2 -> 3 -> 4 -> 1... uma diferente a cada vez
 local vaultParams = RaycastParams.new()
 vaultParams.FilterType = Enum.RaycastFilterType.Exclude
 vaultParams.RespectCanCollide = true
@@ -26867,7 +27310,6 @@ local function isCharacterPart(inst)
 	return model ~= nil and model:FindFirstChildOfClass("Humanoid") ~= nil
 end
 
--- move o personagem por um arco ate o destino enquanto a anim toca
 local function startVaultMove(root, cur, p0, p1, peakY, duration, forward)
 	state.vaultToken += 1
 	local token = state.vaultToken
@@ -26900,7 +27342,6 @@ local function tryVault(char, hum, root, inAir)
 	local pos = root.Position
 	local feetY, rootHeight
 	if inAir then
-		-- no ar: agarra a borda de algo ate bem acima da cabeca
 		feetY = pos.Y - 3
 		rootHeight = 3
 	else
@@ -26913,18 +27354,15 @@ local function tryVault(char, hum, root, inAir)
 	local minH = inAir and 0.5 or CONFIG.VaultMinHeight
 	local reach = CONFIG.VaultReach
 
-	-- parede na frente, na altura do joelho
 	local low = workspace:Raycast(Vector3.new(pos.X, feetY + 0.8, pos.Z), flat * reach, vaultParams)
 	if not low or isCharacterPart(low.Instance) then return false end
 	if math.abs(low.Normal.Y) > 0.35 then return false end
 	if flat:Dot(-low.Normal) < 0.5 then return false end
 
-	-- alto demais (passa da altura maxima)?
 	local high = workspace:Raycast(
 		Vector3.new(pos.X, feetY + maxH + 0.2, pos.Z), flat * reach, vaultParams)
 	if high then return false end
 
-	-- topo do obstaculo
 	local into = low.Position - low.Normal * 0.3
 	local topRay = workspace:Raycast(
 		Vector3.new(into.X, feetY + maxH + 0.5, into.Z),
@@ -26934,13 +27372,11 @@ local function tryVault(char, hum, root, inAir)
 	local h = topY - feetY
 	if h < minH or h > maxH then return false end
 
-	-- tem espaco em cima?
 	if workspace:Raycast(topRay.Position + Vector3.new(0, 0.1, 0),
 		Vector3.new(0, rootHeight + 1.5, 0), vaultParams) then
 		return false
 	end
 
-	-- destino: do outro lado do obstaculo (se for fino) ou em cima dele
 	local topPoint = Vector3.new(into.X, topY, into.Z)
 	local p1
 	local far = workspace:Raycast(
@@ -26981,7 +27417,6 @@ local function endStrafe()
 	strafePrev = nil
 end
 
--- WATCHDOGS (jump + turn): an ability / dash / strafe used to save a stale value and give it back later
 do
 	local arStuck, jumpStuck = nil, nil
 	track(RunService.Heartbeat:Connect(function()
@@ -26989,7 +27424,6 @@ do
 		if not hum or hum.Health <= 0 then arStuck, jumpStuck = nil, nil return end
 		local now = os.clock()
 		local busy = (state.reg and now < (state.reg.grabUntil or 0)) or (state.gojoNet and now < (state.gojoNet.stunEnd or 0) + 0.3)
-		-- jump: remember the real values, give them back if something left them at 0
 		if hum.JumpPower > 0 then state.jpBase = hum.JumpPower end
 		if hum.JumpHeight > 0 then state.jhBase = hum.JumpHeight end
 		local zero = (hum.UseJumpPower and hum.JumpPower == 0) or ((not hum.UseJumpPower) and hum.JumpHeight == 0)
@@ -27005,7 +27439,6 @@ do
 		else
 			jumpStuck = nil
 		end
-		-- turn: AutoRotate stuck on false while walking = the character runs sideways without turning
 		local okr, rt = pcall(function() return UserSettings():GetService("UserGameSettings").RotationType end)
 		local shiftLock = okr and rt == Enum.RotationType.CameraRelative
 		if not strafeActive and dashPrevAutoRotate == nil and hum.AutoRotate == false and not shiftLock and not busy
@@ -27022,7 +27455,6 @@ do
 	end))
 end
 
--- andar/correr: ate 25% da velocidade maxima = Walk, de 26% a 100% = Run
 track(RunService.Heartbeat:Connect(function()
 	if not CONFIG.RunAnim then return end
 	state.moveWant = nil
@@ -27048,7 +27480,6 @@ track(RunService.Heartbeat:Connect(function()
 		local runNow = current ~= nil and current.name == "Run"
 		local want = (ratio > CONFIG.WalkMaxRatio + (runNow and -0.03 or 0.01)) and "Run" or "Walk" -- histerese
 		if not ANIMS[want] then want = "Run" end
-		-- de costas (andando pro lado contrario de onde o corpo olha) = Walk + perde 15% da velocidade
 		do
 			local lk = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
 			if lk.Magnitude > 0.01 and hum.MoveDirection.Magnitude > 0.1 and hum.MoveDirection.Unit:Dot(lk.Unit) < -0.35 then
@@ -27056,7 +27487,6 @@ track(RunService.Heartbeat:Connect(function()
 				if ANIMS.WalkBack then want = "WalkBack" elseif ANIMS.Walk then want = "Walk" end
 			end
 		end
-		-- joystick / A-D pro lado (relativo a camera) = WalkRight / WalkLeft
 		local cam = workspace.CurrentCamera
 		if cam and ANIMS.WalkRight and ANIMS.WalkLeft then
 			local cl = Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
@@ -27065,7 +27495,6 @@ track(RunService.Heartbeat:Connect(function()
 				local m = hum.MoveDirection.Unit
 				local r, f = m:Dot(cr.Unit), m:Dot(cl.Unit)
 				local was = current ~= nil and (current.name == "WalkRight" or current.name == "WalkLeft")
-				-- so lado (esq/dir) = side walk com o corpo fixo; pra baixo (ou quase) = nao e side walk, o personagem vira normal
 				if math.abs(r) > (was and 0.55 or 0.72) and math.abs(r) > math.abs(f) * (was and 0.8 or 1) and f > (was and -0.45 or -0.3) then
 					want = (r > 0) and "WalkRight" or "WalkLeft"
 				end
@@ -27077,15 +27506,16 @@ track(RunService.Heartbeat:Connect(function()
 		elseif current.layer == "move" and current.name ~= want then
 			play(want, nil, "move")
 		end
+	elseif not input and not inAir and not overlay.blocking and hum.Sit == false and ANIMS.WalkBack
+		and (not current or current.layer == "move") then
+		if not current or current.name ~= "WalkBack" then play("WalkBack", nil, "move") end -- idle
 	elseif current and current.layer == "move" and not (current.name == "Block" and overlay.blocking) then
 		endCurrent(false)
 	end
 	speedState.backWalk = backNow
-	-- parado bloqueando: o motor segura os bracos (senao o Animator padrao sobrescreve a pose)
 	if not moving and overlay.blocking and not current and ANIMS.Block and hum.Sit == false then
 		play("Block", nil, "move")
 	end
-	-- no lateral o corpo fica virado pra camera
 	local strafeOn = moving and current ~= nil and (current.name == "WalkRight" or current.name == "WalkLeft")
 		and ((not CONFIG.StrafeWalkOnly) or ratio <= CONFIG.WalkMaxRatio + 0.12) -- correndo o corpo segue pra onde voce corre
 	if strafeOn then
@@ -27106,12 +27536,9 @@ track(RunService.Heartbeat:Connect(function()
 	end
 end))
 
--- MANJI KICK (contra-ataque): usa a tool -> toca a pose de espera (ManjiStance). Se um NPC te bater
--- dentro de ManjiWindow, toca o contra-ataque e joga o NPC no chao pro seu lado esquerdo (ragdoll + som de hit)
 local manji = { lockedUntil = 0, windowEnd = 0, cur = nil, lastHp = nil, counterUntil = 0 }
 local manjiTool = nil
 
--- lista de Humanoids mantida por eventos (varrer o workspace inteiro a cada golpe ficava mais lento quanto mais efeito/pedra tinha no mapa)
 local npcHums = {}
 for _, d in ipairs(workspace:GetDescendants()) do
 	if d:IsA("Humanoid") then npcHums[d] = true end
@@ -27124,7 +27551,6 @@ track(workspace.DescendantRemoving:Connect(function(d)
 end))
 
 do
--- corpos sem Humanoid / sem HumanoidRootPart: acha pelas partes do corpo e por quem manda na fisica
 local BODY_HINTS = { "Head", "Torso", "UpperTorso", "LowerTorso", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "HumanoidRootPart" }
 local stubHums = setmetatable({}, { __mode = "k" })
 state.stubHum = function(model)
@@ -27229,7 +27655,6 @@ local function moveRel(rel, cf)
 	end
 end
 
--- joga o NPC pro lado esquerdo, ragdoll + som de hit, depois bate no chao (pedrinhas)
 local function manjiThrow(model, nh, mr, root)
 	if CONFIG.OwnershipTrick then
 		ownershipUntil = os.clock() + 4
@@ -27292,7 +27717,6 @@ local function triggerCounter(hum, root)
 	local started = play("ManjiCounter", function() refreshAir() end, "action")
 	if not started then return false end
 	manji.counterUntil = os.clock() + (ANIMS.ManjiCounter.total or 1)
-	-- NPC longe: puxa pra frente de voce rapidinho
 	if flat.Magnitude > 4.5 then
 		local startPos = mr.Position
 		local front = root.Position + flat.Unit * 3.4
@@ -27361,8 +27785,6 @@ track(RunService.Heartbeat:Connect(function()
 	if hp < last - 0.01 then triggerCounter(hum, root) end
 end))
 
--- CRUSHING BLOW (tool): pega um NPC (ou parte solta) perto, segura na mao direita e bate no chao 2x
--- (as batidas sao as da anim); o NPC fica caido (ragdoll) e depois levanta
 local crush = { lockedUntil = 0 }
 local crushTool = nil
 
@@ -27424,7 +27846,6 @@ local function runCrush(cur, tgt, root, char)
 	if tgt.kind == "npc" then
 		restore = ragdollNpc(model, nh, mr, Vector3.zero, false, true)
 	end
-	-- sem colisao com voce e sem massa enquanto segurado (depois tudo volta ao normal)
 	local saved, parts = {}, {}
 	local function prep(inst)
 		if inst:IsA("BasePart") then
@@ -27458,7 +27879,6 @@ local function runCrush(cur, tgt, root, char)
 		end
 	end
 	noCollide()
-	-- cola o alvo no punho: fica sempre na mao, seguindo a anim
 	local fistCF = arm.CFrame * CFrame.new(0, -1.4, 0)
 	pcall(function()
 		held.AssemblyLinearVelocity = Vector3.zero
@@ -27507,7 +27927,6 @@ local function runCrush(cur, tgt, root, char)
 			pcall(function() part.AssemblyLinearVelocity = Vector3.new(0, -40, 0) end)
 		end
 	end
-	-- o Humanoid religa o CanCollide do torso/root sozinho: desliga de novo antes de cada fisica
 	stepConn = RunService.Stepped:Connect(noCollide)
 	conn = RunService.Heartbeat:Connect(function()
 		local el = os.clock() - startT
@@ -27565,14 +27984,8 @@ local function crushingBlow()
 	task.spawn(runCrush, cur, tgt, root, char)
 end
 
----------------------------------------------------------------------
--- CURSED STRIKES (tool)
--- sem alvo: toca CursedIdle. Com alvo (NPC ou jogador): dash curto, agarra na sua frente, 7 golpes (so a anim de hit)
--- e solta na sua frente, em pe, sem ragdoll.
----------------------------------------------------------------------
 local CS = { lockedUntil = 0, tool = nil }
 
--- distancia livre na frente (corta o avanco se tiver parede)
 function CS.clearAhead(root, dir, want, ignore)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
@@ -27583,7 +27996,6 @@ function CS.clearAhead(root, dir, want, ignore)
 	return want
 end
 
--- avanco curto sem alvo (LinearVelocity so no plano, gravidade continua normal)
 function CS.forwardDash(root, dist, dur)
 	local lk = root.CFrame.LookVector
 	local dir = Vector3.new(lk.X, 0, lk.Z)
@@ -27620,13 +28032,11 @@ local function runCursed(cur, root, tpart, tmodel, tplayer)
 	local SPD = CONFIG.CursedSpeed or 1
 	local dashSpeed = dashDist / math.max(CONFIG.CursedDashTime / SPD, 0.05)
 	local hum = tmodel:FindFirstChildOfClass("Humanoid")
-	-- jogador: avisa ele (o proprio personagem dele se segura e toma os golpes)
 	if tplayer and PVP.cursed then pcall(PVP.cursed, tplayer) end
 	if not tplayer and CONFIG.OwnershipTrick then
 		ownershipUntil = os.clock() + CONFIG.CursedHoldTime + 1
 		boostSimulation()
 	end
-	-- dash ate o alvo e depois continua avancando pra frente enquanto bate (LinearVelocity so no plano)
 	local dashObjs = {}
 	local lv
 	do
@@ -27677,7 +28087,6 @@ local function runCursed(cur, root, tpart, tmodel, tplayer)
 			finish()
 			return
 		end
-		-- velocidade: dash ate o alvo, depois segue andando pra frente enquanto bate
 		if lv and lv.Parent then
 			local v = 0
 			if el < CONFIG.CursedDashDelay then
@@ -27690,14 +28099,12 @@ local function runCursed(cur, root, tpart, tmodel, tplayer)
 			end
 			lv.VectorVelocity = dir * v
 		end
-		-- NPC: agarra e segura na sua frente
 		if el >= CONFIG.CursedGrabAt then
 			if not tplayer and CONFIG.OwnershipTrick and not ownsPart(tpart) then boostSimulation() end
 			if not heldOnce then
 				heldOnce = true
 				if not tplayer and hum then pcall(function() hum.PlatformStand = true end) end -- nao cai no chao enquanto segura
 			end
-			-- colado na sua frente a cada frame (no seu lado o jogador/NPC nao fica atrasado nem cai antes de voltar)
 			local rcf = root.CFrame
 			local pos = (rcf * CFrame.new(0, 0, -hold)).Position
 			local cfT = CFrame.lookAt(pos, Vector3.new(rcf.Position.X, pos.Y, rcf.Position.Z))
@@ -27706,14 +28113,12 @@ local function runCursed(cur, root, tpart, tmodel, tplayer)
 			tpart.AssemblyAngularVelocity = Vector3.zero
 			if not tplayer and state.npcOut then state.npcOut(tmodel, cfT) end
 		end
-		-- golpes: so a anim de hit (o som ja vem junto da anim)
 		while CURSED_HITS[nextHit] and el >= CURSED_HITS[nextHit] do
 			local idx = CURSED_IDX[nextHit]
 			nextHit += 1
 			playNpcAnim(tmodel, "NpcHit" .. idx)
 			state.hitPE(tpart) -- Hit particle on the target of every Cursed Strikes hit
 			kickCamera(idx == 4 and 1.0 or 0.35)
-			-- a barra sobe a cada pancada que acerta (10-12%)
 			if state.ultGain then
 				state.ultGain(CONFIG.CursedUltMin + math.random() * (CONFIG.CursedUltMax - CONFIG.CursedUltMin))
 			end
@@ -27724,20 +28129,11 @@ local function runCursed(cur, root, tpart, tmodel, tplayer)
 	end)
 end
 
----------------------------------------------------------------------
--- VARIANTES NO AR
---  Crushing Blow no ar: vai pra frente (descendo) e toca a anim CrushingBlowAir (1o paste)
---  Cursed Strikes no ar: 0-0.12s carrega subindo e indo pra tras; a partir de 0.12 mergulha pra onde voce olha,
---  inclinado, e FICA nessa fase ate achar o chao; ai bate no chao (efeitos de 0.80 da anim)
----------------------------------------------------------------------
 do
 	for _, nm in ipairs({ "CrushingBlowAir", "CursedAir" }) do
 		for _, e in ipairs(ANIMS[nm].fx or {}) do e.follow = true end -- efeitos seguem voce
 	end
 
-	-- CrushingBlowAir: os efeitos foram gravados com o personagem de costas (z positivo = ATRAS) e 9.7 studs acima do chao,
-	-- por isso apareciam atras / embaixo da terra. Agora: os da mao grudam no braco direito (seguem o punho) e os do chao
-	-- nascem no ponto real da batida, na sua frente.
 	do
 		for _, e in ipairs(ANIMS.CrushingBlowAir.fx or {}) do
 			if e.kind == "vfx" then
@@ -27888,7 +28284,6 @@ do
 		local t0 = os.clock()
 		local conn
 
-		-- segue a camera: horizontal = pra onde voce olha; vertical so DESCE (nunca sobe)
 		local function aim(dt)
 			local cl = cam and cam.CFrame.LookVector or root.CFrame.LookVector
 			local k = 1 - math.exp(-turn * dt)
@@ -27947,7 +28342,6 @@ do
 			local pos = root.Position
 			local diveDir = aim(dt)
 			if t < chargeT then
-				-- carregando: sobe e vai um pouco pra tras. Nos primeiros 0.08s da um giro rapido (pronto pra descer)
 				local spin = 0
 				if t < spinT then
 					local a = t / spinT
@@ -27959,7 +28353,6 @@ do
 					root.AssemblyAngularVelocity = Vector3.zero
 				end)
 			else
-				-- mergulha pra onde a camera olha (so pra baixo). Continua ate achar o chao
 				local r = workspace:Raycast(pos, diveDir * (speed * dt + 3.4), params)
 					or workspace:Raycast(pos, Vector3.new(0, -3.4, 0), params)
 				if r then
@@ -27968,7 +28361,6 @@ do
 				end
 				pcall(function()
 					root.AssemblyLinearVelocity = diveDir * speed
-					-- pernas apontando pro lugar pra onde vai: o "pra baixo" do corpo = direcao do mergulho
 					local up = -diveDir
 					local fwd = (look - up * look:Dot(up))
 					fwd = fwd.Magnitude > 0.01 and fwd.Unit or Vector3.new(0, 0, -1)
@@ -28018,17 +28410,6 @@ local function cursedStrikes()
 	task.spawn(runCursed, cur, root, tpart, tmodel, ptgt and ptgt.plr or nil)
 end
 
----------------------------------------------------------------------
--- RUSH (tool da ult)
--- sem alvo: toca RushMiss (1o paste) e avanca RushMissDash studs.
--- com alvo (NPC ou jogador com este script): Rush (2o paste)
---   0 - 1.09   dash ate o alvo
---   1.10-1.50  chute: alvo toca NpcRush (4o paste) parado na sua frente
---   1.51-2.00  voce corre RushRunDist studs levando ele colado na sua frente (weld)
---   2.01-2.55  chute pra cima (ele sobe na sua frente)
---   2.56-3.00  voce sobe ate a altura dele
---   3.01-3.90  voces dois descem juntos e ele bate no chao
----------------------------------------------------------------------
 do
 	local T = {
 		DashStart = 0.45, DashEnd = 1.09, Kick = 1.10, KickEnd = 1.50, RunStart = 1.51, RunEnd = 2.00,
@@ -28041,7 +28422,6 @@ do
 	local function easeOut(a) a = math.clamp(a, 0, 1) return 1 - (1 - a) * (1 - a) end
 	local function easeIn(a) a = math.clamp(a, 0, 1) return a * a end
 
-	-- weld: o alvo fica colado na sua frente (sem ficar setando a posicao todo frame)
 	state.weldFront = function(root, model, base, dist)
 		local hum = model:FindFirstChildOfClass("Humanoid")
 		if hum then pcall(function() hum.PlatformStand = true end) end
@@ -28080,8 +28460,6 @@ do
 		for _, e in ipairs(h.extra) do pcall(function() e:Destroy() end) end
 	end
 
-	-- caminho do atacante (mesma conta no atacante e na vitima) + altura extra do alvo em relacao a voce.
-	-- S = onde voce para depois do dash, dir = direcao, rd = distancia da corrida
 	state.rushPath = function(S, dir, rd, t)
 		local UH = CONFIG.RushUpHeight
 		local A1 = S + dir * rd
@@ -28101,7 +28479,6 @@ do
 		return A, off
 	end
 
-	-- alvo mais perto: NPC ou jogador que tambem roda este script
 	local function rushTarget(root)
 		local best, bd
 		local npc = nearestNpc(root, CONFIG.RushRange, CONFIG.AimCone)
@@ -28138,7 +28515,6 @@ do
 		state.combo = 1
 		local tgt = rushTarget(root)
 
-		-- sem alvo: anim do miss + avanco pra frente
 		if not tgt then
 			state.rushLockedUntil = now + CONFIG.RushCooldown * 0.5
 			if not play("RushMiss", function() refreshAir() end, "action") then
@@ -28154,7 +28530,6 @@ do
 			return
 		end
 
-		-- com alvo
 		state.rushLockedUntil = now + CONFIG.RushCooldown
 		local tmodel, thum, tpart, tplr = tgt.model, tgt.hum, tgt.part, tgt.plr
 		local H = CONFIG.RushHold
@@ -28180,7 +28555,6 @@ do
 		local t0 = os.clock()
 		pcall(function() hum.PlatformStand = true end)
 
-		-- jogador: manda o caminho; ele mesmo se move no proprio personagem (so efeitos, sem dano)
 		if tplr and PVP.rush then
 			task.delay(0.5, function()
 				if current ~= cur then return end
@@ -28240,7 +28614,6 @@ do
 				finish()
 				return
 			end
-			-- atacante
 			local A
 			if t < T.DashStart then
 				A = P0
@@ -28254,7 +28627,6 @@ do
 				root.AssemblyLinearVelocity = Vector3.zero
 				root.AssemblyAngularVelocity = Vector3.zero
 			end)
-			-- alvo (colado na sua frente)
 			if t >= T.Kick and tpart.Parent then
 				local _, off = state.rushPath(S, dir, rd, t)
 				if not vStarted then
@@ -28278,7 +28650,6 @@ do
 					if state.npcOut then state.npcOut(tmodel, tpart.CFrame) end
 				end
 			end
-			-- golpes
 			once("kick", t >= T.Kick, function()
 				victimAnim()
 				hitFx(tpart)
@@ -28320,11 +28691,6 @@ do
 	end
 end
 
-
----------------------------------------------------------------------
--- HUD: barra de ultimate (copiada do jogo) com o titulo "King of Curses" em Finger Paint
--- Ligue numa ult: genv.YujiUlt.onActivate = function() ... end
----------------------------------------------------------------------
 do
 	local UIS = game:GetService("UserInputService")
 	local TweenService = game:GetService("TweenService")
@@ -28345,9 +28711,6 @@ do
 	end
 	local WHITE3, BLACK3 = Color3.new(1, 1, 1), Color3.new(0, 0, 0)
 	local FONT = Font.new("rbxassetid://12187375716", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-	-- Finger Paint: nao existe como fonte nativa do Roblox (Font.fromName nao da erro mas cai na fonte padrao).
-	-- Entao baixa o .ttf, monta a familia com getcustomasset e aplica nos textos. Se o executor nao tiver
-	-- writefile/getcustomasset ou a internet falhar, usa uma fonte de marcador parecida (nunca quebra).
 	local fpLabels = {}
 	local fpFont = nil
 	local FP_FALLBACK = Font.fromEnum(Enum.Font.PermanentMarker)
@@ -28405,7 +28768,6 @@ do
 	local BLUE = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 170, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255)) })
 	local SHINE = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.773006141, 0.502762437), NumberSequenceKeypoint.new(1, 0.530386686) })
 
-	-- aura de 1 minuto (1o paste do logger), montada na cabeca
 	local AURA = { t = 0, kind = "vfx", class = "ParticleEmitter", name = "UltAura", enabled = true, emit = 15, dur = 60,
 				mount = { part = "Head", cf = CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1) },
 				props = {
@@ -28441,7 +28803,6 @@ do
 					{"Brightness", 5},
 				} }
 
-	-- aura da ult em TODAS as partes do corpo, bem mais densa (e os outros jogadores com o script tambem veem)
 	state.ultAura = function(char, root, dur)
 		local parts = {}
 		for _, d in ipairs(char:GetChildren()) do
@@ -28466,9 +28827,6 @@ do
 		if PVP.aura and char == lp.Character then pcall(PVP.aura, dur or AURA.dur) end
 	end
 
-	---------------------------------------------------------------------
-	-- FUGA: alvo (NPC ou jogador na frente), corpo preto 7s, sobe junto com o feixe
-	---------------------------------------------------------------------
 	local function findFugaTargets(root)
 		local lk = root.CFrame.LookVector
 		local look = Vector3.new(lk.X, 0, lk.Z)
@@ -28587,7 +28945,6 @@ do
 		end)
 	end
 
-	-- NPC sobe com o feixe (corpo inteiro, sem colisao), fica la um tempinho e cai
 	local function liftNpc(model, hum, mr)
 		local riseT, stayT, height = CONFIG.FugaRise, CONFIG.FugaStay, CONFIG.FugaHeight
 		ownershipUntil = os.clock() + riseT + stayT + 1
@@ -28811,7 +29168,6 @@ do
 			local BRICK = Enum.Material.Brick
 			local H = 3 -- height of the stepped base
 			local PLASTIC = Enum.Material.Plastic
-			-- { name, size, offset from the ground pivot, color, material, turned 180 degrees }
 			local spec = {
 				{ "Shrine", Vector3.new(11, 15, 11), Vector3.new(0, 7.5, 0), dark, PLASTIC },
 				{ "Roof1", Vector3.new(17, 2, 17), Vector3.new(0, 14, 0), red, PLASTIC },
@@ -28865,7 +29221,6 @@ do
 					end
 				end
 			end
-			-- stepped stone base
 			for i, bs in ipairs({ 32, 29, 26 }) do
 				local tier = Instance.new("Part")
 				tier.Name = "Base" .. i
@@ -28874,7 +29229,6 @@ do
 				tier.Material = Enum.Material.Slate
 				finish(tier, CFrame.new(0, i - 0.5, 0))
 			end
-			-- curved roof (mesh); falls back to a flat slab if the mesh can't be created
 			local roof
 			local okI, mesh = pcall(function()
 				return game:GetService("InsertService"):CreateMeshPartAsync("rbxassetid://15440301553", Enum.CollisionFidelity.Default, Enum.RenderFidelity.Precise)
@@ -29220,7 +29574,6 @@ do
 					Debris:AddItem(b, k[2] + 0.3)
 				end)
 			end
-			-- sound played right on the local player (distance 0 = always full volume), same as the logger does for positional sounds
 			local function s2d(id, vol, life, tp, mode, maxd)
 				if not CONFIG.Sounds then return end
 				local so = Instance.new("Sound")
@@ -29285,7 +29638,6 @@ do
 				d.Size = full * 0.05
 				TweenService:Create(d, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = full }):Play()
 				if not viewer then return end
-				-- v2: the world only turns black for who is INSIDE the dome (checked every 0.15s: it comes back when you leave, goes black when you enter)
 				if CONFIG.DomainBlack then
 					task.spawn(function()
 						local blackOn = false
@@ -29563,9 +29915,6 @@ do
 		end)
 	end
 
-	---------------------------------------------------------------------
-	-- ULT: ativar / acabar
-	---------------------------------------------------------------------
 	local function endUlt()
 		if not ult.active then return end
 		ult.active = false
@@ -29595,7 +29944,6 @@ do
 			pcall(function() ult.shrineTool:Destroy() end)
 			ult.shrineTool = nil
 		end
-		-- as tools normais voltam pra mochila (se morreu, o script recria tudo no respawn)
 		local hum2 = char and char:FindFirstChildOfClass("Humanoid")
 		local bp = lp:FindFirstChildOfClass("Backpack")
 		for t in pairs(ult.disabled) do
@@ -29632,7 +29980,6 @@ do
 		end
 		local okA, errA = pcall(state.ultAura, char, root, AURA.dur)
 		if not okA then warn("[Yuji ULT] aura:", errA) end
-		-- os ataques normais SOMEM da hotbar ate a ult acabar (ficam guardados); so Open(fuga) e Rush aparecem
 		ult.stash = Instance.new("Folder")
 		ult.stash.Name = "YujiStash"
 		ult.stash.Parent = lp
@@ -29661,7 +30008,6 @@ do
 		if not ok then warn("[Yuji ULT] failed:", err) end
 	end
 
-	-- ganho da barra (chamado pelos golpes la em cima)
 	state.ultGain = function(pct)
 		if ult.active then return end
 		ult.charge = math.clamp(ult.charge + pct, 0, 100)
@@ -29670,9 +30016,6 @@ do
 	function api.isReady() return ult.charge >= 99.99 and not ult.active end
 	api.activate = tryActivate
 
-	---------------------------------------------------------------------
-	-- barra copiada do jogo (Bar + Touch) com o titulo "King of Curses" em cima
-	---------------------------------------------------------------------
 	local function buildUlt(parent)
 		local pos = UDim2.new(0.5, 0, 1, -104) -- bottom center, right above the hotbar (works on any screen size)
 		local bar = new("Frame", { Name = "Bar", AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = WHITE3, BackgroundTransparency = 0.5,
@@ -29736,7 +30079,6 @@ do
 		if ult.active and now >= ult.activeEnd then endUlt() end
 		if not ultUi then return end
 		if ult.active then
-			-- ult ligada: a barra vai esvaziando devagar ate acabar
 			ultUi.fill.Size = UDim2.new(math.clamp((ult.activeEnd - now) / ult.activeTotal, 0, 1), 0, 1, 0)
 			ultUi.ready.Visible = false
 		else
@@ -29781,7 +30123,6 @@ do
 			if gp then return end
 			if input.KeyCode == CONFIG.UltKey or input.KeyCode == Enum.KeyCode.DPadRight then tryActivate() end
 		end)
-		-- numbers (Finger Paint) centered on the top edge of each hotbar slot: 1 2 3 4 normally, 1 2 during the ult
 		do
 			local numGui = new("ScreenGui", { Name = "YujiNumbers", ResetOnSpawn = false, DisplayOrder = 100, IgnoreGuiInset = true,
 				ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, nil)
@@ -29802,13 +30143,11 @@ do
 					end
 					table.sort(slots, function(a, b) return a.AbsolutePosition.X < b.AbsolutePosition.X end)
 					for _, c in ipairs(slots) do
-						-- the slot frame can be taller than the visible square (mobile), so use the bottom edge minus the square size
 						local side = math.min(c.AbsoluteSize.X, c.AbsoluteSize.Y)
 						rects[#rects + 1] = { x = c.AbsolutePosition.X + c.AbsoluteSize.X / 2, y = c.AbsolutePosition.Y + c.AbsoluteSize.Y - side }
 					end
 					return rects
 				end
-				-- fallback when CoreGui can't be read: estimate the default hotbar position
 				local n = 0
 				for _, container in ipairs({ lp:FindFirstChild("Backpack"), lp.Character }) do
 					if container then
@@ -29850,11 +30189,9 @@ do
 	end
 end
 
--- PAREDE: encostado numa parede (direita/esquerda) e apertou pulo 2x = WallRight / WallLeft
 local wallState = { lastJump = 0, lockedUntil = 0 }
 
 local function findWall(char, root)
-	-- raios pros dois lados em 3 alturas, e levemente pra frente/tras (andando rente a parede)
 	vaultParams.FilterDescendantsInstances = { char }
 	local bestSide, bestNormal, bestD
 	for _, side in ipairs({ 1, -1 }) do
@@ -29906,7 +30243,6 @@ local function wallJumpPress()
 		away = away.Magnitude > 0.01 and away.Unit or Vector3.zero
 		local horiz = fwd * CONFIG.WallBoostForward + away * CONFIG.WallBoostSide
 		root.AssemblyLinearVelocity = horiz + Vector3.new(0, CONFIG.WallBoostUp, 0)
-		-- segura o impulso horizontal por uns frames (o controle do Humanoid no ar amorteceria)
 		task.spawn(function()
 			local t0 = os.clock()
 			while os.clock() - t0 < 0.25 and root.Parent do
@@ -29918,7 +30254,6 @@ local function wallJumpPress()
 	end
 end
 track(UserInputService.JumpRequest:Connect(wallJumpPress))
--- backup: borda de subida do Humanoid.Jump (alguns executores/mobile nao disparam JumpRequest no ar)
 local wallPrevJump = false
 track(RunService.Heartbeat:Connect(function()
 	local _, hum = getRig()
@@ -29927,7 +30262,6 @@ track(RunService.Heartbeat:Connect(function()
 	wallPrevJump = j
 end))
 
--- controles (PC + mobile) via ContextActionService
 local ACTION_M1, ACTION_DASH, ACTION_STOP, ACTION_BLOCK, ACTION_FLASH = "YujiM1", "YujiDash", "YujiCancel", "YujiBlock", "YujiBlackFlash"
 
 local function onM1(_, inputState)
@@ -29947,7 +30281,6 @@ local function onStop(_, inputState)
 	return Enum.ContextActionResult.Pass
 end
 
--- block: clica = liga (anim em loop), clica de novo = desliga
 local function toggleBlock()
 	overlay.blocking = not overlay.blocking
 end
@@ -29961,7 +30294,6 @@ local function setupButton(action, title)
 	ContextActionService:SetTitle(action, title)
 end
 
--- visual dos botoes copiado do jogo: circulo (6256840888) + icone a 50% (escudo = block, corredor = dash, punho = M1)
 state.btnStyle = {
 	[ACTION_M1] = { 13050670424, 0.7, 0.6 },
 	[ACTION_DASH] = { 9657060536, 0.7, 0.7 },
@@ -29992,7 +30324,6 @@ state.styleButton = function(action, b)
 	end)
 end
 
--- Black Flash e uma Tool: o nome mostra o cooldown (segundos que faltam)
 local controlsOn = false
 local flashTool = nil
 local flashRetryAt = 0
@@ -30018,7 +30349,6 @@ local function destroyFlashTool()
 		CS.tool = nil
 	end
 end
--- ===== FX for the abilities: set by the saved presets below (Star Glitcher VFX/SFX files) =====
 do
 	local refs = setmetatable({}, { __mode = "k" })
 	local function grab(src, kind)
@@ -30033,7 +30363,6 @@ do
 		table.sort(out, function(x, y) return (x.t or 0) < (y.t or 0) end)
 		return out
 	end
-	-- copy `count` effects of `list` (starting at `from`) into `dst`, starting at second `at`
 	local function put(dst, list, from, count, at, follow)
 		if #list == 0 then return end
 		local t0 = list[(from - 1) % #list + 1].t or 0
@@ -30048,18 +30377,46 @@ do
 		end
 	end
 
-	-- absolusionSlash / dashies / Crystal charge: their effects and sounds come from the saved ability presets (ABILITY_EDITOR_SAVED, below). Crystal shot has none.
 	ANIMS.HatAbsolusionSlash.fx = {}
 	ANIMS.HatDashies.fx = {}
 
 end
 
--- 4 ability tools (tap = cast, then it goes back to the backpack). The name shows the seconds left on cooldown.
+state.lockMove = function(secs) -- joystick and jump button stay on screen, the character just cannot walk or jump
+	local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
+	if not hum then return end
+	state.moveToken = (state.moveToken or 0) + 1
+	local token = state.moveToken
+	local lock = state.moveSaved
+	if not lock then
+		lock = { speed = hum.WalkSpeed, power = hum.JumpPower, height = hum.JumpHeight }
+		state.moveSaved = lock
+	end
+	local until_ = os.clock() + secs
+	local conn
+	local function release()
+		if conn then conn:Disconnect() end
+		if state.moveSaved == lock then
+			state.moveSaved = nil
+			if hum.Parent then
+				hum.WalkSpeed, hum.JumpPower, hum.JumpHeight = lock.speed, lock.power, lock.height
+				pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true) end)
+			end
+		end
+	end
+	conn = RunService.Heartbeat:Connect(function()
+		if state.moveToken ~= token then conn:Disconnect() return end
+		if os.clock() >= until_ or not hum.Parent then release() return end
+		hum.WalkSpeed, hum.JumpPower, hum.JumpHeight = 0, 0, 0
+		pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, false) end)
+	end)
+end
+
 state.hatLock = {}
 state.hatMoves = {
 	{ tool = "absolusionSlash", anim = "HatAbsolusionSlash", cd = 7.5, hits = { 0.55 }, dmg = 40, idx = 4, range = 9, cone = -0.2 },
 	{ tool = "dashies", anim = "HatDashies", cd = 5, hits = { 0.60 }, dmg = 30, idx = 3, range = 8, cone = -0.2,
-		dash = { at = 0.25, time = 0.45, speed = 70 } },
+		dash = { at = 0.25, time = 0.45, speed = 70, lift = 4 } },
 	{ tool = "Crystal shot", anim = "HatCrystalShot", cd = 4, hits = {}, dmg = 25, idx = 3, range = 30, cone = 0.6,
 		gun = { size = 8, pitch = 0, yaw = 0, roll = 0, flip = 0 } },
 	{ tool = "Crystal charge", anim = "HatCrystalCharge", cd = 7.5, hits = {}, dmg = 15, idx = 2, range = 9, cone = -0.2,
@@ -30084,6 +30441,15 @@ state.hatCast = function(def)
 		return
 	end
 	local cur = current
+	if def.dash or def.charge or def.gun then -- no walking / jumping while the ability plays
+		local a = ANIMS[def.anim]
+		local len = a and a.length and a.length / (a.speed or 1) or 1.5
+		local lock
+		if def.gun then lock = math.max(len, 2.7)
+		elseif def.charge then lock = def.charge.time -- walking is back once the crystals attack
+		else lock = (def.dash.at or 0.25) + (def.dash.time or 0.45) end -- and when the dash stops going forward
+		state.lockMove(lock)
+	end
 	if def.charge then -- the crystals gather, rush forward, attack in curves and come back
 		local look = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
 		look = look.Magnitude > 0.01 and look.Unit or Vector3.new(0, 0, -1)
@@ -30120,11 +30486,20 @@ state.hatCast = function(def)
 			lv.MaxForce = math.huge
 			lv.VectorVelocity = flat.Unit * def.dash.speed
 			lv.Parent = root
+			local T, lift, t0 = math.max(def.dash.time, 0.05), def.dash.lift or 4, os.clock() -- rises a little, then comes down while dashing
+			local arc
+			arc = RunService.Heartbeat:Connect(function()
+				if not lv.Parent then arc:Disconnect() return end
+				local k = (os.clock() - t0) / T
+				local vy = k < 0.35 and lift / (0.35 * T) or -lift / (0.65 * T)
+				lv.VectorVelocity = flat.Unit * def.dash.speed + Vector3.new(0, vy, 0)
+			end)
 			Debris:AddItem(lv, def.dash.time)
 			Debris:AddItem(att, def.dash.time)
 		end)
 	end
-	for i, t in ipairs(def.hits) do
+	local handled = state.npcRun(def.tool, root, cur)
+	for i, t in ipairs(handled and {} or def.hits) do
 		local last = (i == #def.hits) and def.lastDmg ~= nil
 		task.delay(t, function()
 			if current ~= cur or not root.Parent then return end
@@ -30165,13 +30540,11 @@ track(RunService.Heartbeat:Connect(function()
 		end
 	end
 	if controlsOn and flashTool and not flashTool.Parent and os.clock() > flashRetryAt then
-		-- respawn cleared the Backpack and took the tools: build them again
 		flashRetryAt = os.clock() + 1
 		makeFlashTool()
 	end
 end))
 
--- botoes mobile PROPRIOS (ScreenGui nosso, nao sao botoes do ContextActionService)
 state.destroyBtns = function()
 	if state.btnGui then pcall(function() state.btnGui:Destroy() end) end
 	state.btnGui, state.btns = nil, nil
@@ -30247,7 +30620,6 @@ local function layoutButtons()
 	end
 end
 
--- tudo (botoes, teclas, tool) so existe em R6
 local layoutToken = 0
 local function unbindControls()
 	if state.destroyBtns then state.destroyBtns() end
@@ -30351,7 +30723,6 @@ genv.YujiMovesetCleanup = function()
 	genv.YujiMovesetCleanup = nil
 end
 
--- chat: tells you how to remove everything; typing !clear removes the system and the buttons
 do
 	local TextChatService = game:GetService("TextChatService")
 	local function sysMessage(text)
@@ -30388,12 +30759,6 @@ do
 	end)
 end
 
-
----------------------------------------------------------------------
--- PVP (2 jogadores com este script) via Firebase Realtime Database (REST)
--- Sem vida/dano: so os efeitos (hit, block, knockback, ragdoll, Manji Kick, Crushing Blow).
--- Quem apanha aplica o efeito no PROPRIO personagem (e o dono da fisica dele).
----------------------------------------------------------------------
 ;(function() -- bloco em funcao propria: evita "Out of local registers" (limite 200 locals)
 	local HttpService = game:GetService("HttpService")
 	local httpReq = (syn and syn.request) or (http and http.request) or http_request or request
@@ -30402,22 +30767,18 @@ end
 	local me = lp.UserId
 	local alive = true
 
-	-- TODA anim de acao e mandada pros outros (so as de quem apanha / andar nao)
 	local ANIM_SKIP = {
 		NpcHit1 = true, NpcHit2 = true, NpcHit3 = true, NpcHit4 = true, NpcRush = true,
 	}
 
 	local bodyPart = bodyOf
 
-	-- quem roda este script: aparece no relay com "here" (so esses viram alvo do Cursed Strikes / Open / Rush)
 	local peers = {}
 	local peerAlive = {}
 	PVP.isPeer = function(plr)
 		local t = plr and peers[plr.UserId]
 		return t ~= nil and os.clock() - t < 12
 	end
-	-- o peer informa se o personagem DELE esta vivo. Quem usa reanimate tem o corpo original "morto" (Health 0 / sem Humanoid)
-	-- aqui no seu lado, mas o personagem real dele (o clone) esta vivo e e quem toma o golpe.
 	PVP.peerOk = function(plr)
 		return PVP.isPeer(plr) and peerAlive[plr.UserId] ~= false
 	end
@@ -30426,8 +30787,6 @@ end
 		local h = c and c:FindFirstChildOfClass("Humanoid")
 		return h == nil or h.Health > 0
 	end
-	-- parte do corpo do outro jogador pra mirar. Normal: HumanoidRootPart/Torso. Reanimado (morto aqui): o root/torso
-	-- originais podem estar apagados/parados, entao prefere cabeca/membros/hats que o reanimate mantem alinhados.
 	PVP.peerBody = function(char)
 		if not char then return nil end
 		local h = char:FindFirstChildOfClass("Humanoid")
@@ -30461,7 +30820,6 @@ end
 	local offset = 0 -- relogio do servidor - relogio do aparelho (ms)
 	local JSON_HEADERS = { ["Content-Type"] = "application/json" }
 
-	-- fila de saida: junta os eventos e manda no maximo 1 requisicao por PvpSend (antes era 1 por evento = lag crescente)
 	local outbox = {}
 	local inflight, lastDone = 0, os.clock()
 	local function post(t)
@@ -30506,7 +30864,6 @@ end
 		return plr, c, bodyPart(c)
 	end
 
-	-- ---------- lado de quem ataca ----------
 	PVP.send = function(root, kind, animName, rng, cn)
 		if not peerNear() then return end
 		local lk = root.CFrame.LookVector
@@ -30548,7 +30905,6 @@ end
 		if peerNear() then post({ t = "animstop" }) end
 	end
 
-	-- Crushing Blow: jogador mais perto dentro do alcance vira o alvo
 	PVP.crushPlayer = function(root)
 		local best, bd
 		for _, p in ipairs(Players:GetPlayers()) do
@@ -30596,9 +30952,6 @@ end
 		post({ t = "crush", to = tgt.plr.UserId, rel = CONFIG.CrushRelease, s = { CONFIG.CrushSlam1, CONFIG.CrushSlam2 } })
 	end
 
-	-- segura o MEU personagem na frente do atacante. Nao usa Weld: o Weld funde minha peca com a assembly do atacante,
-	-- eu perco a simulacao do meu proprio root e ele fica parado no lugar (parecia ancorado). Aqui eu mesmo movo meu root
-	-- (replica pra todo mundo) com suavizacao, e nunca deixo ele abaixo do chao (noclip + queda = morrer).
 	local function holdFront(char, aroot, root, off, alpha)
 		local target = aroot.CFrame * off
 		local p = target.Position
@@ -30620,10 +30973,8 @@ end
 		end)
 	end
 
-	-- ---------- lado de quem apanha ----------
 	local crushedBy = {} -- userId de quem me agarrou (so pra nao duplicar o efeito da batida no chao)
 
-	-- pedrinhas do impacto embaixo de quem levou o golpe (igual o efeito dos NPCs)
 	local function impact(char, part, scale)
 		if not part or not part.Parent then return end
 		local params = RaycastParams.new()
@@ -30633,8 +30984,6 @@ end
 		if r then groundBurst(r, scale) end
 	end
 
-	-- efeitos e sons de uma anim (anim.sfx, anim.loopSfx, anim.fx) no personagem do outro jogador:
-	-- Black Flash, Manji Kick, dash, Crushing Blow... ele ve as mesmas particulas e escuta os mesmos sons
 	local function remoteFx(name, char, root)
 		local anim = ANIMS[name]
 		if not anim then return end
@@ -30678,8 +31027,6 @@ end
 		end
 	end
 
-	-- queda segura no SEU personagem: nao desativa Motor6D (isso bugava sem reanimate:
-	-- o corpo ficava invisivel e o personagem deitado). Usa PlatformStand + empurrao e levanta no fim.
 	local safeBusy = setmetatable({}, { __mode = "k" })
 	local safeInfo = setmetatable({}, { __mode = "k" })
 	local function isDown(char)
@@ -30767,12 +31114,10 @@ end
 		if to.Magnitude > range + lee then return end
 		if flat.Magnitude > 0.01 and flat.Unit:Dot(al) < cone then return end
 
-		-- Manji Kick armado: o golpe vira contra-ataque
 		if manji.cur and current == manji.cur and os.clock() <= manji.windowEnd and atkRoot then
 			if pvpCounter(ev.from, atkRoot) then return end
 		end
 
-		-- bloqueio: so vale se estou bloqueando e de frente pro atacante
 		local ml = root.CFrame.LookVector
 		local myLook = Vector3.new(ml.X, 0, ml.Z)
 		local facing = flat.Magnitude < 0.01 or (myLook.Magnitude > 0.01 and myLook.Unit:Dot(-flat.Unit) > 0)
@@ -30828,7 +31173,6 @@ end
 		post({ t = "res", to = ev.from, blocked = blocked, kind = kind, idx = ev.idx })
 	end
 
-	-- Manji Kick: fui contra-atacado -> me puxa pra frente dele e me joga pro lado esquerdo dele
 	local function onManji(ev)
 		local char = lp.Character
 		local root = bodyPart(char)
@@ -30879,7 +31223,6 @@ end
 		end)
 	end
 
-	-- Crushing Blow: ele me segura na mao direita (a anim dele toca no personagem dele aqui) e bate no chao 2x
 	local function onCrush(ev)
 		local _, ach, aroot = plrChar(ev.from)
 		local arm = ach and state.findPart(ach, "Right Arm")
@@ -30901,7 +31244,6 @@ end
 		local t0 = os.clock()
 		local conn, stepConn
 		local rel = nil
-		-- posicao da mao dele; se a anim dele ainda nao tocou aqui (braco longe do corpo), usa um ponto na frente dele
 		local function fistCF()
 			if arm and arm.Parent and (arm.Position - aroot.Position).Magnitude < 8 then
 				return arm.CFrame * CFrame.new(0, -1.4, 0)
@@ -30943,7 +31285,6 @@ end
 		end)
 	end
 
-	-- Cursed Strikes: ele me puxa pra frente dele, eu tomo os golpes (anim de hit) e sou solto em pe na frente dele
 	local function onCursed(ev)
 		local _, _, aroot = plrChar(ev.from)
 		local char = lp.Character
@@ -30992,7 +31333,6 @@ end
 		end)
 	end
 
-	-- Open(fuga) de outro jogador: meu corpo fica preto, a camera treme e eu subo com o feixe
 	local function onFuga(ev)
 		local char = lp.Character
 		local root = char and bodyPart(char)
@@ -31029,7 +31369,6 @@ end
 		end)
 	end
 
-	-- Rush de outro jogador: a mesma coreografia (state.rushPath) roda no MEU personagem
 	local function onRush(ev)
 		local _, ach, aroot = plrChar(ev.from)
 		local char = lp.Character
@@ -31114,7 +31453,6 @@ end
 		end)
 	end
 
-	-- resultado do meu golpe: efeito no personagem do outro (so voce ve, igual o resto do script)
 	local function onRes(ev)
 		local _, vchar, vroot = plrChar(ev.from)
 		if not ev.blocked and state.hitStop then
@@ -31146,7 +31484,6 @@ end
 		end
 	end
 
-	-- impacto das variantes no ar do outro jogador (CursedAir): particulas e sons do impacto no personagem dele
 	local function onImpact(ev)
 		local _, c, aroot = plrChar(ev.from)
 		local a = ANIMS[ev.name]
@@ -31164,7 +31501,6 @@ end
 		end
 	end
 
-	-- animacao do outro (soco, dash, manji, crushing blow...) no personagem dele
 	local function onAnim(ev)
 		local _, c, aroot = plrChar(ev.from)
 		local rname = state.reg.anim(ev.name)
@@ -31193,10 +31529,8 @@ end
 		end
 	end
 
-
 	do
 	local N = {}
-	-- ---------- tudo que voce faz com NPC (corpo, anim, ragdoll), Open, aura e impactos: os outros jogadores com o script veem ----------
 	N.npcSend = {}
 	state.npcSend = N.npcSend
 	function N.isNpcModel(m) return m ~= nil and m ~= lp.Character and not Players:GetPlayerFromCharacter(m) end
@@ -31248,7 +31582,6 @@ end
 		return best
 	end
 
-	-- espelho: NPC mexido por outro jogador (Cursed Strikes, Crushing Blow, Open, Rush...) mexe igual aqui
 	N.mirrors = {}
 	function N.mirrorRelease(model)
 		local m = N.mirrors[model]
@@ -31356,13 +31689,10 @@ end
 	state.net = { animstop = N.onAnimStop, npc = N.onNpc, npcend = N.onNpcEnd, npcanim = N.onNpcAnim, npcrag = N.onNpcRag, aura = N.onAura, boom = N.onBoom, fugafx = N.onFugaFx }
 	end
 
-	---------------------------------------------------------------------
-	-- MOVESET REGISTRY + PG (same as the Gojo script): see + take hits from ANY moveset
 	--[==[ TEMPLATE (new character "Hakari"): name anims ANIMS.HakariX = {...}; then
 	  state.reg.add({ prefix = "Hakari", zones = { HakariRush = { delay = 0.4, len = 16, rad = 6, kb = 1.2, hit = 3 } },
 	                  events = { hakariFx = function(ev) end } })
 	  state.reg.send("hakariFx", { x = 1 })   -- send your own event to nearby players with the script ]==]
-	---------------------------------------------------------------------
 		local function myRig() -- reanimate-safe: the real rig can report Health 0 / another RigType, so fall back to the body parts
 		local c, h, r = getRig()
 		if r then return c, h, r end
@@ -31530,8 +31860,6 @@ local PG = { grab = nil }
 		if hum then hum.Jump = false end
 	end))
 
-	-- v2: visuals of the OTHER movesets live in a shared module (one file for every moveset). Change MODULE_URL if you move it.
-	-- If it cannot load, this script still works normally, it just will not show the other movesets' code-built effects.
 	do
 		local MODULE_URL = "https://raw.githubusercontent.com/GGSOZI/sync-combat-by-DuaKNo/main/Moveset_Visuals.lua"
 		local okM, modFn = pcall(function() return loadstring(game:HttpGet(MODULE_URL))() end)
@@ -31586,7 +31914,6 @@ local PG = { grab = nil }
 		elseif state.reg.events[ev.t] then pcall(state.reg.events[ev.t], ev) end
 	end
 
-	-- destrava estados presos (acao que nunca terminou, queda segura, Animator sumido, cooldowns absurdos)
 	local noAnimTicks = 0
 	local function unstick()
 		local now = os.clock()
@@ -31661,7 +31988,6 @@ local PG = { grab = nil }
 		end
 
 		task.spawn(function()
-			-- calibra o relogio do servidor (manda um ping e le o horario que o Firebase gravou)
 			local t0 = nowMs()
 			local ok, res = pcall(httpReq, {
 				Url = base .. "/rooms/" .. room .. "/ev.json",
@@ -31681,7 +32007,6 @@ local PG = { grab = nil }
 			pollLoop(1)
 		end)
 
-		-- manda a fila de eventos em lote
 		task.spawn(function()
 			local lastHere = 0
 			while alive do
@@ -31708,7 +32033,6 @@ local PG = { grab = nil }
 			end
 		end)
 
-		-- vigia: poll travado (requisicao que nunca volta) abre outro loop; destrava estados presos
 		task.spawn(function()
 			while alive do
 				task.wait(1)
@@ -31720,7 +32044,6 @@ local PG = { grab = nil }
 				pcall(unstick)
 			end
 		end)
-		notify("PvP activated", 2)
 	end
 
 	genv.YujiPvpStop = function()
@@ -31737,7 +32060,6 @@ local PG = { grab = nil }
 	startPvp()
 end)()
 
--- creditos: 3 mensagens do proprio Roblox (a 1a com a foto do DuaKNo), todas juntas e somem em 2s
 task.spawn(function()
 	local id
 	pcall(function() id = Players:GetUserIdFromNameAsync("DuaKNo") end)
@@ -31750,14 +32072,13 @@ task.spawn(function()
 			task.wait(0.2)
 		end
 	end
-	task.spawn(send, "Hatred angel moves for NPCs", "By DuaKNo", true)
-	task.spawn(send, "Follow on Instagram", "me_duakno", false)
-	task.spawn(send, "Join Discord server for more", "discord.gg/empgqd5qpq", false)
+	task.spawn(send, "R6 Hatred Angel", "By DuaKNo", false)
+	task.wait(0.15)
+	task.spawn(send, "Follow on Instagram", "Me_duakno", true)
+	task.wait(0.15)
+	task.spawn(send, "Join our Discord server", "discord.gg/empgqd5qpq", false)
 end)
 
----------------------------------------------------------------------
--- ANGEL WINGS (black, animated) + NEON WING POINTS + SONG
----------------------------------------------------------------------
 task.spawn(function()
 	local Players = game:GetService("Players")
 	local RunService = game:GetService("RunService")
@@ -39272,7 +39593,6 @@ local function objToMesh(obj, mirror, keepFace)
 	local data = parseObj(obj, mirror)
 	local pos, nor, vnOf, faces = data[1], data[2], data[3], data[4]
 
-	-- keep only this band's triangles (and the points they use)
 	local newPos, newNor, newFaces, map = {}, {}, {}, {}
 	for _, f in ipairs(faces) do
 		local a, b, c = pos[f[1] + 1], pos[f[2] + 1], pos[f[3] + 1]
@@ -39319,8 +39639,6 @@ local function objToMesh(obj, mirror, keepFace)
 	return table.concat(parts)
 end
 
--- one folder for every file this script saves (meshes + song). Loose files from older versions are
--- moved into it (so nothing is downloaded or built twice) and the old ones are deleted.
 do
 	local FOLDER = "HatredAngel"
 	pcall(function() if makefolder and not (isfolder and isfolder(FOLDER)) then makefolder(FOLDER) end end)
@@ -39347,7 +39665,6 @@ if not (isfile and writefile and readfile and getAsset and string.pack) then
 	return
 end
 
--- only the wing points glow. TIPS = the 6 feather points of the outer wing
 local TIPS = {
 	Vector3.new(1.504, 1.887, 1.036),
 	Vector3.new(1.525, 0.810, 0.975),
@@ -39359,7 +39676,6 @@ local TIPS = {
 }
 local TIP_RADIUS = 1.15 -- how much of each point glows
 
--- which point a spot on the outer wing belongs to (0 = none, stays black)
 local function tipOf(p)
 	local best, bestDist = 0, TIP_RADIUS
 	for i = 1, 6 do
@@ -39710,8 +40026,6 @@ if player.Character then
 end
 	end
 
-	---------------------------------------------------------------- cleanup (hooked into !clear)
-	-- SONG
 	local BASE_URL = "https://raw.githubusercontent.com/GGSOZI/Hatred_AngelTHEME/main/"
 	local INTROS = { -- one of the two is picked at random (50% each); flash = second of the white flash
 		{ url = BASE_URL .. "lv_0_20261214194402.mp3", file = "HatredAngel/HatredAngel_song_v3.mp3", flash = 5.65 },
@@ -39784,7 +40098,6 @@ end
 		return obj.IsLoaded
 	end
 
-	-- downloads a song once (never twice at the same time) and keeps it in the HatredAngel folder
 	local busy = {}
 	local function fetch(info)
 		if not (writefile and readfile and isfile) then return false end
@@ -39807,7 +40120,6 @@ end
 		snd.Volume = SONG_VOLUME
 		snd.Parent = game:GetService("SoundService")
 		if waitLoaded(snd, 5) then return snd end
-		-- an mp4 is a video, so play it in a tiny VideoFrame and keep only the sound
 		snd:Destroy()
 		local holder = newGui(name, -100)
 		local video = Instance.new("VideoFrame")
@@ -39821,7 +40133,6 @@ end
 		return nil
 	end
 
-	---------------- mini player (only for the intro songs) ----------------
 	local barGui
 	local barConns = {}
 	local backSong, backGui
@@ -39930,7 +40241,6 @@ end
 
 	local function playBack() -- coming back from idle
 		task.spawn(function()
-			-- not while the intro is playing (paused is fine), and never restart itself
 			if (song and song.Playing) or (backSong and backSong.Playing) then return end
 			if backSong then
 				backSong.TimePosition = 0
@@ -39975,14 +40285,12 @@ end
 		songBar(snd)
 		local started = os.clock()
 		while alive and snd.TimePosition < info.flash do
-			-- never stuck: if it did not start moving, flash anyway (a paused song just waits)
 			if snd.TimePosition < 0.05 and os.clock() - started > info.flash + 3 then break end
 			RunService.Heartbeat:Wait()
 		end
 		drop()
 	end
 
-	---------------------------------------------------------------- 3 CRYSTALS (black, rainbow after the flash)
 	local function loadCrystals()
 		local HEIGHT, RADIUS, THICK = 1.05, 0.4, 0.05
 		local COLOR_STEP = 0.02 -- smaller = colors change faster
@@ -40084,6 +40392,7 @@ end
 			local c = charge.def.charge
 			local info = {
 				def = charge.def,
+				names = charge.names or { charging = "CrystalCharging", launch = "CrystalLaunch", attack = "CrystalAttack", back = "CrystalReturn", merge = "CrystalMerge" },
 				root = charge.root,
 				base = charge.base,
 				at = os.clock(),
@@ -40091,12 +40400,14 @@ end
 				pass = math.max(c.pass, 0.1),
 				passes = math.clamp(math.floor(c.passes), 1, 12),
 				target = charge.target,
+				combine = charge.def.dashCrystals and 0 or (c.combine or 0.6),
 				paths = {},
 				from = {},
 				done = {},
 			}
 			local right, up, fwd = info.base.RightVector, Vector3.yAxis, info.base.LookVector
 			local T = info.target
+			info.meet = T + Vector3.new(0, 6, 0)
 			for i, cr in ipairs(crystals) do
 				info.from[i] = cr.shown or cr.pos or cr.anchor.Position
 				local side = ({ -right, up, right })[i] or up
@@ -40134,7 +40445,6 @@ end
 			end
 		end
 
-		-- where crystal i is, `age` seconds into the charge
 		local function chargePos(info, i, age, goal)
 			if age < info.time then
 				return info.from[i]:Lerp(orbit(info, age, i), math.min(age / info.time * 2.5, 1))
@@ -40147,9 +40457,15 @@ end
 				if k < 0.5 then return quad(path[1], path[2], path[3], k * 2) end
 				return quad(path[3], path[4], path[5], (k - 0.5) * 2)
 			end
-			local k = math.clamp((a - info.passes * info.pass) / RETURN_TIME, 0, 1)
-			local from = info.paths[i][info.passes][5]
+			local a2 = a - info.passes * info.pass
+			local last = info.paths[i][info.passes][5]
 			local side = ({ -info.base.RightVector, Vector3.yAxis, info.base.RightVector })[i] or Vector3.yAxis
+			if a2 < info.combine then -- the crystals meet above the NPC
+				local k = math.clamp(a2 / info.combine, 0, 1)
+				return bezier(last, last + side * 7 + Vector3.new(0, 4, 0), info.meet + side * 3, info.meet, k * k * (3 - 2 * k))
+			end
+			local from = info.combine > 0 and info.meet or last
+			local k = math.clamp((a2 - info.combine) / RETURN_TIME, 0, 1)
 			return bezier(from, from + side * 12 + Vector3.new(0, 6, 0), goal + side * 9, goal, k * k * (3 - 2 * k))
 		end
 
@@ -40157,29 +40473,37 @@ end
 			local done = info.done
 			if not done.charge then
 				done.charge = true
-				playPhase("CrystalCharging", true)
+				playPhase(info.names.charging, true)
 			end
 			if age >= info.time and not done.launch then
 				done.launch = true
-				state.whiteFlash(0.12)
-				playPhase("CrystalLaunch", true)
+				if not info.names.noFlash then state.whiteFlash(0.12) end
+				playPhase(info.names.launch, true)
 			end
 			local a = age - info.time
 			for p = 1, info.passes do
 				if not done[p] and a >= (p - 0.5) * info.pass then
 					done[p] = true
-					playPhase("CrystalAttack", true)
+					playPhase(info.names.attack, true)
 					local def, last = info.def, p == info.passes
-					pcall(state.hitAt, info.target, info.root, last and def.lastDmg or def.dmg, last and def.lastIdx or def.idx, def.range)
+					if info.def.dashCrystals or not state.npcProfiles["Crystal charge"] then
+						pcall(state.hitAt, info.target, info.root, last and def.lastDmg or def.dmg, last and def.lastIdx or def.idx, def.range)
+					end
 				end
 			end
-			if a >= info.passes * info.pass and not done.back then
+			if a >= info.passes * info.pass and not done.combine then
+				done.combine = true
+				if info.combine > 0 then
+					state.meetPoint, state.meetEnd = info.meet, os.clock() + info.combine + 0.1
+				end
+			end
+			if a >= info.passes * info.pass + info.combine and not done.back then
 				done.back = true
-				playPhase("CrystalReturn", true)
+				if info.combine > 0 and info.names.merge then playPhase(info.names.merge, true) end
+				playPhase(info.names.back, true)
 			end
 		end
 
-		---------------------------------------------------------------- CRYSTAL SHOT: the gun
 		local GUN_ID = "rbxassetid://8245324101" -- "Lighting cannon Gun"
 		local TO_HAND, MORPH_END, SHOT_END = 0.35, 0.9, 2.5
 		local BULLET_DIST, BULLET_TIME = 150, 0.16 -- how far and how long the bullet crystal flies
@@ -40309,7 +40633,6 @@ end
 			local center = hand + look * (length * 0.14) + Vector3.new(0, 0.3, 0)
 			local muzzle = center + look * (length * 0.55)
 
-			-- gun: grows out of the two crystals, shrinks back after the shot
 			local grow = smooth((age - TO_HAND) / (MORPH_END - TO_HAND))
 			local shrink = smooth((age - 2.05) / 0.4)
 			local k = grow * (1 - shrink)
@@ -40346,7 +40669,7 @@ end
 				state.fxAt("CrystalLaunch", lc.model, lc.anchor, "Anchor", true)
 			end
 
-			if shot.done.fire then -- damage everything the bullet passes through
+			if shot.done.fire and not state.npcProfiles["Crystal shot"] then -- damage everything the bullet passes through
 				local reached = math.clamp((age - 1.53) / BULLET_TIME, 0, 1) * BULLET_DIST
 				while shot.swept + 6 <= reached do
 					shot.swept += 6
@@ -40354,11 +40677,9 @@ end
 				end
 			end
 
-			-- where each crystal is
 			local pose = {}
 			local up = CFrame.lookAt(Vector3.zero, look) * CFrame.Angles(-math.pi / 2, 0, 0)
 
-			-- left crystal (1): floats in front of the gun, gets small and goes in through the front
 			local lc = crystals[1]
 			if not shot.done.leftFrom then shot.done.leftFrom = lc.shown or lc.pos end
 			local front = muzzle + look * 2.2 + Vector3.new(0, math.sin(t * 6) * 0.2, 0)
@@ -40379,7 +40700,6 @@ end
 				pose[1] = { pos = bezier(shot.target, shot.target - base.RightVector * 14, goal - base.RightVector * 8, goal, x), size = 1, trail = true }
 			end
 
-			-- middle (2) and right (3): fly to the hand, melt into the gun, come back out
 			for n = 2, 3 do
 				local c = crystals[n]
 				shot.done[n] = shot.done[n] or c.shown or c.pos
@@ -40439,7 +40759,6 @@ end
 				end
 			end
 
-			-- snap after a teleport / respawn, otherwise glide
 			if not follow or (follow.Position - base.Position).Magnitude > 25 then follow = base end
 			follow = follow:Lerp(base, 1 - math.exp(-10 * dt))
 
@@ -40457,9 +40776,10 @@ end
 			end
 			local age = run and (t - run.at)
 			if run then
-				if hum.Health <= 0 or run.root ~= root or age >= run.time + run.pass * run.passes + RETURN_TIME then
+				if hum.Health <= 0 or run.root ~= root or age >= run.time + run.pass * run.passes + run.combine + RETURN_TIME then
 					run = nil
 				else
+					if run.def.dashCrystals and age < run.time then run.base = CFrame.new(root.Position) * run.base.Rotation end
 					chargeEvents(run, age)
 					strike = nil
 				end
@@ -40506,6 +40826,10 @@ end
 					if gunPose.rot then rot = gunPose.rot end
 				end
 				setSize(c, size)
+				local carried = state.limbCarry and state.limbCarry[c.n] -- body part held by this crystal
+				if carried and carried.Parent then
+					carried.CFrame = CFrame.new(pos + Vector3.new(0, -0.5, 0)) * CFrame.Angles(t * 7, t * 4, 0)
+				end
 				c.trail.Enabled = (run ~= nil and age >= run.time) or strike ~= nil or (gunPose ~= nil and gunPose.trail == true)
 				if c.trail.Enabled then
 					c.trail.Color = ColorSequence.new(state.newColor())
@@ -40520,7 +40844,6 @@ end
 					parts[#parts + 1] = piece.p
 					local rel = piece.cf
 					cfs[#cfs + 1] = cf * (rel.Rotation + rel.Position * math.max(size, 0.05))
-					-- every side gets its own random color (both wedges of a side match)
 					if recolor then
 						if piece.face ~= lastFace then
 							lastFace, faceColor = piece.face, state.newColor()
@@ -40609,8 +40932,6 @@ end
 	end)
 end)
 
-
--- your saved Ability Editor settings (if you paste your own ABILITY_EDITOR_SAVED above the script, that one is used instead)
 do
 	local genv0 = (getgenv and getgenv()) or _G
 	genv0.ABILITY_EDITOR_SAVED = genv0.ABILITY_EDITOR_SAVED or {
@@ -40631,138 +40952,159 @@ do
 	["absolusionSlash"] = { values = { cooldown = 7.5, damage = 40, range = 9 }, movement = {
 	}, fx = {
 		{ ref = "sfx|67", name = "screech", t = 0, data = {["props"]={{"SoundId","rbxassetid://8918231782"},{"Volume",3},{"PlaybackSpeed",1.2},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["dur"]=1,["name"]="screech",["ref"]="sfx|67",["kind"]="sfx",["t"]=0,["dur0"]=2.69,["pos"]=true} },
-		{ ref = "file|2676", name = "slashenabled6", t = 0, data = {["enabled"]=true,["dur"]=1,["mount"]={["cf"]=CFrame.new(0,1,0,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=6,["props"]={{"Texture","rbxassetid://18467797032"},{"Rate",40},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(0.00075,0.00075)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1373,8.66958,3.67409),NumberSequenceKeypoint.new(0.4873,20.3614,6.73583),NumberSequenceKeypoint.new(1,29.2145,7.751)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.00411937,0),NumberSequenceKeypoint.new(0.2,0.0192443,0),NumberSequenceKeypoint.new(0.3,0.0531028,0),NumberSequenceKeypoint.new(0.4,0.129189,0),NumberSequenceKeypoint.new(0.5,0.701427,0),NumberSequenceKeypoint.new(0.6,0.892492,0),NumberSequenceKeypoint.new(0.7,0.953378,0),NumberSequenceKeypoint.new(0.8,0.982716,0),NumberSequenceKeypoint.new(0.9,0.996251,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(4000,4000)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",2},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-4},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",145}},["name"]="slashenabled6",["scale"]=0.7,["ref"]="file|2676",["kind"]="vfx",["dur0"]=1.5,["t"]=0} },
-		{ ref = "sfxf|1760", name = "UnleashWhoosh", t = 0.35, data = {["pos"]=true,["t"]=0.35,["name"]="UnleashWhoosh",["kind"]="sfx",["dur"]=1.53,["ref"]="sfxf|1760",["dur0"]=1.5305,["props"]={{"SoundId","rbxassetid://122300114891560"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|2329", name = "Quick Crescent", t = 0.45, data = {["enabled"]=false,["dur"]=1.25,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.45,["emit"]=5,["props"]={{"Texture","rbxassetid://12018086505"},{"Rate",20},{"Lifetime",NumberRange.new(0.25,0.75)},{"Speed",NumberRange.new(5,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1,1),NumberSequenceKeypoint.new(0.1,5.54773,2),NumberSequenceKeypoint.new(0.2,6.99886,2),NumberSequenceKeypoint.new(0.3,7.93354,2),NumberSequenceKeypoint.new(0.4,8.59693,2),NumberSequenceKeypoint.new(0.5,9.0836,2),NumberSequenceKeypoint.new(0.6,9.44151,2),NumberSequenceKeypoint.new(0.7,9.69843,2),NumberSequenceKeypoint.new(0.8,9.87138,2),NumberSequenceKeypoint.new(0.9,9.97038,2),NumberSequenceKeypoint.new(1,10,2),NumberSequenceKeypoint.new(1,10,2)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.75,0.0272),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-500,500)},{"RotSpeed",NumberRange.new(-81.0818,162.164)},{"SpreadAngle",Vector2.new(5,5)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(0.810818,0.810818)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Quick Crescent",["scale"]=1.4,["ref"]="file|2329",["kind"]="vfx",["dur0"]=1.25,["class"]="ParticleEmitter"} },
-		{ ref = "sfxf|1759", name = "Unleash", t = 0.5, data = {["pos"]=true,["t"]=0.5,["name"]="Unleash",["kind"]="sfx",["dur"]=3.48,["ref"]="sfxf|1759",["dur0"]=3.47948,["props"]={{"SoundId","rbxassetid://136614680551054"},{"Volume",2.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|738", name = "Crescents2", t = 0.5, data = {["enabled"]=false,["dur"]=1.75,["mount"]={["cf"]=CFrame.new(0,1.5,-4,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=5,["props"]={{"Texture","rbxassetid://118490842148615"},{"Rate",25},{"Lifetime",NumberRange.new(0.5,1.25)},{"Speed",NumberRange.new(0.09375,0.09375)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,4.6875,18.75),NumberSequenceKeypoint.new(0.0163131,11.4927,18.75),NumberSequenceKeypoint.new(0.0269994,14.8855,18.75),NumberSequenceKeypoint.new(0.040461,18.2642,18.75),NumberSequenceKeypoint.new(0.0577283,21.6184,18.75),NumberSequenceKeypoint.new(0.0800411,24.9301,18.75),NumberSequenceKeypoint.new(0.108829,28.1702,18.75),NumberSequenceKeypoint.new(0.145612,31.2939,18.75),NumberSequenceKeypoint.new(0.19172,34.2374,18.75),NumberSequenceKeypoint.new(0.247835,36.9245,18.75),NumberSequenceKeypoint.new(0.31358,39.2841,18.75),NumberSequenceKeypoint.new(0.38752,41.2738,18.75),NumberSequenceKeypoint.new(0.467677,42.8906,18.75),NumberSequenceKeypoint.new(0.552141,44.1635,18.75),NumberSequenceKeypoint.new(0.639403,45.1365,18.75),NumberSequenceKeypoint.new(0.728405,45.8559,18.75),NumberSequenceKeypoint.new(0.818445,46.3633,18.75),NumberSequenceKeypoint.new(0.909071,46.6934,18.75),NumberSequenceKeypoint.new(1,46.875,18.75)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.16263,Color3.new(0.63775,0.63775,0.63775)),ColorSequenceKeypoint.new(1,Color3.new(0.631373,0.631373,0.631373))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0285326,0.30597,0),NumberSequenceKeypoint.new(0.0856113,0.351021,0),NumberSequenceKeypoint.new(0.11127,0.406875,0),NumberSequenceKeypoint.new(0.172387,0.577358,0),NumberSequenceKeypoint.new(0.196411,0.633544,0),NumberSequenceKeypoint.new(0.225778,0.68858,0),NumberSequenceKeypoint.new(0.262322,0.74166,0),NumberSequenceKeypoint.new(0.307504,0.791679,0),NumberSequenceKeypoint.new(0.362057,0.837341,0),NumberSequenceKeypoint.new(0.425669,0.877447,0),NumberSequenceKeypoint.new(0.497038,0.911258,0),NumberSequenceKeypoint.new(0.574347,0.938668,0),NumberSequenceKeypoint.new(0.655809,0.960095,0),NumberSequenceKeypoint.new(0.739982,0.976227,0),NumberSequenceKeypoint.new(0.825832,0.98781,0),NumberSequenceKeypoint.new(0.912656,0.995536,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-180,180)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0.25},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Custom},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(16,16)},{"FlipbookStartRandom",false},{"Brightness",10}},["name"]="Crescents2",["scale"]=0.55,["ref"]="file|738",["kind"]="vfx",["dur0"]=1.75,["class"]="ParticleEmitter"} },
-		{ ref = "file|2914", name = "Sparks", t = 0.55, data = {["enabled"]=false,["dur"]=0.82,["mount"]={["cf"]=CFrame.new(0,1.5,-4,1,0,0,0,1,0,0,0,1)},["t"]=0.55,["emit"]=12,["props"]={{"Texture","rbxassetid://14005903992"},{"Rate",187.5},{"Lifetime",NumberRange.new(0.24,0.32)},{"Speed",NumberRange.new(90,90)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,3,0),NumberSequenceKeypoint.new(0.418458,6.5,0),NumberSequenceKeypoint.new(1,7.5625,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0439147,0,0),NumberSequenceKeypoint.new(0.155583,0.65,0),NumberSequenceKeypoint.new(0.29862,0.9,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-90,-90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",8.75},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.25,1.25)},{"FlipbookStartRandom",false},{"Brightness",3}},["name"]="Sparks",["scale"]=1,["ref"]="file|2914",["kind"]="vfx",["dur0"]=0.82,["class"]="ParticleEmitter"} },
-		{ ref = "sfxf|527", name = "Hit", t = 0.55, data = {["pos"]=true,["t"]=0.55,["name"]="Hit",["kind"]="sfx",["dur"]=4.88,["ref"]="sfxf|527",["dur0"]=4.88367,["props"]={{"SoundId","rbxassetid://112053484765331"},{"Volume",2.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|2593", name = "Shockwave", t = 0.55, data = {["enabled"]=false,["dur"]=0.633333,["mount"]={["cf"]=CFrame.new(0,1,-4,1,0,0,0,1,0,0,0,1)},["t"]=0.55,["emit"]=20,["props"]={{"Texture","rbxassetid://12911962998"},{"Rate",30},{"Lifetime",NumberRange.new(0.133333,0.133333)},{"Speed",NumberRange.new(0.001,0.001)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,11.7093,0),NumberSequenceKeypoint.new(0.2,16.7887,0),NumberSequenceKeypoint.new(0.3,20.4434,0),NumberSequenceKeypoint.new(0.4,23.2271,0),NumberSequenceKeypoint.new(0.5,25.3693,0),NumberSequenceKeypoint.new(0.6,26.9955,0),NumberSequenceKeypoint.new(0.7,28.1842,0),NumberSequenceKeypoint.new(0.8,28.9898,0),NumberSequenceKeypoint.new(0.9,29.4516,0),NumberSequenceKeypoint.new(1,29.6,0),NumberSequenceKeypoint.new(1,29.6,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0840652,0.9,0),NumberSequenceKeypoint.new(0.161857,0.13125,0),NumberSequenceKeypoint.new(0.276035,0.74375,0),NumberSequenceKeypoint.new(0.375157,0.91875,0),NumberSequenceKeypoint.new(0.632371,0.98125,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",4.5},{"EmissionDirection",Enum.NormalId.Bottom},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1.5,1.5)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Shockwave",["scale"]=0.6,["ref"]="file|2593",["kind"]="vfx",["dur0"]=0.633333,["class"]="ParticleEmitter"} },
-		{ ref = "file|3187", name = "Star", t = 0.55, data = {["enabled"]=true,["dur"]=0.3,["mount"]={["cf"]=CFrame.new(0,1.5,-4,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=10,["props"]={{"Texture","rbxassetid://8905832887"},{"Rate",5},{"Lifetime",NumberRange.new(0.25,0.25)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,6,0),NumberSequenceKeypoint.new(1,6,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.972549,0.564706)),ColorSequenceKeypoint.new(1,Color3.new(1,0.972549,0.564706))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.174863,0.26875,0),NumberSequenceKeypoint.new(0.495902,0,0),NumberSequenceKeypoint.new(0.804645,0.2375,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(180,180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.306011,0.225,0.0918033),NumberSequenceKeypoint.new(0.5,0.225,0.15),NumberSequenceKeypoint.new(0.728142,0.225,0.0815574),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.5,1.5)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Star",["scale"]=1.2,["ref"]="file|3187",["kind"]="vfx",["dur0"]=1.5,["t"]=0.55} },
-		{ ref = "sfxf|698", name = "HitOpen", t = 0.58, data = {["pos"]=true,["t"]=0.58,["name"]="HitOpen",["kind"]="sfx",["dur"]=2.56,["ref"]="sfxf|698",["dur0"]=2.5615,["props"]={{"SoundId","rbxassetid://129812008624405"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|2350", name = "RainbowCirc", t = 0.9, data = {["enabled"]=false,["dur"]=2,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.9,["emit"]=4,["props"]={{"Texture","rbxassetid://11751891032"},{"Rate",25},{"Lifetime",NumberRange.new(1,1.5)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,49.4846,0),NumberSequenceKeypoint.new(0.2,69.8297,0),NumberSequenceKeypoint.new(0.3,81.6593,0),NumberSequenceKeypoint.new(0.4,89.1283,0),NumberSequenceKeypoint.new(0.5,93.9531,0),NumberSequenceKeypoint.new(0.6,97.0407,0),NumberSequenceKeypoint.new(0.7,98.9408,0),NumberSequenceKeypoint.new(0.8,100.017,0),NumberSequenceKeypoint.new(0.9,100.528,0),NumberSequenceKeypoint.new(1,100.663,0),NumberSequenceKeypoint.new(1,100.663,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.849162,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(-10,10)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-0.3},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",0.5}},["name"]="RainbowCirc",["scale"]=1,["ref"]="file|2350",["kind"]="vfx",["dur0"]=2,["class"]="ParticleEmitter"} },
-		{ ref = "file|2674", name = "slashenabled4", t = 0.9, data = {["enabled"]=true,["dur"]=0.2,["mount"]={["cf"]=CFrame.new(0,1,-8,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18466631249"},{"Rate",200},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,1200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.198962,Color3.new(0.927461,0.976958,1)),ColorSequenceKeypoint.new(0.3391,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.50173,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.655709,Color3.new(1,1,0)),ColorSequenceKeypoint.new(0.849481,Color3.new(1,0.965116,0.984815)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Sphere},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",50}},["name"]="slashenabled4",["scale"]=0.7,["ref"]="file|2674",["kind"]="vfx",["dur0"]=1.5,["t"]=0.9} },
-		{ ref = "file|156", name = "Absorb", t = 1, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,1,-8,1,0,0,0,1,0,0,0,1)},["t"]=1,["emit"]=15,["props"]={{"Texture","rbxassetid://10357935135"},{"Rate",100},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(0.0046656,0.0046656)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,50,0),NumberSequenceKeypoint.new(0.333333,33.3333,0),NumberSequenceKeypoint.new(0.666667,16.6667,0),NumberSequenceKeypoint.new(1,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0923423,0.8375,0),NumberSequenceKeypoint.new(0.182432,0.7,0),NumberSequenceKeypoint.new(0.322581,0.2875,0),NumberSequenceKeypoint.new(0.559677,0,0),NumberSequenceKeypoint.new(0.627419,0,0),NumberSequenceKeypoint.new(0.845161,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-2},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",30}},["name"]="Absorb",["scale"]=0.8,["ref"]="file|156",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|2672", name = "slashenabled3", t = 1, data = {["enabled"]=true,["dur"]=0.1,["mount"]={["cf"]=CFrame.new(0,1,-8,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18462485243"},{"Rate",400},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,400)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.311419,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.491349,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.707612,Color3.new(1,1,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",100}},["name"]="slashenabled3",["scale"]=0.7,["ref"]="file|2672",["kind"]="vfx",["dur0"]=1.5,["t"]=1} },
+		{ ref = "file|2676", name = "slashenabled6", t = 0, data = {["enabled"]=true,["dur"]=1,["mount"]={["cf"]=CFrame.new(0,1,0,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=6,["props"]={{"Texture","rbxassetid://18467797032"},{"Rate",40},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(0.00075,0.00075)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1373,8.66958,3.67409),NumberSequenceKeypoint.new(0.4873,20.3614,6.73583),NumberSequenceKeypoint.new(1,29.2145,7.751)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.00411937,0),NumberSequenceKeypoint.new(0.2,0.0192443,0),NumberSequenceKeypoint.new(0.3,0.0531028,0),NumberSequenceKeypoint.new(0.4,0.129189,0),NumberSequenceKeypoint.new(0.5,0.701427,0),NumberSequenceKeypoint.new(0.6,0.892492,0),NumberSequenceKeypoint.new(0.7,0.953378,0),NumberSequenceKeypoint.new(0.8,0.982716,0),NumberSequenceKeypoint.new(0.9,0.996251,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(4000,4000)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",2},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-4},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",145}},["name"]="slashenabled6",["scale"]=0.7,["kind"]="vfx",["ref"]="file|2676",["dur0"]=1.5,["t"]=0} },
+		{ ref = "sfxf|1760", name = "UnleashWhoosh", t = 0.35, data = {["pos"]=true,["ref"]="sfxf|1760",["name"]="UnleashWhoosh",["t"]=0.35,["dur"]=1.53,["kind"]="sfx",["dur0"]=1.5305,["props"]={{"SoundId","rbxassetid://122300114891560"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|2329", name = "Quick Crescent", t = 0.45, data = {["enabled"]=false,["dur"]=1.25,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.45,["emit"]=5,["props"]={{"Texture","rbxassetid://12018086505"},{"Rate",20},{"Lifetime",NumberRange.new(0.25,0.75)},{"Speed",NumberRange.new(5,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1,1),NumberSequenceKeypoint.new(0.1,5.54773,2),NumberSequenceKeypoint.new(0.2,6.99886,2),NumberSequenceKeypoint.new(0.3,7.93354,2),NumberSequenceKeypoint.new(0.4,8.59693,2),NumberSequenceKeypoint.new(0.5,9.0836,2),NumberSequenceKeypoint.new(0.6,9.44151,2),NumberSequenceKeypoint.new(0.7,9.69843,2),NumberSequenceKeypoint.new(0.8,9.87138,2),NumberSequenceKeypoint.new(0.9,9.97038,2),NumberSequenceKeypoint.new(1,10,2),NumberSequenceKeypoint.new(1,10,2)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.75,0.0272),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-500,500)},{"RotSpeed",NumberRange.new(-81.0818,162.164)},{"SpreadAngle",Vector2.new(5,5)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(0.810818,0.810818)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Quick Crescent",["scale"]=1.4,["kind"]="vfx",["ref"]="file|2329",["dur0"]=1.25,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|1759", name = "Unleash", t = 0.5, data = {["pos"]=true,["ref"]="sfxf|1759",["name"]="Unleash",["t"]=0.5,["dur"]=3.48,["kind"]="sfx",["dur0"]=3.47948,["props"]={{"SoundId","rbxassetid://136614680551054"},{"Volume",2.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|738", name = "Crescents2", t = 0.5, data = {["enabled"]=false,["dur"]=1.75,["mount"]={["cf"]=CFrame.new(0,1.5,-4,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=5,["props"]={{"Texture","rbxassetid://118490842148615"},{"Rate",25},{"Lifetime",NumberRange.new(0.5,1.25)},{"Speed",NumberRange.new(0.09375,0.09375)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,4.6875,18.75),NumberSequenceKeypoint.new(0.0163131,11.4927,18.75),NumberSequenceKeypoint.new(0.0269994,14.8855,18.75),NumberSequenceKeypoint.new(0.040461,18.2642,18.75),NumberSequenceKeypoint.new(0.0577283,21.6184,18.75),NumberSequenceKeypoint.new(0.0800411,24.9301,18.75),NumberSequenceKeypoint.new(0.108829,28.1702,18.75),NumberSequenceKeypoint.new(0.145612,31.2939,18.75),NumberSequenceKeypoint.new(0.19172,34.2374,18.75),NumberSequenceKeypoint.new(0.247835,36.9245,18.75),NumberSequenceKeypoint.new(0.31358,39.2841,18.75),NumberSequenceKeypoint.new(0.38752,41.2738,18.75),NumberSequenceKeypoint.new(0.467677,42.8906,18.75),NumberSequenceKeypoint.new(0.552141,44.1635,18.75),NumberSequenceKeypoint.new(0.639403,45.1365,18.75),NumberSequenceKeypoint.new(0.728405,45.8559,18.75),NumberSequenceKeypoint.new(0.818445,46.3633,18.75),NumberSequenceKeypoint.new(0.909071,46.6934,18.75),NumberSequenceKeypoint.new(1,46.875,18.75)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.16263,Color3.new(0.63775,0.63775,0.63775)),ColorSequenceKeypoint.new(1,Color3.new(0.631373,0.631373,0.631373))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0285326,0.30597,0),NumberSequenceKeypoint.new(0.0856113,0.351021,0),NumberSequenceKeypoint.new(0.11127,0.406875,0),NumberSequenceKeypoint.new(0.172387,0.577358,0),NumberSequenceKeypoint.new(0.196411,0.633544,0),NumberSequenceKeypoint.new(0.225778,0.68858,0),NumberSequenceKeypoint.new(0.262322,0.74166,0),NumberSequenceKeypoint.new(0.307504,0.791679,0),NumberSequenceKeypoint.new(0.362057,0.837341,0),NumberSequenceKeypoint.new(0.425669,0.877447,0),NumberSequenceKeypoint.new(0.497038,0.911258,0),NumberSequenceKeypoint.new(0.574347,0.938668,0),NumberSequenceKeypoint.new(0.655809,0.960095,0),NumberSequenceKeypoint.new(0.739982,0.976227,0),NumberSequenceKeypoint.new(0.825832,0.98781,0),NumberSequenceKeypoint.new(0.912656,0.995536,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-180,180)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0.25},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Custom},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(16,16)},{"FlipbookStartRandom",false},{"Brightness",10}},["name"]="Crescents2",["scale"]=0.55,["kind"]="vfx",["ref"]="file|738",["dur0"]=1.75,["class"]="ParticleEmitter"} },
+		{ ref = "file|3187", name = "Star", t = 0.55, data = {["enabled"]=true,["dur"]=0.3,["mount"]={["cf"]=CFrame.new(0,1.5,-4,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=10,["props"]={{"Texture","rbxassetid://8905832887"},{"Rate",5},{"Lifetime",NumberRange.new(0.25,0.25)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,6,0),NumberSequenceKeypoint.new(1,6,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.972549,0.564706)),ColorSequenceKeypoint.new(1,Color3.new(1,0.972549,0.564706))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.174863,0.26875,0),NumberSequenceKeypoint.new(0.495902,0,0),NumberSequenceKeypoint.new(0.804645,0.2375,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(180,180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.306011,0.225,0.0918033),NumberSequenceKeypoint.new(0.5,0.225,0.15),NumberSequenceKeypoint.new(0.728142,0.225,0.0815574),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.5,1.5)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Star",["scale"]=1.2,["kind"]="vfx",["ref"]="file|3187",["dur0"]=1.5,["t"]=0.55} },
+		{ ref = "sfxf|527", name = "Hit", t = 0.55, data = {["pos"]=true,["ref"]="sfxf|527",["name"]="Hit",["t"]=0.55,["dur"]=4.88,["kind"]="sfx",["dur0"]=4.88367,["props"]={{"SoundId","rbxassetid://112053484765331"},{"Volume",2.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|2593", name = "Shockwave", t = 0.55, data = {["enabled"]=false,["dur"]=0.633333,["mount"]={["cf"]=CFrame.new(0,1,-4,1,0,0,0,1,0,0,0,1)},["t"]=0.55,["emit"]=20,["props"]={{"Texture","rbxassetid://12911962998"},{"Rate",30},{"Lifetime",NumberRange.new(0.133333,0.133333)},{"Speed",NumberRange.new(0.001,0.001)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,11.7093,0),NumberSequenceKeypoint.new(0.2,16.7887,0),NumberSequenceKeypoint.new(0.3,20.4434,0),NumberSequenceKeypoint.new(0.4,23.2271,0),NumberSequenceKeypoint.new(0.5,25.3693,0),NumberSequenceKeypoint.new(0.6,26.9955,0),NumberSequenceKeypoint.new(0.7,28.1842,0),NumberSequenceKeypoint.new(0.8,28.9898,0),NumberSequenceKeypoint.new(0.9,29.4516,0),NumberSequenceKeypoint.new(1,29.6,0),NumberSequenceKeypoint.new(1,29.6,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0840652,0.9,0),NumberSequenceKeypoint.new(0.161857,0.13125,0),NumberSequenceKeypoint.new(0.276035,0.74375,0),NumberSequenceKeypoint.new(0.375157,0.91875,0),NumberSequenceKeypoint.new(0.632371,0.98125,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",4.5},{"EmissionDirection",Enum.NormalId.Bottom},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1.5,1.5)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Shockwave",["scale"]=0.6,["kind"]="vfx",["ref"]="file|2593",["dur0"]=0.633333,["class"]="ParticleEmitter"} },
+		{ ref = "file|2914", name = "Sparks", t = 0.55, data = {["enabled"]=false,["dur"]=0.82,["mount"]={["cf"]=CFrame.new(0,1.5,-4,1,0,0,0,1,0,0,0,1)},["t"]=0.55,["emit"]=12,["props"]={{"Texture","rbxassetid://14005903992"},{"Rate",187.5},{"Lifetime",NumberRange.new(0.24,0.32)},{"Speed",NumberRange.new(90,90)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,3,0),NumberSequenceKeypoint.new(0.418458,6.5,0),NumberSequenceKeypoint.new(1,7.5625,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0439147,0,0),NumberSequenceKeypoint.new(0.155583,0.65,0),NumberSequenceKeypoint.new(0.29862,0.9,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-90,-90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",8.75},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.25,1.25)},{"FlipbookStartRandom",false},{"Brightness",3}},["name"]="Sparks",["scale"]=1,["kind"]="vfx",["ref"]="file|2914",["dur0"]=0.82,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|698", name = "HitOpen", t = 0.58, data = {["pos"]=true,["ref"]="sfxf|698",["name"]="HitOpen",["t"]=0.58,["dur"]=2.56,["kind"]="sfx",["dur0"]=2.5615,["props"]={{"SoundId","rbxassetid://129812008624405"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|2674", name = "slashenabled4", t = 0.9, data = {["enabled"]=true,["dur"]=0.2,["mount"]={["cf"]=CFrame.new(0,1,-8,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18466631249"},{"Rate",200},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,1200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.198962,Color3.new(0.927461,0.976958,1)),ColorSequenceKeypoint.new(0.3391,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.50173,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.655709,Color3.new(1,1,0)),ColorSequenceKeypoint.new(0.849481,Color3.new(1,0.965116,0.984815)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Sphere},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",50}},["name"]="slashenabled4",["scale"]=0.7,["kind"]="vfx",["ref"]="file|2674",["dur0"]=1.5,["t"]=0.9} },
+		{ ref = "file|2350", name = "RainbowCirc", t = 0.9, data = {["enabled"]=false,["dur"]=2,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.9,["emit"]=4,["props"]={{"Texture","rbxassetid://11751891032"},{"Rate",25},{"Lifetime",NumberRange.new(1,1.5)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,49.4846,0),NumberSequenceKeypoint.new(0.2,69.8297,0),NumberSequenceKeypoint.new(0.3,81.6593,0),NumberSequenceKeypoint.new(0.4,89.1283,0),NumberSequenceKeypoint.new(0.5,93.9531,0),NumberSequenceKeypoint.new(0.6,97.0407,0),NumberSequenceKeypoint.new(0.7,98.9408,0),NumberSequenceKeypoint.new(0.8,100.017,0),NumberSequenceKeypoint.new(0.9,100.528,0),NumberSequenceKeypoint.new(1,100.663,0),NumberSequenceKeypoint.new(1,100.663,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.849162,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(-10,10)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-0.3},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",0.5}},["name"]="RainbowCirc",["scale"]=1,["kind"]="vfx",["ref"]="file|2350",["dur0"]=2,["class"]="ParticleEmitter"} },
 		{ ref = "sfx|37", name = "Hit", t = 1, data = {["props"]={{"SoundId","rbxassetid://90164219007232"},{"Volume",5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["dur"]=1.08,["name"]="Hit",["ref"]="sfx|37",["kind"]="sfx",["t"]=1,["dur0"]=1.08,["pos"]=true} },
-		{ ref = "file|2671", name = "slashenabled3", t = 1.1, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-8,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18462485243"},{"Rate",200},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,400)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.311419,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.491349,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.707612,Color3.new(1,1,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Sphere},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",100}},["name"]="slashenabled3",["scale"]=0.7,["ref"]="file|2671",["kind"]="vfx",["dur0"]=1.5,["t"]=1.1} },
-		{ ref = "file|2673", name = "slashenabled4", t = 1.2, data = {["enabled"]=true,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,1,-8,-1,0,0,0,1,0,0,0,-1)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18466631249"},{"Rate",400},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,1200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.198962,Color3.new(0.927461,0.976958,1)),ColorSequenceKeypoint.new(0.3391,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.50173,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.655709,Color3.new(1,1,0)),ColorSequenceKeypoint.new(0.849481,Color3.new(1,0.965116,0.984815)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",50}},["name"]="slashenabled4",["scale"]=0.7,["ref"]="file|2673",["kind"]="vfx",["dur0"]=1.5,["t"]=1.2} },
+		{ ref = "file|2672", name = "slashenabled3", t = 1, data = {["enabled"]=true,["dur"]=0.1,["mount"]={["cf"]=CFrame.new(0,1,-8,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18462485243"},{"Rate",400},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,400)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.311419,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.491349,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.707612,Color3.new(1,1,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",100}},["name"]="slashenabled3",["scale"]=0.7,["kind"]="vfx",["ref"]="file|2672",["dur0"]=1.5,["t"]=1} },
+		{ ref = "file|156", name = "Absorb", t = 1, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,1,-8,1,0,0,0,1,0,0,0,1)},["t"]=1,["emit"]=15,["props"]={{"Texture","rbxassetid://10357935135"},{"Rate",100},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(0.0046656,0.0046656)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,50,0),NumberSequenceKeypoint.new(0.333333,33.3333,0),NumberSequenceKeypoint.new(0.666667,16.6667,0),NumberSequenceKeypoint.new(1,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0923423,0.8375,0),NumberSequenceKeypoint.new(0.182432,0.7,0),NumberSequenceKeypoint.new(0.322581,0.2875,0),NumberSequenceKeypoint.new(0.559677,0,0),NumberSequenceKeypoint.new(0.627419,0,0),NumberSequenceKeypoint.new(0.845161,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-2},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",30}},["name"]="Absorb",["scale"]=0.8,["kind"]="vfx",["ref"]="file|156",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|2671", name = "slashenabled3", t = 1.1, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-8,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18462485243"},{"Rate",200},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,400)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.311419,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.491349,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.707612,Color3.new(1,1,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Sphere},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",100}},["name"]="slashenabled3",["scale"]=0.7,["kind"]="vfx",["ref"]="file|2671",["dur0"]=1.5,["t"]=1.1} },
+		{ ref = "file|2673", name = "slashenabled4", t = 1.2, data = {["enabled"]=true,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,1,-8,-1,0,0,0,1,0,0,0,-1)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18466631249"},{"Rate",400},{"Lifetime",NumberRange.new(0.04,0.04)},{"Speed",NumberRange.new(0,1200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,19.3041,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(0.198962,Color3.new(0.927461,0.976958,1)),ColorSequenceKeypoint.new(0.3391,Color3.new(0,0.682353,1)),ColorSequenceKeypoint.new(0.50173,Color3.new(1,0,0.564706)),ColorSequenceKeypoint.new(0.655709,Color3.new(1,1,0)),ColorSequenceKeypoint.new(0.849481,Color3.new(1,0.965116,0.984815)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-4},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,6,12)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",50}},["name"]="slashenabled4",["scale"]=0.7,["kind"]="vfx",["ref"]="file|2673",["dur0"]=1.5,["t"]=1.2} },
 	} },
 	["dashies"] = { values = { cooldown = 5, damage = 30, range = 8, dashAt = 1, dashTime = 1, dashSpeed = 70 }, movement = {
 	}, fx = {
 		{ ref = "sfx|19", name = "Charge", t = 0, data = {["props"]={{"SoundId","rbxassetid://137463716"},{"Volume",1},{"PlaybackSpeed",1.5},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["dur"]=1,["name"]="Charge",["ref"]="sfx|19",["kind"]="sfx",["t"]=0,["dur0"]=1.18,["pos"]=true} },
-		{ ref = "file|2676", name = "slashenabled6", t = 0, data = {["enabled"]=true,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,0,0,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18467797032"},{"Rate",40},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(0.00075,0.00075)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1373,8.66958,3.67409),NumberSequenceKeypoint.new(0.4873,20.3614,6.73583),NumberSequenceKeypoint.new(1,29.2145,7.751)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.00411937,0),NumberSequenceKeypoint.new(0.2,0.0192443,0),NumberSequenceKeypoint.new(0.3,0.0531028,0),NumberSequenceKeypoint.new(0.4,0.129189,0),NumberSequenceKeypoint.new(0.5,0.701427,0),NumberSequenceKeypoint.new(0.6,0.892492,0),NumberSequenceKeypoint.new(0.7,0.953378,0),NumberSequenceKeypoint.new(0.8,0.982716,0),NumberSequenceKeypoint.new(0.9,0.996251,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(4000,4000)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",2},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-4},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",145}},["follow"]=true,["scale"]=1,["name"]="slashenabled6",["dur0"]=1.5,["ref"]="file|2676",["kind"]="vfx",["t"]=0} },
-		{ ref = "file|610", name = "Charge", t = 0, data = {["enabled"]=true,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18880914501"},{"Rate",8},{"Lifetime",NumberRange.new(0.264331,0.264331)},{"Speed",NumberRange.new(0.000192186,0.000192186)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5.21268,0),NumberSequenceKeypoint.new(1,5.21268,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.435294,0.972549,0.8)),ColorSequenceKeypoint.new(1,Color3.new(0.435294,0.972549,0.8))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(-360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-15},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(4.10454,4.10454)},{"FlipbookStartRandom",false},{"Brightness",15}},["follow"]=true,["scale"]=2,["name"]="Charge",["dur0"]=1.5,["ref"]="file|610",["kind"]="vfx",["t"]=0} },
-		{ ref = "file|618", name = "Charge", t = 0, data = {["enabled"]=false,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://18880914501"},{"Rate",13.1707},{"Lifetime",NumberRange.new(0.160557,0.160557)},{"Speed",NumberRange.new(0.000377281,0.000377281)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,6.21564,0),NumberSequenceKeypoint.new(1,6.21564,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.435294,0.972549,0.8)),ColorSequenceKeypoint.new(1,Color3.new(0.435294,0.972549,0.8))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(-360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-15},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(6.75745,6.75745)},{"FlipbookStartRandom",false},{"Brightness",15}},["follow"]=true,["scale"]=2,["name"]="Charge",["dur0"]=0.660557,["ref"]="file|618",["kind"]="vfx",["class"]="ParticleEmitter"} },
-		{ ref = "file|3636", name = "Wind1", t = 0.2, data = {["enabled"]=false,["dur"]=0.75,["mount"]={["cf"]=CFrame.new(0,1,0,1,0,0,0,1,0,0,0,1)},["t"]=0.2,["emit"]=25,["props"]={{"Texture","rbxassetid://110373115907724"},{"Rate",5},{"Lifetime",NumberRange.new(0.25,0.25)},{"Speed",NumberRange.new(-468.75,-234.375)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,12.1875,7.5),NumberSequenceKeypoint.new(0.0157326,13.9274,7.5),NumberSequenceKeypoint.new(0.0347707,15.6528,7.5),NumberSequenceKeypoint.new(0.0573985,17.3593,7.5),NumberSequenceKeypoint.new(0.0839124,19.0412,7.5),NumberSequenceKeypoint.new(0.114609,20.692,7.5),NumberSequenceKeypoint.new(0.149773,22.3035,7.5),NumberSequenceKeypoint.new(0.189656,23.8664,7.5),NumberSequenceKeypoint.new(0.234449,25.3705,7.5),NumberSequenceKeypoint.new(0.284253,26.8044,7.5),NumberSequenceKeypoint.new(0.339054,28.1567,7.5),NumberSequenceKeypoint.new(0.398705,29.4167,7.5),NumberSequenceKeypoint.new(0.462918,30.5752,7.5),NumberSequenceKeypoint.new(0.531286,31.6253,7.5),NumberSequenceKeypoint.new(0.603316,32.5632,7.5),NumberSequenceKeypoint.new(0.678465,33.388,7.5),NumberSequenceKeypoint.new(0.756191,34.1016,7.5),NumberSequenceKeypoint.new(0.835983,34.7082,7.5),NumberSequenceKeypoint.new(0.917383,35.2138,7.5),NumberSequenceKeypoint.new(1,35.625,7.5)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.160326,0.865672,0.0520406),NumberSequenceKeypoint.new(0.501359,0.895522,0.104478),NumberSequenceKeypoint.new(1,0.85,0.125)})},{"Rotation",NumberRange.new(-90,-90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(25,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",1},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0},{"LightInfluence",0.5},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Inward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",5}},["follow"]=true,["scale"]=0.45,["name"]="Wind1",["dur0"]=0.75,["ref"]="file|3636",["kind"]="vfx",["class"]="ParticleEmitter"} },
-		{ ref = "sfxf|243", name = "Dash", t = 0.2, data = {["pos"]=true,["t"]=0.2,["name"]="Dash",["kind"]="sfx",["dur"]=3.72,["ref"]="sfxf|243",["dur0"]=3.72327,["props"]={{"SoundId","rbxassetid://105229282385221"},{"Volume",2},{"PlaybackSpeed",1.1},{"Looped",false},{"TimePosition",0.075},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|3641", name = "Wind1", t = 0.25, data = {["enabled"]=true,["dur"]=0.4,["mount"]={["cf"]=CFrame.new(0,1,0,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=1,["props"]={{"Texture","rbxassetid://138084765023211"},{"Rate",10},{"Lifetime",NumberRange.new(0.5,1)},{"Speed",NumberRange.new(100,150)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,10,5),NumberSequenceKeypoint.new(0.0157326,11.8559,5),NumberSequenceKeypoint.new(0.0347707,13.6963,5),NumberSequenceKeypoint.new(0.0573985,15.5166,5),NumberSequenceKeypoint.new(0.0839124,17.3107,5),NumberSequenceKeypoint.new(0.114609,19.0714,5),NumberSequenceKeypoint.new(0.149773,20.7904,5),NumberSequenceKeypoint.new(0.189656,22.4575,5),NumberSequenceKeypoint.new(0.234449,24.0619,5),NumberSequenceKeypoint.new(0.284253,25.5913,5),NumberSequenceKeypoint.new(0.339054,27.0338,5),NumberSequenceKeypoint.new(0.398705,28.3778,5),NumberSequenceKeypoint.new(0.462918,29.6136,5),NumberSequenceKeypoint.new(0.531286,30.7337,5),NumberSequenceKeypoint.new(0.603316,31.7341,5),NumberSequenceKeypoint.new(0.678465,32.6138,5),NumberSequenceKeypoint.new(0.756191,33.375,5),NumberSequenceKeypoint.new(0.835983,34.0221,5),NumberSequenceKeypoint.new(0.917383,34.5614,5),NumberSequenceKeypoint.new(1,35,5)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0.2),NumberSequenceKeypoint.new(0.5,0.75,0.162296),NumberSequenceKeypoint.new(1,0.85,0.125)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(-5,5)},{"SpreadAngle",Vector2.new(10,10)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",3},{"EmissionDirection",Enum.NormalId.Bottom},{"LightEmission",0},{"LightInfluence",0.5},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0157326,-0.0742343,0),NumberSequenceKeypoint.new(0.0347707,-0.147853,0),NumberSequenceKeypoint.new(0.0573985,-0.220663,0),NumberSequenceKeypoint.new(0.0839124,-0.292426,0),NumberSequenceKeypoint.new(0.114609,-0.362857,0),NumberSequenceKeypoint.new(0.149773,-0.431615,0),NumberSequenceKeypoint.new(0.189656,-0.498302,0),NumberSequenceKeypoint.new(0.234449,-0.562474,0),NumberSequenceKeypoint.new(0.284253,-0.623654,0),NumberSequenceKeypoint.new(0.339054,-0.681353,0),NumberSequenceKeypoint.new(0.398705,-0.735114,0),NumberSequenceKeypoint.new(0.462918,-0.784543,0),NumberSequenceKeypoint.new(0.531286,-0.829348,0),NumberSequenceKeypoint.new(0.603316,-0.869363,0),NumberSequenceKeypoint.new(0.678465,-0.904553,0),NumberSequenceKeypoint.new(0.756191,-0.935,0),NumberSequenceKeypoint.new(0.835983,-0.960885,0),NumberSequenceKeypoint.new(0.917383,-0.982455,0),NumberSequenceKeypoint.new(1,-1,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Inward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["follow"]=true,["scale"]=0.4,["name"]="Wind1",["dur0"]=1.5,["ref"]="file|3641",["kind"]="vfx",["t"]=0.25} },
-		{ ref = "sfxf|1218", name = "PowerDash", t = 0.25, data = {["pos"]=true,["t"]=0.25,["name"]="PowerDash",["kind"]="sfx",["dur"]=2.22,["ref"]="sfxf|1218",["dur0"]=2.2189,["props"]={{"SoundId","rbxassetid://110086889584801"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.InverseTapered},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|2730", name = "Smoke", t = 0.25, data = {["enabled"]=false,["dur"]=1.5,["mount"]={["cf"]=CFrame.new(0,0.5,0,1,0,0,0,1,0,0,0,1)},["t"]=0.25,["emit"]=12,["props"]={{"Texture","rbxassetid://16867347280"},{"Rate",5},{"Lifetime",NumberRange.new(0.25,1)},{"Speed",NumberRange.new(46.875,234.375)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,4.6875,4.6875),NumberSequenceKeypoint.new(0.0271258,9.20853,4.6875),NumberSequenceKeypoint.new(0.0399636,10.7078,4.6875),NumberSequenceKeypoint.new(0.0573462,12.1942,4.6875),NumberSequenceKeypoint.new(0.0805573,13.6582,4.6875),NumberSequenceKeypoint.new(0.110824,15.0857,4.6875),NumberSequenceKeypoint.new(0.149245,16.4574,4.6875),NumberSequenceKeypoint.new(0.196616,17.7487,4.6875),NumberSequenceKeypoint.new(0.253191,18.9323,4.6875),NumberSequenceKeypoint.new(0.31851,19.9832,4.6875),NumberSequenceKeypoint.new(0.391435,20.8845,4.6875),NumberSequenceKeypoint.new(0.470424,21.6306,4.6875),NumberSequenceKeypoint.new(0.553887,22.2265,4.6875),NumberSequenceKeypoint.new(0.640436,22.6844,4.6875),NumberSequenceKeypoint.new(0.728994,23.0196,4.6875),NumberSequenceKeypoint.new(0.818776,23.2475,4.6875),NumberSequenceKeypoint.new(0.909235,23.3827,4.6875),NumberSequenceKeypoint.new(1,23.4375,4.6875)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0258152,0.75,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-180,180)},{"RotSpeed",NumberRange.new(-90,90)},{"SpreadAngle",Vector2.new(25,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",5},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0},{"LightInfluence",0.5},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Inward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Custom},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(16,16)},{"FlipbookStartRandom",false},{"Brightness",1}},["follow"]=true,["scale"]=0.4,["name"]="Smoke",["dur0"]=1.5,["ref"]="file|2730",["kind"]="vfx",["class"]="ParticleEmitter"} },
-		{ ref = "file|3677", name = "Wind2", t = 0.25, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,0,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=0,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",400},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(17.5,35)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.875,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",15},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",0}},["follow"]=true,["scale"]=3,["name"]="Wind2",["dur0"]=1.5,["ref"]="file|3677",["kind"]="vfx",["t"]=0.25} },
-		{ ref = "sfxf|1385", name = "Slide", t = 0.3, data = {["pos"]=true,["t"]=0.3,["name"]="Slide",["kind"]="sfx",["dur"]=2.18,["ref"]="sfxf|1385",["dur0"]=2.18268,["props"]={{"SoundId","rbxassetid://82405804083158"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "sfxf|527", name = "Hit", t = 0.6, data = {["pos"]=true,["t"]=0.6,["name"]="Hit",["kind"]="sfx",["dur"]=4.88,["ref"]="sfxf|527",["dur0"]=4.88367,["props"]={{"SoundId","rbxassetid://112053484765331"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|2972", name = "Sparks1", t = 0.6, data = {["enabled"]=false,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=15,["props"]={{"Texture","rbxassetid://16842084870"},{"Rate",187.5},{"Lifetime",NumberRange.new(0.08,0.2)},{"Speed",NumberRange.new(200,200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.328012,5.75,0),NumberSequenceKeypoint.new(1,10,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.694118,0.694118,0.694118)),ColorSequenceKeypoint.new(1,Color3.new(0.694118,0.694118,0.694118))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.223338,0.15625,0),NumberSequenceKeypoint.new(0.419072,0.875,0.025),NumberSequenceKeypoint.new(0.727729,0.95625,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(100,100)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",7.5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.25,1.25)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Sparks1",["scale"]=1,["ref"]="file|2972",["kind"]="vfx",["dur0"]=0.7,["class"]="ParticleEmitter"} },
-		{ ref = "file|2593", name = "Shockwave", t = 0.6, data = {["enabled"]=false,["dur"]=0.633333,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=20,["props"]={{"Texture","rbxassetid://12911962998"},{"Rate",30},{"Lifetime",NumberRange.new(0.133333,0.133333)},{"Speed",NumberRange.new(0.001,0.001)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,11.7093,0),NumberSequenceKeypoint.new(0.2,16.7887,0),NumberSequenceKeypoint.new(0.3,20.4434,0),NumberSequenceKeypoint.new(0.4,23.2271,0),NumberSequenceKeypoint.new(0.5,25.3693,0),NumberSequenceKeypoint.new(0.6,26.9955,0),NumberSequenceKeypoint.new(0.7,28.1842,0),NumberSequenceKeypoint.new(0.8,28.9898,0),NumberSequenceKeypoint.new(0.9,29.4516,0),NumberSequenceKeypoint.new(1,29.6,0),NumberSequenceKeypoint.new(1,29.6,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0840652,0.9,0),NumberSequenceKeypoint.new(0.161857,0.13125,0),NumberSequenceKeypoint.new(0.276035,0.74375,0),NumberSequenceKeypoint.new(0.375157,0.91875,0),NumberSequenceKeypoint.new(0.632371,0.98125,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",4.5},{"EmissionDirection",Enum.NormalId.Bottom},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1.5,1.5)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Shockwave",["scale"]=0.6,["ref"]="file|2593",["kind"]="vfx",["dur0"]=0.633333,["class"]="ParticleEmitter"} },
+		{ ref = "file|610", name = "Charge", t = 0, data = {["enabled"]=true,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18880914501"},{"Rate",8},{"Lifetime",NumberRange.new(0.264331,0.264331)},{"Speed",NumberRange.new(0.000192186,0.000192186)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5.21268,0),NumberSequenceKeypoint.new(1,5.21268,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.435294,0.972549,0.8)),ColorSequenceKeypoint.new(1,Color3.new(0.435294,0.972549,0.8))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(-360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-15},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(4.10454,4.10454)},{"FlipbookStartRandom",false},{"Brightness",15}},["dur0"]=1.5,["follow"]=true,["name"]="Charge",["scale"]=2,["ref"]="file|610",["kind"]="vfx",["t"]=0} },
+		{ ref = "file|618", name = "Charge", t = 0, data = {["enabled"]=false,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://18880914501"},{"Rate",13.1707},{"Lifetime",NumberRange.new(0.160557,0.160557)},{"Speed",NumberRange.new(0.000377281,0.000377281)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,6.21564,0),NumberSequenceKeypoint.new(1,6.21564,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.435294,0.972549,0.8)),ColorSequenceKeypoint.new(1,Color3.new(0.435294,0.972549,0.8))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(-360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-15},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(6.75745,6.75745)},{"FlipbookStartRandom",false},{"Brightness",15}},["dur0"]=0.660557,["follow"]=true,["name"]="Charge",["scale"]=2,["ref"]="file|618",["kind"]="vfx",["class"]="ParticleEmitter"} },
+		{ ref = "file|2676", name = "slashenabled6", t = 0, data = {["enabled"]=true,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,0,0,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0)},["class"]="ParticleEmitter",["emit"]=15,["props"]={{"Texture","rbxassetid://18467797032"},{"Rate",40},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(0.00075,0.00075)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1373,8.66958,3.67409),NumberSequenceKeypoint.new(0.4873,20.3614,6.73583),NumberSequenceKeypoint.new(1,29.2145,7.751)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.00411937,0),NumberSequenceKeypoint.new(0.2,0.0192443,0),NumberSequenceKeypoint.new(0.3,0.0531028,0),NumberSequenceKeypoint.new(0.4,0.129189,0),NumberSequenceKeypoint.new(0.5,0.701427,0),NumberSequenceKeypoint.new(0.6,0.892492,0),NumberSequenceKeypoint.new(0.7,0.953378,0),NumberSequenceKeypoint.new(0.8,0.982716,0),NumberSequenceKeypoint.new(0.9,0.996251,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(4000,4000)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",2},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-4},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",145}},["dur0"]=1.5,["follow"]=true,["name"]="slashenabled6",["scale"]=1,["ref"]="file|2676",["kind"]="vfx",["t"]=0} },
+		{ ref = "sfxf|243", name = "Dash", t = 0.2, data = {["pos"]=true,["ref"]="sfxf|243",["name"]="Dash",["t"]=0.2,["dur"]=3.72,["kind"]="sfx",["dur0"]=3.72327,["props"]={{"SoundId","rbxassetid://105229282385221"},{"Volume",2},{"PlaybackSpeed",1.1},{"Looped",false},{"TimePosition",0.075},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "sfxf|1218", name = "PowerDash", t = 0.25, data = {["pos"]=true,["ref"]="sfxf|1218",["name"]="PowerDash",["t"]=0.25,["dur"]=2.22,["kind"]="sfx",["dur0"]=2.2189,["props"]={{"SoundId","rbxassetid://110086889584801"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.InverseTapered},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|3677", name = "Wind2", t = 0.25, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,0,1,0,0,0,1,0,0,0,1)},["class"]="ParticleEmitter",["emit"]=0,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",400},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(17.5,35)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.875,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",15},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",0}},["dur0"]=1.5,["follow"]=true,["name"]="Wind2",["scale"]=3,["ref"]="file|3677",["kind"]="vfx",["t"]=0.25} },
+		{ ref = "sfxf|1385", name = "Slide", t = 0.3, data = {["pos"]=true,["ref"]="sfxf|1385",["name"]="Slide",["t"]=0.3,["dur"]=2.18,["kind"]="sfx",["dur0"]=2.18268,["props"]={{"SoundId","rbxassetid://82405804083158"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|2593", name = "Shockwave", t = 0.6, data = {["enabled"]=false,["dur"]=0.633333,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=20,["props"]={{"Texture","rbxassetid://12911962998"},{"Rate",30},{"Lifetime",NumberRange.new(0.133333,0.133333)},{"Speed",NumberRange.new(0.001,0.001)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,11.7093,0),NumberSequenceKeypoint.new(0.2,16.7887,0),NumberSequenceKeypoint.new(0.3,20.4434,0),NumberSequenceKeypoint.new(0.4,23.2271,0),NumberSequenceKeypoint.new(0.5,25.3693,0),NumberSequenceKeypoint.new(0.6,26.9955,0),NumberSequenceKeypoint.new(0.7,28.1842,0),NumberSequenceKeypoint.new(0.8,28.9898,0),NumberSequenceKeypoint.new(0.9,29.4516,0),NumberSequenceKeypoint.new(1,29.6,0),NumberSequenceKeypoint.new(1,29.6,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0840652,0.9,0),NumberSequenceKeypoint.new(0.161857,0.13125,0),NumberSequenceKeypoint.new(0.276035,0.74375,0),NumberSequenceKeypoint.new(0.375157,0.91875,0),NumberSequenceKeypoint.new(0.632371,0.98125,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",4.5},{"EmissionDirection",Enum.NormalId.Bottom},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1.5,1.5)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Shockwave",["scale"]=0.6,["kind"]="vfx",["ref"]="file|2593",["dur0"]=0.633333,["class"]="ParticleEmitter"} },
+		{ ref = "file|2972", name = "Sparks1", t = 0.6, data = {["enabled"]=false,["dur"]=0.7,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=15,["props"]={{"Texture","rbxassetid://16842084870"},{"Rate",187.5},{"Lifetime",NumberRange.new(0.08,0.2)},{"Speed",NumberRange.new(200,200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.328012,5.75,0),NumberSequenceKeypoint.new(1,10,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.694118,0.694118,0.694118)),ColorSequenceKeypoint.new(1,Color3.new(0.694118,0.694118,0.694118))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.223338,0.15625,0),NumberSequenceKeypoint.new(0.419072,0.875,0.025),NumberSequenceKeypoint.new(0.727729,0.95625,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(100,100)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",7.5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.25,1.25)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Sparks1",["scale"]=1,["kind"]="vfx",["ref"]="file|2972",["dur0"]=0.7,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|527", name = "Hit", t = 0.6, data = {["pos"]=true,["ref"]="sfxf|527",["name"]="Hit",["t"]=0.6,["dur"]=4.88,["kind"]="sfx",["dur0"]=4.88367,["props"]={{"SoundId","rbxassetid://112053484765331"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
 		{ ref = "sfx|51", name = "Launch", t = 0.9, data = {["props"]={{"SoundId","rbxassetid://3755105404"},{"Volume",2.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["dur"]=2.36,["name"]="Launch",["ref"]="sfx|51",["kind"]="sfx",["t"]=0.9,["dur0"]=2.36,["pos"]=true} },
-		{ ref = "file|128", name = "4wardwind", t = 1, data = {["enabled"]=false,["dur"]=0.979,["mount"]={["cf"]=CFrame.new(0,2,-3,1,0,0,0,0.9039,0.4278,0,-0.4278,0.9039)},["t"]=1,["emit"]=8,["props"]={{"Texture","http://www.roblox.com/asset/?id=13441431841"},{"Rate",60.48},{"Lifetime",NumberRange.new(0.214286,0.478571)},{"Speed",NumberRange.new(112.863,451.452)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,7.47781),NumberSequenceKeypoint.new(0.1,6.88175,7.47781),NumberSequenceKeypoint.new(0.2,11.3823,7.47781),NumberSequenceKeypoint.new(0.3,14.6264,7.47781),NumberSequenceKeypoint.new(0.4,17.0523,7.47781),NumberSequenceKeypoint.new(0.5,18.8846,7.47781),NumberSequenceKeypoint.new(0.6,20.2552,7.47781),NumberSequenceKeypoint.new(0.7,21.2484,7.47781),NumberSequenceKeypoint.new(0.8,21.92,7.47781),NumberSequenceKeypoint.new(0.9,22.3073,7.47781),NumberSequenceKeypoint.new(1,22.4334,7.47781)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.322833,0),NumberSequenceKeypoint.new(0.2,0.539543,0),NumberSequenceKeypoint.new(0.3,0.691059,0),NumberSequenceKeypoint.new(0.4,0.798594,0),NumberSequenceKeypoint.new(0.5,0.874758,0),NumberSequenceKeypoint.new(0.6,0.92773,0),NumberSequenceKeypoint.new(0.7,0.963151,0),NumberSequenceKeypoint.new(0.8,0.985092,0),NumberSequenceKeypoint.new(0.9,0.996596,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-621.6,621.6)},{"SpreadAngle",Vector2.new(4,4)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",68.3594},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(2.34748,2.34748)},{"FlipbookStartRandom",false},{"Brightness",0.15}},["name"]="4wardwind",["scale"]=0.8,["ref"]="file|128",["kind"]="vfx",["dur0"]=0.978571,["class"]="ParticleEmitter"} },
-		{ ref = "file|497", name = "BlackFlashWind", t = 1, data = {["enabled"]=false,["dur"]=1.2,["mount"]={["cf"]=CFrame.new(0,2,-3,1,0,0,0,1,0,0,0,1)},["t"]=1,["emit"]=15,["props"]={{"Texture","rbxassetid://9293225960"},{"Rate",50},{"Lifetime",NumberRange.new(0.2,0.7)},{"Speed",NumberRange.new(0.1,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.034602,3.14184,3.47677),NumberSequenceKeypoint.new(0.146602,6.48456,3.7846),NumberSequenceKeypoint.new(0.304602,9.21079,3.48412),NumberSequenceKeypoint.new(0.606602,11.5963,2.77942),NumberSequenceKeypoint.new(1,13.2263,2.75702)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.9,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(20,20)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",1},{"LockedToPart",false},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid2x2},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="BlackFlashWind",["scale"]=0.8,["ref"]="file|497",["kind"]="vfx",["dur0"]=1.2,["class"]="ParticleEmitter"} },
+		{ ref = "file|128", name = "4wardwind", t = 1, data = {["enabled"]=false,["dur"]=0.979,["mount"]={["cf"]=CFrame.new(0,2,-3,1,0,0,0,0.9039,0.4278,0,-0.4278,0.9039)},["t"]=1,["emit"]=8,["props"]={{"Texture","http://www.roblox.com/asset/?id=13441431841"},{"Rate",60.48},{"Lifetime",NumberRange.new(0.214286,0.478571)},{"Speed",NumberRange.new(112.863,451.452)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,7.47781),NumberSequenceKeypoint.new(0.1,6.88175,7.47781),NumberSequenceKeypoint.new(0.2,11.3823,7.47781),NumberSequenceKeypoint.new(0.3,14.6264,7.47781),NumberSequenceKeypoint.new(0.4,17.0523,7.47781),NumberSequenceKeypoint.new(0.5,18.8846,7.47781),NumberSequenceKeypoint.new(0.6,20.2552,7.47781),NumberSequenceKeypoint.new(0.7,21.2484,7.47781),NumberSequenceKeypoint.new(0.8,21.92,7.47781),NumberSequenceKeypoint.new(0.9,22.3073,7.47781),NumberSequenceKeypoint.new(1,22.4334,7.47781)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.322833,0),NumberSequenceKeypoint.new(0.2,0.539543,0),NumberSequenceKeypoint.new(0.3,0.691059,0),NumberSequenceKeypoint.new(0.4,0.798594,0),NumberSequenceKeypoint.new(0.5,0.874758,0),NumberSequenceKeypoint.new(0.6,0.92773,0),NumberSequenceKeypoint.new(0.7,0.963151,0),NumberSequenceKeypoint.new(0.8,0.985092,0),NumberSequenceKeypoint.new(0.9,0.996596,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-621.6,621.6)},{"SpreadAngle",Vector2.new(4,4)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",68.3594},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(2.34748,2.34748)},{"FlipbookStartRandom",false},{"Brightness",0.15}},["name"]="4wardwind",["scale"]=0.8,["kind"]="vfx",["ref"]="file|128",["dur0"]=0.978571,["class"]="ParticleEmitter"} },
+		{ ref = "file|497", name = "BlackFlashWind", t = 1, data = {["enabled"]=false,["dur"]=1.2,["mount"]={["cf"]=CFrame.new(0,2,-3,1,0,0,0,1,0,0,0,1)},["t"]=1,["emit"]=15,["props"]={{"Texture","rbxassetid://9293225960"},{"Rate",50},{"Lifetime",NumberRange.new(0.2,0.7)},{"Speed",NumberRange.new(0.1,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.034602,3.14184,3.47677),NumberSequenceKeypoint.new(0.146602,6.48456,3.7846),NumberSequenceKeypoint.new(0.304602,9.21079,3.48412),NumberSequenceKeypoint.new(0.606602,11.5963,2.77942),NumberSequenceKeypoint.new(1,13.2263,2.75702)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.9,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(20,20)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",1},{"LockedToPart",false},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid2x2},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="BlackFlashWind",["scale"]=0.8,["kind"]="vfx",["ref"]="file|497",["dur0"]=1.2,["class"]="ParticleEmitter"} },
 		{ ref = "sfx|56", name = "LeftStep", t = 2, data = {["props"]={{"SoundId","rbxassetid://9126731343"},{"Volume",0.8},{"PlaybackSpeed",1.002},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["dur"]=0.63,["name"]="LeftStep",["ref"]="sfx|56",["kind"]="sfx",["t"]=2,["dur0"]=0.63,["pos"]=true} },
-		{ ref = "file|3586", name = "Wind", t = 2.1, data = {["enabled"]=false,["dur"]=1.833,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=2.1,["emit"]=15,["props"]={{"Texture","rbxassetid://73800848382172"},{"Rate",27},{"Lifetime",NumberRange.new(0.333333,1.33333)},{"Speed",NumberRange.new(0.0105583,0.0105583)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2.25,2.25),NumberSequenceKeypoint.new(0.1,7.97491,2.25),NumberSequenceKeypoint.new(0.2,10.7956,2.25),NumberSequenceKeypoint.new(0.3,12.6712,2.25),NumberSequenceKeypoint.new(0.4,14.0186,2.25),NumberSequenceKeypoint.new(0.5,15.0124,2.25),NumberSequenceKeypoint.new(0.6,15.7443,2.25),NumberSequenceKeypoint.new(0.7,16.2687,2.25),NumberSequenceKeypoint.new(0.8,16.6197,2.25),NumberSequenceKeypoint.new(0.9,16.8179,2.25),NumberSequenceKeypoint.new(1,16.875,2.25),NumberSequenceKeypoint.new(1,16.875,2.25)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.85,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",1},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(3.50523,3.50523)},{"FlipbookStartRandom",true},{"Brightness",1.6}},["name"]="Wind",["scale"]=1,["ref"]="file|3586",["kind"]="vfx",["dur0"]=1.83333,["class"]="ParticleEmitter"} },
+		{ ref = "file|3586", name = "Wind", t = 2.1, data = {["enabled"]=false,["dur"]=1.833,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=2.1,["emit"]=15,["props"]={{"Texture","rbxassetid://73800848382172"},{"Rate",27},{"Lifetime",NumberRange.new(0.333333,1.33333)},{"Speed",NumberRange.new(0.0105583,0.0105583)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2.25,2.25),NumberSequenceKeypoint.new(0.1,7.97491,2.25),NumberSequenceKeypoint.new(0.2,10.7956,2.25),NumberSequenceKeypoint.new(0.3,12.6712,2.25),NumberSequenceKeypoint.new(0.4,14.0186,2.25),NumberSequenceKeypoint.new(0.5,15.0124,2.25),NumberSequenceKeypoint.new(0.6,15.7443,2.25),NumberSequenceKeypoint.new(0.7,16.2687,2.25),NumberSequenceKeypoint.new(0.8,16.6197,2.25),NumberSequenceKeypoint.new(0.9,16.8179,2.25),NumberSequenceKeypoint.new(1,16.875,2.25),NumberSequenceKeypoint.new(1,16.875,2.25)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.85,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",1},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(3.50523,3.50523)},{"FlipbookStartRandom",true},{"Brightness",1.6}},["name"]="Wind",["scale"]=1,["kind"]="vfx",["ref"]="file|3586",["dur0"]=1.83333,["class"]="ParticleEmitter"} },
 	} },
 	["Crystal shot"] = { values = { cooldown = 4, damage = 25, range = 30, gunSize = 8, gunPitch = 0, gunYaw = 0, gunRoll = 0, gunFlip = 0 }, movement = {
 	}, fx = {
-		{ ref = "sfxf|1854", name = "WCSCharge", t = 0, data = {["name"]="WCSCharge",["dur"]=3.159,["t"]=0,["ref"]="sfxf|1854",["kind"]="sfx",["dur0"]=3.15933,["props"]={{"SoundId","rbxassetid://4299626748"},{"Volume",1},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",600}}} },
-		{ ref = "sfxf|594", name = "Hit2", t = 1.4, data = {["name"]="Hit2",["dur"]=5.73968,["t"]=1.4,["ref"]="sfxf|594",["kind"]="sfx",["dur0"]=5.73968,["props"]={{"SoundId","rbxassetid://3929458922"},{"Volume",3},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0.8},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",150},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|538", name = "BloodSpread", t = 1.5, data = {["enabled"]=false,["dur"]=6.5,["mount"]={["cf"]=CFrame.new(0,1,-6,1,0,0,0,1,0,0,0,1)},["t"]=1.5,["emit"]=15,["props"]={{"Texture","rbxassetid://8733226116"},{"Rate",400},{"Lifetime",NumberRange.new(4,6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.8125,0),NumberSequenceKeypoint.new(0.109244,0.4375,0),NumberSequenceKeypoint.new(1,0.4,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.133333,0.133333)),ColorSequenceKeypoint.new(0.122837,Color3.new(0.666667,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0.666667,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(40,360)},{"Acceleration",Vector3.new(0,1,0)},{"Drag",8},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.6,0),NumberSequenceKeypoint.new(0.0715397,-1.2,0),NumberSequenceKeypoint.new(0.2,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",15}},["name"]="BloodSpread",["ref"]="file|538",["kind"]="vfx",["dur0"]=6.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|1450", name = "HanamiAuraBurst", t = 1.5, data = {["enabled"]=false,["dur"]=0.85,["mount"]={["cf"]=CFrame.new(0,1,-6,1,0,0,0,1,0,0,0,1)},["t"]=1.5,["emit"]=1,["props"]={{"Texture","rbxassetid://127628004110357"},{"Rate",0.5},{"Lifetime",NumberRange.new(0.35,0.35)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.1,2.91958,0),NumberSequenceKeypoint.new(0.2,3.55099,0),NumberSequenceKeypoint.new(0.3,3.96735,0),NumberSequenceKeypoint.new(0.4,4.2706,0),NumberSequenceKeypoint.new(0.5,4.5,0),NumberSequenceKeypoint.new(0.6,4.67542,0),NumberSequenceKeypoint.new(0.7,4.80826,0),NumberSequenceKeypoint.new(0.8,4.9053,0),NumberSequenceKeypoint.new(0.9,4.96997,0),NumberSequenceKeypoint.new(1,5,0),NumberSequenceKeypoint.new(1,5,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.752941,0.32549)),ColorSequenceKeypoint.new(1,Color3.new(1,0.752941,0.32549))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.1,0),NumberSequenceKeypoint.new(1,0.1,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",10}},["name"]="HanamiAuraBurst",["ref"]="file|1450",["kind"]="vfx",["dur0"]=0.85,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|1854", name = "WCSCharge", t = 0, data = {["name"]="WCSCharge",["dur"]=3.159,["kind"]="sfx",["t"]=0,["ref"]="sfxf|1854",["dur0"]=3.15933,["props"]={{"SoundId","rbxassetid://4299626748"},{"Volume",1},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",600}}} },
+		{ ref = "sfxf|594", name = "Hit2", t = 1.4, data = {["name"]="Hit2",["dur"]=5.73968,["kind"]="sfx",["t"]=1.4,["ref"]="sfxf|594",["dur0"]=5.73968,["props"]={{"SoundId","rbxassetid://3929458922"},{"Volume",3},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0.8},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",150},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|538", name = "BloodSpread", t = 1.5, data = {["enabled"]=false,["dur"]=6.5,["mount"]={["cf"]=CFrame.new(0,1,-6,1,0,0,0,1,0,0,0,1)},["t"]=1.5,["emit"]=15,["props"]={{"Texture","rbxassetid://8733226116"},{"Rate",400},{"Lifetime",NumberRange.new(4,6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.8125,0),NumberSequenceKeypoint.new(0.109244,0.4375,0),NumberSequenceKeypoint.new(1,0.4,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.133333,0.133333)),ColorSequenceKeypoint.new(0.122837,Color3.new(0.666667,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0.666667,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(40,360)},{"Acceleration",Vector3.new(0,1,0)},{"Drag",8},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.6,0),NumberSequenceKeypoint.new(0.0715397,-1.2,0),NumberSequenceKeypoint.new(0.2,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",15}},["name"]="BloodSpread",["kind"]="vfx",["ref"]="file|538",["dur0"]=6.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|1450", name = "HanamiAuraBurst", t = 1.5, data = {["enabled"]=false,["dur"]=0.85,["mount"]={["cf"]=CFrame.new(0,1,-6,1,0,0,0,1,0,0,0,1)},["t"]=1.5,["emit"]=1,["props"]={{"Texture","rbxassetid://127628004110357"},{"Rate",0.5},{"Lifetime",NumberRange.new(0.35,0.35)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.1,2.91958,0),NumberSequenceKeypoint.new(0.2,3.55099,0),NumberSequenceKeypoint.new(0.3,3.96735,0),NumberSequenceKeypoint.new(0.4,4.2706,0),NumberSequenceKeypoint.new(0.5,4.5,0),NumberSequenceKeypoint.new(0.6,4.67542,0),NumberSequenceKeypoint.new(0.7,4.80826,0),NumberSequenceKeypoint.new(0.8,4.9053,0),NumberSequenceKeypoint.new(0.9,4.96997,0),NumberSequenceKeypoint.new(1,5,0),NumberSequenceKeypoint.new(1,5,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.752941,0.32549)),ColorSequenceKeypoint.new(1,Color3.new(1,0.752941,0.32549))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.1,0),NumberSequenceKeypoint.new(1,0.1,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",10}},["name"]="HanamiAuraBurst",["kind"]="vfx",["ref"]="file|1450",["dur0"]=0.85,["class"]="ParticleEmitter"} },
 	} },
 	["Crystal charge"] = { values = { cooldown = 7.5, damage = 15, range = 9, lastDamage = 35, chargeTime = 0.62, passTime = 0.34, passes = 4, reach = 24 }, movement = {
 	}, fx = {
-		{ ref = "jjs|BlackFlash|2", name = "Final", t = 0, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(1.5005,1,-3,0.9999,0.0001,0.0106,-0.0001,1,-0.0049,-0.0106,0.0049,0.9999)},["t"]=0,["emit"]=10,["props"]={{"Texture","rbxassetid://6660412891"},{"Rate",200},{"Lifetime",NumberRange.new(0.1,0.1)},{"Speed",NumberRange.new(10,20)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2.88793,0),NumberSequenceKeypoint.new(0.142145,6.98276,0),NumberSequenceKeypoint.new(0.302993,1.25,0),NumberSequenceKeypoint.new(0.4601,3.62069,0),NumberSequenceKeypoint.new(0.622195,2.32759,0),NumberSequenceKeypoint.new(0.776808,1.46552,0),NumberSequenceKeypoint.new(0.891521,2.5431,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(0.333333,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.557745,0.18209,0),NumberSequenceKeypoint.new(0.894022,0.871642,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(180,-180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-10},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,-2.25882,0),NumberSequenceKeypoint.new(0.194401,-0.741177,0),NumberSequenceKeypoint.new(1,1.27059,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Final",["scale"]=1,["dur0"]=0.6,["kind"]="vfx",["ref"]="jjs|BlackFlash|2",["class"]="ParticleEmitter"} },
-		{ ref = "file|612", name = "Charge", t = 0, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=50,["props"]={{"Texture","rbxassetid://14785123953"},{"Rate",50},{"Lifetime",NumberRange.new(0.5,0.5)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2.1875,0.625),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.333333,1)),ColorSequenceKeypoint.new(1,Color3.new(1,0.333333,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(200,200)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",1},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Charge",["scale"]=1,["ref"]="file|612",["kind"]="vfx",["dur0"]=1,["class"]="ParticleEmitter"} },
-		{ ref = "file|1118", name = "Flames", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://15269497616"},{"Rate",20},{"Lifetime",NumberRange.new(0.5,1)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,0.498039)),ColorSequenceKeypoint.new(0.15,Color3.new(1,0.333333,0)),ColorSequenceKeypoint.new(0.5,Color3.new(1,0,0)),ColorSequenceKeypoint.new(1,Color3.new(1,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.1,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-100,100)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0.5},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",5}},["name"]="Flames",["scale"]=3,["ref"]="file|1118",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|492", name = "black smth", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,-0.5987,-0.7986,0.0618,0.1913,-0.0677,0.9792,-0.7778,0.598,0.1932)},["t"]=0,["emit"]=8,["props"]={{"Texture","rbxassetid://16009841559"},{"Rate",30},{"Lifetime",NumberRange.new(0.116265,0.193775)},{"Speed",NumberRange.new(3,3)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.506184,0.208429),NumberSequenceKeypoint.new(1,0.506184,0.26798)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.478431,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0.478431,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.744389,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",41.2849},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0.5),NumberSequenceKeypoint.new(1,0,0.5)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(165.14,165.14)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="black smth",["scale"]=4,["ref"]="file|492",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|178", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,-0.5987,-0.7986,0.0618,0.1913,-0.0677,0.9792,-0.7778,0.598,0.1932)},["t"]=0,["emit"]=9,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.192366,0.288549)},{"Speed",NumberRange.new(0.0142145,0.0142145)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,3.26852,1.1793),NumberSequenceKeypoint.new(0.0680593,1.26655,1.11576),NumberSequenceKeypoint.new(0.358491,0.980556,0.850106),NumberSequenceKeypoint.new(0.712938,0.694561,0.595887),NumberSequenceKeypoint.new(0.862534,0.694561,0.366941),NumberSequenceKeypoint.new(0.907682,0.612848,0.358051),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.979828,0.00907912,0)),ColorSequenceKeypoint.new(1,Color3.new(0.979828,0.00907912,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-2.1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(2.07937,2.07937)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Aura",["scale"]=1,["ref"]="file|178",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["ref"]="file|172",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "sfxf|1586", name = "Swing", t = 0, data = {["name"]="Swing",["dur"]=0.826667,["kind"]="sfx",["t"]=0,["ref"]="sfxf|1586",["dur0"]=0.826667,["props"]={{"SoundId","rbxassetid://137122553198327"},{"Volume",1},{"PlaybackSpeed",0.9},{"Looped",false},{"TimePosition",0.1},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|169", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=0,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,1,0.498039)),ColorSequenceKeypoint.new(1,Color3.new(0.333333,1,0.498039))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0644172,0.3375,0),NumberSequenceKeypoint.new(0.0935583,-0.3375,0),NumberSequenceKeypoint.new(0.205521,0.4125,0),NumberSequenceKeypoint.new(0.266871,-0.1875,0),NumberSequenceKeypoint.new(0.337423,0.525,0),NumberSequenceKeypoint.new(0.457055,-0.4875,0),NumberSequenceKeypoint.new(0.544479,0.2625,0),NumberSequenceKeypoint.new(0.648773,-0.675,0),NumberSequenceKeypoint.new(0.740798,-0.1875,0),NumberSequenceKeypoint.new(0.852761,0,0),NumberSequenceKeypoint.new(0.894172,0.225,0),NumberSequenceKeypoint.new(0.944785,0.15,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["ref"]="file|169",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|180", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(0.333333,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,10,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["ref"]="file|180",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|173", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.431373,0.431373)),ColorSequenceKeypoint.new(1,Color3.new(1,0.431373,0.431373))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,10,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["ref"]="file|173",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|2200", name = "ParticleEmitter", t = 0.3, data = {["enabled"]=false,["dur"]=0.6,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.3,["emit"]=15,["props"]={{"Texture","rbxassetid://14590086212"},{"Rate",100},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(3.23835,3.23835)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0652866,8.1875,1.8125),NumberSequenceKeypoint.new(0.116242,4.3125,1),NumberSequenceKeypoint.new(0.495223,0,0),NumberSequenceKeypoint.new(0.769108,0.25,0.25),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.458824,0.188235)),ColorSequenceKeypoint.new(1,Color3.new(1,0.458824,0.188235))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0692389,0.975,0),NumberSequenceKeypoint.new(0.142178,0,0),NumberSequenceKeypoint.new(0.244715,0.025,0),NumberSequenceKeypoint.new(0.331924,0,0),NumberSequenceKeypoint.new(0.510042,0,0),NumberSequenceKeypoint.new(0.647992,0.875,0),NumberSequenceKeypoint.new(0.817125,0,0),NumberSequenceKeypoint.new(0.909091,0.95,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,3),NumberSequenceKeypoint.new(1,0,3)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",10}},["name"]="ParticleEmitter",["ref"]="file|2200",["kind"]="vfx",["dur0"]=0.6,["class"]="ParticleEmitter"} },
-		{ ref = "file|1500", name = "Hit", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-2,0,1,0,-1,0,0,0,0,1)},["t"]=0.5,["emit"]=25,["props"]={{"Texture","rbxassetid://10111094276"},{"Rate",20},{"Lifetime",NumberRange.new(0.1,0.3)},{"Speed",NumberRange.new(7.54975,113.246)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.151194,0.660603,0.301217),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",0.6},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Hit",["ref"]="file|1500",["kind"]="vfx",["dur0"]=0.8,["class"]="ParticleEmitter"} },
-		{ ref = "sfxf|1327", name = "Shock", t = 0.5, data = {["name"]="Shock",["dur"]=5.42828,["kind"]="sfx",["t"]=0.5,["ref"]="sfxf|1327",["dur0"]=5.42828,["props"]={{"SoundId","rbxassetid://120458587618994"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|625", name = "Charge", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,0,0,1,0,1,0,-1,0,0)},["t"]=0.5,["emit"]=15,["props"]={{"Texture","rbxassetid://127257023470876"},{"Rate",100},{"Lifetime",NumberRange.new(0.1,0.1)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,20,0),NumberSequenceKeypoint.new(1,20,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(1,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(54,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,-3,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",2}},["name"]="Charge",["ref"]="file|625",["kind"]="vfx",["dur0"]=0.6,["class"]="ParticleEmitter"} },
-		{ ref = "file|129", name = "4wardwind", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-1,1,0,0,0,0.9039,0.4278,0,-0.4278,0.9039)},["t"]=0.5,["emit"]=15,["props"]={{"Texture","http://www.roblox.com/asset/?id=13441431841"},{"Rate",60.48},{"Lifetime",NumberRange.new(0.214286,0.478571)},{"Speed",NumberRange.new(112.863,451.452)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,7.47781),NumberSequenceKeypoint.new(0.1,6.88175,7.47781),NumberSequenceKeypoint.new(0.2,11.3823,7.47781),NumberSequenceKeypoint.new(0.3,14.6264,7.47781),NumberSequenceKeypoint.new(0.4,17.0523,7.47781),NumberSequenceKeypoint.new(0.5,18.8846,7.47781),NumberSequenceKeypoint.new(0.6,20.2552,7.47781),NumberSequenceKeypoint.new(0.7,21.2484,7.47781),NumberSequenceKeypoint.new(0.8,21.92,7.47781),NumberSequenceKeypoint.new(0.9,22.3073,7.47781),NumberSequenceKeypoint.new(1,22.4334,7.47781)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.322833,0),NumberSequenceKeypoint.new(0.2,0.539543,0),NumberSequenceKeypoint.new(0.3,0.691059,0),NumberSequenceKeypoint.new(0.4,0.798594,0),NumberSequenceKeypoint.new(0.5,0.874758,0),NumberSequenceKeypoint.new(0.6,0.92773,0),NumberSequenceKeypoint.new(0.7,0.963151,0),NumberSequenceKeypoint.new(0.8,0.985092,0),NumberSequenceKeypoint.new(0.9,0.996596,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-621.6,621.6)},{"SpreadAngle",Vector2.new(4,4)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",68.3594},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(2.34748,2.34748)},{"FlipbookStartRandom",false},{"Brightness",0.15}},["name"]="4wardwind",["scale"]=0.5,["ref"]="file|129",["kind"]="vfx",["dur0"]=0.978571,["class"]="ParticleEmitter"} },
-		{ ref = "file|614", name = "Charge", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=30,["props"]={{"Texture","rbxassetid://127257023470876"},{"Rate",100},{"Lifetime",NumberRange.new(0.1,0.1)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,8,0),NumberSequenceKeypoint.new(1,8,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(0,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,-3,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",2}},["name"]="Charge",["scale"]=1,["ref"]="file|614",["kind"]="vfx",["dur0"]=0.6,["class"]="ParticleEmitter"} },
-		{ ref = "file|3624", name = "Wind", t = 0.5, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=8,["props"]={{"Texture","rbxassetid://18461299948"},{"Rate",65.0024},{"Lifetime",NumberRange.new(0.138456,0.207684)},{"Speed",NumberRange.new(0.050093,0.050093)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,1.77721,1.77721),NumberSequenceKeypoint.new(0.2,2.7928,2.42749),NumberSequenceKeypoint.new(0.3,3.49688,2.42749),NumberSequenceKeypoint.new(0.4,4.01634,2.42749),NumberSequenceKeypoint.new(0.5,4.40834,2.42749),NumberSequenceKeypoint.new(0.6,4.70413,2.42749),NumberSequenceKeypoint.new(0.7,4.92248,2.42749),NumberSequenceKeypoint.new(0.8,5.07502,2.42749),NumberSequenceKeypoint.new(0.9,5.16819,2.42749),NumberSequenceKeypoint.new(1,5.20176,2.42749),NumberSequenceKeypoint.new(1,5.20176,2.42749)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.261082,0.261082,0.261082)),ColorSequenceKeypoint.new(1,Color3.new(0.261082,0.261082,0.261082))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.0105795,0.0105795),NumberSequenceKeypoint.new(0.2,0.0502078,0.0502078),NumberSequenceKeypoint.new(0.3,0.115324,0.115324),NumberSequenceKeypoint.new(0.4,0.201087,0.201087),NumberSequenceKeypoint.new(0.5,0.303897,0.303897),NumberSequenceKeypoint.new(0.6,0.421106,0.421106),NumberSequenceKeypoint.new(0.7,0.550719,0.550719),NumberSequenceKeypoint.new(0.8,0.691188,0.691188),NumberSequenceKeypoint.new(0.9,0.841281,0.841281),NumberSequenceKeypoint.new(1,1,1)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(577.8,1155.6)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",2.889},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.4445,1.4445)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Wind",["ref"]="file|3624",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|1008", name = "FastShock1", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=8,["props"]={{"Texture","rbxassetid://13938110511"},{"Rate",13.886},{"Lifetime",NumberRange.new(0.101086,0.164264)},{"Speed",NumberRange.new(0.0138841,0.0138841)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.184868,1.76402,0),NumberSequenceKeypoint.new(0.306868,2.51344,0),NumberSequenceKeypoint.new(0.410868,3.08991,0),NumberSequenceKeypoint.new(0.528868,3.49345,0),NumberSequenceKeypoint.new(0.588868,3.82012,0),NumberSequenceKeypoint.new(0.662868,4.22365,0),NumberSequenceKeypoint.new(0.730868,4.81934,0),NumberSequenceKeypoint.new(0.800868,5.1268,0),NumberSequenceKeypoint.new(0.902868,5.29974,0),NumberSequenceKeypoint.new(1,5.76477,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.0980392,0.203922,0.290196)),ColorSequenceKeypoint.new(1,Color3.new(0.0980392,0.203922,0.290196))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.308868,0.572667,0),NumberSequenceKeypoint.new(0.696868,0.896,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.538667,0),NumberSequenceKeypoint.new(1,0.845333,0)})},{"Shape",Enum.ParticleEmitterShape.Disc},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",0},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(3.06196,3.06196)},{"FlipbookStartRandom",false},{"Brightness",55}},["name"]="FastShock1",["ref"]="file|1008",["kind"]="vfx",["dur0"]=0.664264,["class"]="ParticleEmitter"} },
-		{ ref = "file|3200", name = "Star", t = 0.6, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=1,["props"]={{"Texture","rbxassetid://10556525755"},{"Rate",3.5855},{"Lifetime",NumberRange.new(0.334682,0.334682)},{"Speed",NumberRange.new(0.000670023,0.000670023)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,15.1648,0),NumberSequenceKeypoint.new(0.2,10.5016,0),NumberSequenceKeypoint.new(0.4,5.46122,0),NumberSequenceKeypoint.new(0.6,2.47959,0),NumberSequenceKeypoint.new(0.8,0.796921,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.886275,0.498039,0.298039)),ColorSequenceKeypoint.new(1,Color3.new(0.886275,0.498039,0.298039))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.503113,-1.8375,0),NumberSequenceKeypoint.new(1,-2.0625,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(0.448187,0.448187)},{"FlipbookStartRandom",false},{"Brightness",55}},["name"]="Star",["ref"]="file|3200",["kind"]="vfx",["dur0"]=0.834682,["class"]="ParticleEmitter"} },
-		{ ref = "file|498", name = "BlackFlashWind", t = 0.6, data = {["enabled"]=false,["dur"]=1.2,["mount"]={["cf"]=CFrame.new(0,1,-1,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=15,["props"]={{"Texture","rbxassetid://9293225960"},{"Rate",50},{"Lifetime",NumberRange.new(0.2,0.7)},{"Speed",NumberRange.new(0.1,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.034602,3.14184,3.47677),NumberSequenceKeypoint.new(0.146602,6.48456,3.7846),NumberSequenceKeypoint.new(0.304602,9.21079,3.48412),NumberSequenceKeypoint.new(0.606602,11.5963,2.77942),NumberSequenceKeypoint.new(1,13.2263,2.75702)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.9,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(20,20)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",1},{"LockedToPart",false},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid2x2},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="BlackFlashWind",["scale"]=0.5,["ref"]="file|498",["kind"]="vfx",["dur0"]=1.2,["class"]="ParticleEmitter"} },
+		{ ref = "jjs|BlackFlash|2", name = "Final", t = 0, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(1.5005,1,-3,0.9999,0.0001,0.0106,-0.0001,1,-0.0049,-0.0106,0.0049,0.9999)},["t"]=0,["emit"]=10,["props"]={{"Texture","rbxassetid://6660412891"},{"Rate",200},{"Lifetime",NumberRange.new(0.1,0.1)},{"Speed",NumberRange.new(10,20)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2.88793,0),NumberSequenceKeypoint.new(0.142145,6.98276,0),NumberSequenceKeypoint.new(0.302993,1.25,0),NumberSequenceKeypoint.new(0.4601,3.62069,0),NumberSequenceKeypoint.new(0.622195,2.32759,0),NumberSequenceKeypoint.new(0.776808,1.46552,0),NumberSequenceKeypoint.new(0.891521,2.5431,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(0.333333,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.557745,0.18209,0),NumberSequenceKeypoint.new(0.894022,0.871642,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(180,-180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-10},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,-2.25882,0),NumberSequenceKeypoint.new(0.194401,-0.741177,0),NumberSequenceKeypoint.new(1,1.27059,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Final",["scale"]=1,["dur0"]=0.6,["ref"]="jjs|BlackFlash|2",["kind"]="vfx",["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|1586", name = "Swing", t = 0, data = {["name"]="Swing",["dur"]=0.826667,["ref"]="sfxf|1586",["kind"]="sfx",["t"]=0,["dur0"]=0.826667,["props"]={{"SoundId","rbxassetid://137122553198327"},{"Volume",1},{"PlaybackSpeed",0.9},{"Looped",false},{"TimePosition",0.1},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|169", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=0,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,1,0.498039)),ColorSequenceKeypoint.new(1,Color3.new(0.333333,1,0.498039))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0644172,0.3375,0),NumberSequenceKeypoint.new(0.0935583,-0.3375,0),NumberSequenceKeypoint.new(0.205521,0.4125,0),NumberSequenceKeypoint.new(0.266871,-0.1875,0),NumberSequenceKeypoint.new(0.337423,0.525,0),NumberSequenceKeypoint.new(0.457055,-0.4875,0),NumberSequenceKeypoint.new(0.544479,0.2625,0),NumberSequenceKeypoint.new(0.648773,-0.675,0),NumberSequenceKeypoint.new(0.740798,-0.1875,0),NumberSequenceKeypoint.new(0.852761,0,0),NumberSequenceKeypoint.new(0.894172,0.225,0),NumberSequenceKeypoint.new(0.944785,0.15,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["kind"]="vfx",["ref"]="file|169",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|180", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(0.333333,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,10,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["kind"]="vfx",["ref"]="file|180",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["kind"]="vfx",["ref"]="file|172",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|173", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.431373,0.431373)),ColorSequenceKeypoint.new(1,Color3.new(1,0.431373,0.431373))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,10,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["kind"]="vfx",["ref"]="file|173",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|492", name = "black smth", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,-0.5987,-0.7986,0.0618,0.1913,-0.0677,0.9792,-0.7778,0.598,0.1932)},["t"]=0,["emit"]=8,["props"]={{"Texture","rbxassetid://16009841559"},{"Rate",30},{"Lifetime",NumberRange.new(0.116265,0.193775)},{"Speed",NumberRange.new(3,3)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.506184,0.208429),NumberSequenceKeypoint.new(1,0.506184,0.26798)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.478431,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0.478431,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.744389,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",41.2849},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0.5),NumberSequenceKeypoint.new(1,0,0.5)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(165.14,165.14)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="black smth",["scale"]=4,["kind"]="vfx",["ref"]="file|492",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|612", name = "Charge", t = 0, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=50,["props"]={{"Texture","rbxassetid://14785123953"},{"Rate",50},{"Lifetime",NumberRange.new(0.5,0.5)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2.1875,0.625),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.333333,1)),ColorSequenceKeypoint.new(1,Color3.new(1,0.333333,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.5,0),NumberSequenceKeypoint.new(1,0.5,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(200,200)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",1},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Charge",["scale"]=1,["kind"]="vfx",["ref"]="file|612",["dur0"]=1,["class"]="ParticleEmitter"} },
+		{ ref = "file|1118", name = "Flames", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://15269497616"},{"Rate",20},{"Lifetime",NumberRange.new(0.5,1)},{"Speed",NumberRange.new(0,0)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(1,1,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,0.498039)),ColorSequenceKeypoint.new(0.15,Color3.new(1,0.333333,0)),ColorSequenceKeypoint.new(0.5,Color3.new(1,0,0)),ColorSequenceKeypoint.new(1,Color3.new(1,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.1,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-100,100)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0.5},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",5}},["name"]="Flames",["scale"]=3,["kind"]="vfx",["ref"]="file|1118",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|178", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,-0.5987,-0.7986,0.0618,0.1913,-0.0677,0.9792,-0.7778,0.598,0.1932)},["t"]=0,["emit"]=9,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.192366,0.288549)},{"Speed",NumberRange.new(0.0142145,0.0142145)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,3.26852,1.1793),NumberSequenceKeypoint.new(0.0680593,1.26655,1.11576),NumberSequenceKeypoint.new(0.358491,0.980556,0.850106),NumberSequenceKeypoint.new(0.712938,0.694561,0.595887),NumberSequenceKeypoint.new(0.862534,0.694561,0.366941),NumberSequenceKeypoint.new(0.907682,0.612848,0.358051),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.979828,0.00907912,0)),ColorSequenceKeypoint.new(1,Color3.new(0.979828,0.00907912,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",-2.1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(2.07937,2.07937)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Aura",["scale"]=1,["kind"]="vfx",["ref"]="file|178",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|2200", name = "ParticleEmitter", t = 0.3, data = {["enabled"]=false,["dur"]=0.6,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.3,["emit"]=15,["props"]={{"Texture","rbxassetid://14590086212"},{"Rate",100},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(3.23835,3.23835)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0652866,8.1875,1.8125),NumberSequenceKeypoint.new(0.116242,4.3125,1),NumberSequenceKeypoint.new(0.495223,0,0),NumberSequenceKeypoint.new(0.769108,0.25,0.25),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.458824,0.188235)),ColorSequenceKeypoint.new(1,Color3.new(1,0.458824,0.188235))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.0692389,0.975,0),NumberSequenceKeypoint.new(0.142178,0,0),NumberSequenceKeypoint.new(0.244715,0.025,0),NumberSequenceKeypoint.new(0.331924,0,0),NumberSequenceKeypoint.new(0.510042,0,0),NumberSequenceKeypoint.new(0.647992,0.875,0),NumberSequenceKeypoint.new(0.817125,0,0),NumberSequenceKeypoint.new(0.909091,0.95,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,3),NumberSequenceKeypoint.new(1,0,3)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",10}},["name"]="ParticleEmitter",["kind"]="vfx",["ref"]="file|2200",["dur0"]=0.6,["class"]="ParticleEmitter"} },
+		{ ref = "file|3624", name = "Wind", t = 0.5, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=8,["props"]={{"Texture","rbxassetid://18461299948"},{"Rate",65.0024},{"Lifetime",NumberRange.new(0.138456,0.207684)},{"Speed",NumberRange.new(0.050093,0.050093)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,1.77721,1.77721),NumberSequenceKeypoint.new(0.2,2.7928,2.42749),NumberSequenceKeypoint.new(0.3,3.49688,2.42749),NumberSequenceKeypoint.new(0.4,4.01634,2.42749),NumberSequenceKeypoint.new(0.5,4.40834,2.42749),NumberSequenceKeypoint.new(0.6,4.70413,2.42749),NumberSequenceKeypoint.new(0.7,4.92248,2.42749),NumberSequenceKeypoint.new(0.8,5.07502,2.42749),NumberSequenceKeypoint.new(0.9,5.16819,2.42749),NumberSequenceKeypoint.new(1,5.20176,2.42749),NumberSequenceKeypoint.new(1,5.20176,2.42749)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.261082,0.261082,0.261082)),ColorSequenceKeypoint.new(1,Color3.new(0.261082,0.261082,0.261082))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.0105795,0.0105795),NumberSequenceKeypoint.new(0.2,0.0502078,0.0502078),NumberSequenceKeypoint.new(0.3,0.115324,0.115324),NumberSequenceKeypoint.new(0.4,0.201087,0.201087),NumberSequenceKeypoint.new(0.5,0.303897,0.303897),NumberSequenceKeypoint.new(0.6,0.421106,0.421106),NumberSequenceKeypoint.new(0.7,0.550719,0.550719),NumberSequenceKeypoint.new(0.8,0.691188,0.691188),NumberSequenceKeypoint.new(0.9,0.841281,0.841281),NumberSequenceKeypoint.new(1,1,1)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(577.8,1155.6)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",2.889},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1.4445,1.4445)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Wind",["kind"]="vfx",["ref"]="file|3624",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|614", name = "Charge", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=30,["props"]={{"Texture","rbxassetid://127257023470876"},{"Rate",100},{"Lifetime",NumberRange.new(0.1,0.1)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,8,0),NumberSequenceKeypoint.new(1,8,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(0,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,-3,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",2}},["name"]="Charge",["scale"]=1,["kind"]="vfx",["ref"]="file|614",["dur0"]=0.6,["class"]="ParticleEmitter"} },
+		{ ref = "file|1008", name = "FastShock1", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.5,["emit"]=8,["props"]={{"Texture","rbxassetid://13938110511"},{"Rate",13.886},{"Lifetime",NumberRange.new(0.101086,0.164264)},{"Speed",NumberRange.new(0.0138841,0.0138841)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.184868,1.76402,0),NumberSequenceKeypoint.new(0.306868,2.51344,0),NumberSequenceKeypoint.new(0.410868,3.08991,0),NumberSequenceKeypoint.new(0.528868,3.49345,0),NumberSequenceKeypoint.new(0.588868,3.82012,0),NumberSequenceKeypoint.new(0.662868,4.22365,0),NumberSequenceKeypoint.new(0.730868,4.81934,0),NumberSequenceKeypoint.new(0.800868,5.1268,0),NumberSequenceKeypoint.new(0.902868,5.29974,0),NumberSequenceKeypoint.new(1,5.76477,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.0980392,0.203922,0.290196)),ColorSequenceKeypoint.new(1,Color3.new(0.0980392,0.203922,0.290196))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.308868,0.572667,0),NumberSequenceKeypoint.new(0.696868,0.896,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.538667,0),NumberSequenceKeypoint.new(1,0.845333,0)})},{"Shape",Enum.ParticleEmitterShape.Disc},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",0},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(3.06196,3.06196)},{"FlipbookStartRandom",false},{"Brightness",55}},["name"]="FastShock1",["kind"]="vfx",["ref"]="file|1008",["dur0"]=0.664264,["class"]="ParticleEmitter"} },
+		{ ref = "file|129", name = "4wardwind", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-1,1,0,0,0,0.9039,0.4278,0,-0.4278,0.9039)},["t"]=0.5,["emit"]=15,["props"]={{"Texture","http://www.roblox.com/asset/?id=13441431841"},{"Rate",60.48},{"Lifetime",NumberRange.new(0.214286,0.478571)},{"Speed",NumberRange.new(112.863,451.452)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,7.47781),NumberSequenceKeypoint.new(0.1,6.88175,7.47781),NumberSequenceKeypoint.new(0.2,11.3823,7.47781),NumberSequenceKeypoint.new(0.3,14.6264,7.47781),NumberSequenceKeypoint.new(0.4,17.0523,7.47781),NumberSequenceKeypoint.new(0.5,18.8846,7.47781),NumberSequenceKeypoint.new(0.6,20.2552,7.47781),NumberSequenceKeypoint.new(0.7,21.2484,7.47781),NumberSequenceKeypoint.new(0.8,21.92,7.47781),NumberSequenceKeypoint.new(0.9,22.3073,7.47781),NumberSequenceKeypoint.new(1,22.4334,7.47781)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.322833,0),NumberSequenceKeypoint.new(0.2,0.539543,0),NumberSequenceKeypoint.new(0.3,0.691059,0),NumberSequenceKeypoint.new(0.4,0.798594,0),NumberSequenceKeypoint.new(0.5,0.874758,0),NumberSequenceKeypoint.new(0.6,0.92773,0),NumberSequenceKeypoint.new(0.7,0.963151,0),NumberSequenceKeypoint.new(0.8,0.985092,0),NumberSequenceKeypoint.new(0.9,0.996596,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-621.6,621.6)},{"SpreadAngle",Vector2.new(4,4)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",68.3594},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(2.34748,2.34748)},{"FlipbookStartRandom",false},{"Brightness",0.15}},["name"]="4wardwind",["scale"]=0.5,["kind"]="vfx",["ref"]="file|129",["dur0"]=0.978571,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|1327", name = "Shock", t = 0.5, data = {["name"]="Shock",["dur"]=5.42828,["ref"]="sfxf|1327",["kind"]="sfx",["t"]=0.5,["dur0"]=5.42828,["props"]={{"SoundId","rbxassetid://120458587618994"},{"Volume",1.5},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|1500", name = "Hit", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-2,0,1,0,-1,0,0,0,0,1)},["t"]=0.5,["emit"]=25,["props"]={{"Texture","rbxassetid://10111094276"},{"Rate",20},{"Lifetime",NumberRange.new(0.1,0.3)},{"Speed",NumberRange.new(7.54975,113.246)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.151194,0.660603,0.301217),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",0.6},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Hit",["kind"]="vfx",["ref"]="file|1500",["dur0"]=0.8,["class"]="ParticleEmitter"} },
+		{ ref = "file|625", name = "Charge", t = 0.5, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,0,0,1,0,1,0,-1,0,0)},["t"]=0.5,["emit"]=15,["props"]={{"Texture","rbxassetid://127257023470876"},{"Rate",100},{"Lifetime",NumberRange.new(0.1,0.1)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,20,0),NumberSequenceKeypoint.new(1,20,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.666667,1)),ColorSequenceKeypoint.new(1,Color3.new(1,0.666667,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(54,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,-3,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",2}},["name"]="Charge",["kind"]="vfx",["ref"]="file|625",["dur0"]=0.6,["class"]="ParticleEmitter"} },
+		{ ref = "file|3200", name = "Star", t = 0.6, data = {["enabled"]=false,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,1,-3,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=1,["props"]={{"Texture","rbxassetid://10556525755"},{"Rate",3.5855},{"Lifetime",NumberRange.new(0.334682,0.334682)},{"Speed",NumberRange.new(0.000670023,0.000670023)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,15.1648,0),NumberSequenceKeypoint.new(0.2,10.5016,0),NumberSequenceKeypoint.new(0.4,5.46122,0),NumberSequenceKeypoint.new(0.6,2.47959,0),NumberSequenceKeypoint.new(0.8,0.796921,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.886275,0.498039,0.298039)),ColorSequenceKeypoint.new(1,Color3.new(0.886275,0.498039,0.298039))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.503113,-1.8375,0),NumberSequenceKeypoint.new(1,-2.0625,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(0.448187,0.448187)},{"FlipbookStartRandom",false},{"Brightness",55}},["name"]="Star",["kind"]="vfx",["ref"]="file|3200",["dur0"]=0.834682,["class"]="ParticleEmitter"} },
+		{ ref = "file|498", name = "BlackFlashWind", t = 0.6, data = {["enabled"]=false,["dur"]=1.2,["mount"]={["cf"]=CFrame.new(0,1,-1,1,0,0,0,1,0,0,0,1)},["t"]=0.6,["emit"]=15,["props"]={{"Texture","rbxassetid://9293225960"},{"Rate",50},{"Lifetime",NumberRange.new(0.2,0.7)},{"Speed",NumberRange.new(0.1,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.034602,3.14184,3.47677),NumberSequenceKeypoint.new(0.146602,6.48456,3.7846),NumberSequenceKeypoint.new(0.304602,9.21079,3.48412),NumberSequenceKeypoint.new(0.606602,11.5963,2.77942),NumberSequenceKeypoint.new(1,13.2263,2.75702)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0.9,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(20,20)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",1},{"LockedToPart",false},{"ZOffset",2},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid2x2},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="BlackFlashWind",["scale"]=0.5,["kind"]="vfx",["ref"]="file|498",["dur0"]=1.2,["class"]="ParticleEmitter"} },
 	} },
 	["M1 #1"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "sfxf|672", name = "Hit4", t = 0, data = {["name"]="Hit4",["dur"]=0.346193,["t"]=0,["ref"]="sfxf|672",["kind"]="sfx",["dur0"]=0.346193,["props"]={{"SoundId","rbxassetid://8595975458"},{"Volume",1},{"PlaybackSpeed",1.1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.1,["ref"]="file|172",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|672", name = "Hit4", t = 0, data = {["name"]="Hit4",["dur"]=0.346193,["kind"]="sfx",["t"]=0,["ref"]="sfxf|672",["dur0"]=0.346193,["props"]={{"SoundId","rbxassetid://8595975458"},{"Volume",1},{"PlaybackSpeed",1.1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.1,["kind"]="vfx",["ref"]="file|172",["dur0"]=1.5,["class"]="ParticleEmitter"} },
 	} },
 	["M1 #2"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "sfxf|221", name = "Crowbar", t = 0, data = {["name"]="Crowbar",["dur"]=0.546667,["kind"]="sfx",["t"]=0,["ref"]="sfxf|221",["dur0"]=0.546667,["props"]={{"SoundId","rbxassetid://113373990352365"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",100}}} },
-		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.3,["ref"]="file|172",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|221", name = "Crowbar", t = 0, data = {["name"]="Crowbar",["dur"]=0.546667,["ref"]="sfxf|221",["kind"]="sfx",["t"]=0,["dur0"]=0.546667,["props"]={{"SoundId","rbxassetid://113373990352365"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",100}}} },
+		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.3,["kind"]="vfx",["ref"]="file|172",["dur0"]=1.5,["class"]="ParticleEmitter"} },
 	} },
 	["M1 #3"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "sfxf|222", name = "Crowbar2", t = 0, data = {["name"]="Crowbar2",["dur"]=0.564937,["kind"]="sfx",["t"]=0,["ref"]="sfxf|222",["dur0"]=0.564937,["props"]={{"SoundId","rbxassetid://114235921050731"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",100}}} },
-		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.5,["ref"]="file|172",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|222", name = "Crowbar2", t = 0, data = {["name"]="Crowbar2",["dur"]=0.564937,["ref"]="sfxf|222",["kind"]="sfx",["t"]=0,["dur0"]=0.564937,["props"]={{"SoundId","rbxassetid://114235921050731"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",100}}} },
+		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.5,["kind"]="vfx",["ref"]="file|172",["dur0"]=1.5,["class"]="ParticleEmitter"} },
 	} },
 	["M1 #4"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "sfxf|652", name = "Hit3", t = 0, data = {["name"]="Hit3",["dur"]=0.675888,["t"]=0,["ref"]="sfxf|652",["kind"]="sfx",["dur0"]=0.675888,["props"]={{"SoundId","rbxassetid://138752442741376"},{"Volume",1},{"PlaybackSpeed",1.2},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
-		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.7,["ref"]="file|172",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|156", name = "Absorb", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://10357935135"},{"Rate",100},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(0.0046656,0.0046656)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,50,0),NumberSequenceKeypoint.new(0.333333,33.3333,0),NumberSequenceKeypoint.new(0.666667,16.6667,0),NumberSequenceKeypoint.new(1,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0923423,0.8375,0),NumberSequenceKeypoint.new(0.182432,0.7,0),NumberSequenceKeypoint.new(0.322581,0.2875,0),NumberSequenceKeypoint.new(0.559677,0,0),NumberSequenceKeypoint.new(0.627419,0,0),NumberSequenceKeypoint.new(0.845161,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-2},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",30}},["name"]="Absorb",["scale"]=0.05,["ref"]="file|156",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "sfxf|580", name = "Hit1", t = 0.5, data = {["name"]="Hit1",["dur"]=0.786667,["t"]=0.5,["ref"]="sfxf|580",["kind"]="sfx",["dur0"]=0.786667,["props"]={{"SoundId","rbxassetid://6603295565"},{"Volume",1},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "sfxf|652", name = "Hit3", t = 0, data = {["name"]="Hit3",["dur"]=0.675888,["kind"]="sfx",["t"]=0,["ref"]="sfxf|652",["dur0"]=0.675888,["props"]={{"SoundId","rbxassetid://138752442741376"},{"Volume",1},{"PlaybackSpeed",1.2},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
+		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.7,["kind"]="vfx",["ref"]="file|172",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|3697", name = "Wind2", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,0.9999,0,0.0142,0,1,0,-0.0142,0,0.9999)},["t"]=0,["emit"]=30,["props"]={{"Texture","rbxassetid://1053548563"},{"Rate",100},{"Lifetime",NumberRange.new(0.05,0.05)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,20,0),NumberSequenceKeypoint.new(1,20,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.666667,1,1)),ColorSequenceKeypoint.new(1,Color3.new(0.666667,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,-3,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",2}},["name"]="Wind2",["scale"]=0.8,["ref"]="file|3697",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|580", name = "Hit1", t = 0.5, data = {["name"]="Hit1",["dur"]=0.786667,["kind"]="sfx",["t"]=0.5,["ref"]="sfxf|580",["dur0"]=0.786667,["props"]={{"SoundId","rbxassetid://6603295565"},{"Volume",1},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}}} },
 	} },
 	["M1 impact"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "custom|M1 hit", name = "M1 hit", t = 0, data = {["props"]={{"SoundId","rbxassetid://8595975878"},{"Volume",1},{"PlaybackSpeed",0.8},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="M1 hit",["ref"]="custom|M1 hit",["kind"]="sfx",["t"]=0,["dur"]=0.93,["pos"]=true} },
+		{ ref = "custom|M1 hit", name = "M1 hit", t = 0, data = {["props"]={{"SoundId","rbxassetid://8595975878"},{"Volume",1},{"PlaybackSpeed",0.8},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="M1 hit",["kind"]="sfx",["ref"]="custom|M1 hit",["t"]=0,["dur"]=0.93,["pos"]=true} },
 	} },
 	["M1 final impact"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "custom|M1 final hit", name = "M1 final hit", t = 0, data = {["props"]={{"SoundId","rbxassetid://8595975458"},{"Volume",1},{"PlaybackSpeed",1.1},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="M1 final hit",["ref"]="custom|M1 final hit",["kind"]="sfx",["t"]=0,["dur"]=0.8,["pos"]=true} },
+		{ ref = "custom|M1 final hit", name = "M1 final hit", t = 0, data = {["props"]={{"SoundId","rbxassetid://8595975458"},{"Volume",1},{"PlaybackSpeed",1.1},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="M1 final hit",["kind"]="sfx",["ref"]="custom|M1 final hit",["t"]=0,["dur"]=0.8,["pos"]=true} },
 	} },
 	["Crystal charging"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=4.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.4,["kind"]="vfx",["ref"]="file|172",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|202", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=3,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://133007876325448"},{"Rate",50},{"Lifetime",NumberRange.new(0.255,0.255)},{"Speed",NumberRange.new(0.5,10)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.81818,1),NumberSequenceKeypoint.new(0.55611,3.57955,0.978675),NumberSequenceKeypoint.new(1,3.75,2)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",1.41882},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",0.5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(0.849808,0.849808)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.3,["kind"]="vfx",["ref"]="file|202",["dur0"]=1.5,["class"]="ParticleEmitter"} },
-		{ ref = "file|201", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=3,["mount"]={["cf"]=CFrame.new(0,0,0,-1,0,0,0,1,0,0,0,-1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://11817592243"},{"Rate",100},{"Lifetime",NumberRange.new(0.5,1)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.506531,0.375,0.375),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",1},{"LightInfluence",1},{"LockedToPart",true},{"ZOffset",0.1},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Aura",["kind"]="vfx",["ref"]="file|201",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|172", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=4.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://9285330517"},{"Rate",15},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(0,2)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.3486,0.7),NumberSequenceKeypoint.new(0.360429,1.24682,0.504601),NumberSequenceKeypoint.new(0.705521,1.01781,0.353704),NumberSequenceKeypoint.new(0.868098,0.636132,0.217807),NumberSequenceKeypoint.new(1,0.38168,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,15,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",-5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",1.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.4,["ref"]="file|172",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|202", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=3,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://133007876325448"},{"Rate",50},{"Lifetime",NumberRange.new(0.255,0.255)},{"Speed",NumberRange.new(0.5,10)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.81818,1),NumberSequenceKeypoint.new(0.55611,3.57955,0.978675),NumberSequenceKeypoint.new(1,3.75,2)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.960784,0.411765,1)),ColorSequenceKeypoint.new(1,Color3.new(0.960784,0.411765,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(360,360)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",1.41882},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",0.5},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(0.849808,0.849808)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Aura",["scale"]=0.3,["ref"]="file|202",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|201", name = "Aura", t = 0, data = {["enabled"]=true,["dur"]=3,["mount"]={["cf"]=CFrame.new(0,0,0,-1,0,0,0,1,0,0,0,-1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://11817592243"},{"Rate",100},{"Lifetime",NumberRange.new(0.5,1)},{"Speed",NumberRange.new(0.01,0.01)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.506531,0.375,0.375),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",1},{"LightInfluence",1},{"LockedToPart",true},{"ZOffset",0.1},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid8x8},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Aura",["ref"]="file|201",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
 	} },
 	["Crystal launch"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "file|509", name = "BlockBreak", t = 0, data = {["enabled"]=false,["dur"]=5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=10,["props"]={{"Texture","rbxassetid://6118439008"},{"Rate",400},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.4,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.557745,0.18209,0),NumberSequenceKeypoint.new(0.894022,0.871642,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(180,-180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="BlockBreak",["scale"]=0.5,["kind"]="vfx",["ref"]="file|509",["dur0"]=1.1,["class"]="ParticleEmitter"} },
+		{ ref = "file|509", name = "BlockBreak", t = 0, data = {["enabled"]=false,["dur"]=5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=10,["props"]={{"Texture","rbxassetid://6118439008"},{"Rate",400},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.4,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.557745,0.18209,0),NumberSequenceKeypoint.new(0.894022,0.871642,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(180,-180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="BlockBreak",["scale"]=0.5,["ref"]="file|509",["kind"]="vfx",["dur0"]=1.1,["class"]="ParticleEmitter"} },
 	} },
 	["Crystal attack"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "file|156", name = "Absorb", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=0,["props"]={{"Texture","rbxassetid://10357935135"},{"Rate",100},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(0.0046656,0.0046656)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,50,0),NumberSequenceKeypoint.new(0.333333,33.3333,0),NumberSequenceKeypoint.new(0.666667,16.6667,0),NumberSequenceKeypoint.new(1,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,1,0),NumberSequenceKeypoint.new(0.0923423,0.8375,0),NumberSequenceKeypoint.new(0.182432,0.7,0),NumberSequenceKeypoint.new(0.322581,0.2875,0),NumberSequenceKeypoint.new(0.559677,0,0),NumberSequenceKeypoint.new(0.627419,0,0),NumberSequenceKeypoint.new(0.845161,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",-2},{"LightInfluence",0},{"LockedToPart",true},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",30}},["name"]="Absorb",["scale"]=0.1,["ref"]="file|156",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|3698", name = "Wind2", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",200},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(5,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,1,1)),ColorSequenceKeypoint.new(1,Color3.new(0,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Wind2",["ref"]="file|3698",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|3663", name = "Wind1", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=0,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",80},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(5,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Wind1",["ref"]="file|3663",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|3694", name = "Wind2", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=0,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",80},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(5,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",0}},["name"]="Wind2",["ref"]="file|3694",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|3654", name = "Wind1", t = 0, data = {["enabled"]=true,["dur"]=0.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",400},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(5,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,10,0),NumberSequenceKeypoint.new(0.164006,3.9375,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0,1)),ColorSequenceKeypoint.new(0.212803,Color3.new(0.333333,1,1)),ColorSequenceKeypoint.new(0.448097,Color3.new(1,1,0.498039)),ColorSequenceKeypoint.new(0.768166,Color3.new(1,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0,1,0.498039))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Wind1",["ref"]="file|3654",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
 	} },
 	["Crystal return"] = { values = {  }, movement = {
 	}, fx = {
-		{ ref = "file|1060", name = "Fire125", t = 0, data = {["enabled"]=false,["dur"]=1,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://122954463046434"},{"Rate",52.5206},{"Lifetime",NumberRange.new(0.2,0.5)},{"Speed",NumberRange.new(14.4,48)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.825332,0.825332),NumberSequenceKeypoint.new(0.2,1.38719,1.24251),NumberSequenceKeypoint.new(0.3,1.77098,1.24251),NumberSequenceKeypoint.new(0.4,2.03357,1.24251),NumberSequenceKeypoint.new(0.5,2.21224,1.24251),NumberSequenceKeypoint.new(0.6,2.33169,1.24251),NumberSequenceKeypoint.new(0.7,2.40867,1.24251),NumberSequenceKeypoint.new(0.8,2.45477,1.24251),NumberSequenceKeypoint.new(0.9,2.47824,1.24251),NumberSequenceKeypoint.new(1,2.48502,1.24251)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.164706,0.054902)),ColorSequenceKeypoint.new(1,Color3.new(1,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.336261,0,0),NumberSequenceKeypoint.new(0.628607,0.30625,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,24,0)},{"Drag",5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,-0.0375001,1.0092)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(2.62603,2.62603)},{"FlipbookStartRandom",false},{"Brightness",500}},["name"]="Fire125",["scale"]=0.5,["kind"]="vfx",["ref"]="file|1060",["dur0"]=1,["class"]="ParticleEmitter"} },
-		{ ref = "file|538", name = "BloodSpread", t = 0, data = {["enabled"]=false,["dur"]=3,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://8733226116"},{"Rate",400},{"Lifetime",NumberRange.new(4,6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.8125,0),NumberSequenceKeypoint.new(0.109244,0.4375,0),NumberSequenceKeypoint.new(1,0.4,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.133333,0.133333)),ColorSequenceKeypoint.new(0.122837,Color3.new(0.666667,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0.666667,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(40,360)},{"Acceleration",Vector3.new(0,1,0)},{"Drag",8},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.6,0),NumberSequenceKeypoint.new(0.0715397,-1.2,0),NumberSequenceKeypoint.new(0.2,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",15}},["name"]="BloodSpread",["scale"]=5,["kind"]="vfx",["ref"]="file|538",["dur0"]=6.5,["class"]="ParticleEmitter"} },
-		{ ref = "sfxf|1719", name = "TNTExplode", t = 0, data = {["name"]="TNTExplode",["dur"]=2.53388,["t"]=0,["ref"]="sfxf|1719",["kind"]="sfx",["dur0"]=2.53388,["props"]={{"SoundId","rbxassetid://90854697257230"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",30},{"RollOffMaxDistance",100}}} },
+		{ ref = "file|1060", name = "Fire125", t = 0, data = {["enabled"]=false,["dur"]=1,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://122954463046434"},{"Rate",52.5206},{"Lifetime",NumberRange.new(0.2,0.5)},{"Speed",NumberRange.new(14.4,48)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.825332,0.825332),NumberSequenceKeypoint.new(0.2,1.38719,1.24251),NumberSequenceKeypoint.new(0.3,1.77098,1.24251),NumberSequenceKeypoint.new(0.4,2.03357,1.24251),NumberSequenceKeypoint.new(0.5,2.21224,1.24251),NumberSequenceKeypoint.new(0.6,2.33169,1.24251),NumberSequenceKeypoint.new(0.7,2.40867,1.24251),NumberSequenceKeypoint.new(0.8,2.45477,1.24251),NumberSequenceKeypoint.new(0.9,2.47824,1.24251),NumberSequenceKeypoint.new(1,2.48502,1.24251)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.164706,0.054902)),ColorSequenceKeypoint.new(1,Color3.new(1,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.336261,0,0),NumberSequenceKeypoint.new(0.628607,0.30625,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(120,120)},{"Acceleration",Vector3.new(0,24,0)},{"Drag",5},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0.5},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,-0.0375001,1.0092)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(2.62603,2.62603)},{"FlipbookStartRandom",false},{"Brightness",500}},["name"]="Fire125",["scale"]=0.5,["ref"]="file|1060",["kind"]="vfx",["dur0"]=1,["class"]="ParticleEmitter"} },
+		{ ref = "file|538", name = "BloodSpread", t = 0, data = {["enabled"]=false,["dur"]=3,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://8733226116"},{"Rate",400},{"Lifetime",NumberRange.new(4,6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.8125,0),NumberSequenceKeypoint.new(0.109244,0.4375,0),NumberSequenceKeypoint.new(1,0.4,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.133333,0.133333)),ColorSequenceKeypoint.new(0.122837,Color3.new(0.666667,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0.666667,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(40,360)},{"Acceleration",Vector3.new(0,1,0)},{"Drag",8},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.6,0),NumberSequenceKeypoint.new(0.0715397,-1.2,0),NumberSequenceKeypoint.new(0.2,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",15}},["name"]="BloodSpread",["scale"]=5,["ref"]="file|538",["kind"]="vfx",["dur0"]=6.5,["class"]="ParticleEmitter"} },
+		{ ref = "sfxf|1719", name = "TNTExplode", t = 0, data = {["name"]="TNTExplode",["dur"]=2.53388,["kind"]="sfx",["t"]=0,["ref"]="sfxf|1719",["dur0"]=2.53388,["props"]={{"SoundId","rbxassetid://90854697257230"},{"Volume",2},{"PlaybackSpeed",1},{"Looped",false},{"TimePosition",0},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",30},{"RollOffMaxDistance",100}}} },
+	} },
+	["Dashies crystal start"] = { values = {  }, movement = {
+	}, fx = {
+		{ ref = "custom|Dash crystal gather", name = "Dash crystal gather", t = 0, data = {["props"]={{"SoundId","rbxassetid://85164048354891"},{"Volume",1},{"PlaybackSpeed",1.4},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="Dash crystal gather",["ref"]="custom|Dash crystal gather",["kind"]="sfx",["t"]=0,["dur"]=0.6,["pos"]=true} },
+		{ ref = "custom|Dash crystal gather", name = "Dash crystal gather", t = 0, data = {["dur"]=0.4,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=8,["props"]={{"Texture","rbxassetid://8303971558"},{"Lifetime",NumberRange.new(0.24,0.4)},{"Speed",NumberRange.new(1.5,3)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.2,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.7450981,0.4705882,1)),ColorSequenceKeypoint.new(1,Color3.new(0.7450981,0.4705882,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"SpreadAngle",Vector2.new(180,180)},{"LightEmission",1},{"Enabled",false}},["name"]="Dash crystal gather",["kind"]="vfx",["ref"]="custom|Dash crystal gather",["class"]="ParticleEmitter"} },
+	} },
+	["Dashies crystal launch"] = { values = {  }, movement = {
+	}, fx = {
+		{ ref = "custom|Dash crystal launch", name = "Dash crystal launch", t = 0, data = {["props"]={{"SoundId","rbxassetid://72207603154132"},{"Volume",1},{"PlaybackSpeed",1.3},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="Dash crystal launch",["ref"]="custom|Dash crystal launch",["kind"]="sfx",["t"]=0,["dur"]=1.5,["pos"]=true} },
+		{ ref = "custom|Dash crystal launch", name = "Dash crystal launch", t = 0, data = {["dur"]=0.3,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=12,["props"]={{"Texture","rbxassetid://8303971558"},{"Lifetime",NumberRange.new(0.18,0.3)},{"Speed",NumberRange.new(7,14)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"SpreadAngle",Vector2.new(180,180)},{"LightEmission",1},{"Enabled",false}},["name"]="Dash crystal launch",["kind"]="vfx",["ref"]="custom|Dash crystal launch",["class"]="ParticleEmitter"} },
+		{ ref = "file|131", name = "4wardwind", t = 0, data = {["enabled"]=false,["dur"]=0.978571,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,0.9039,0.4278,0,-0.4278,0.9039)},["t"]=0,["emit"]=8.1,["props"]={{"Texture","http://www.roblox.com/asset/?id=13441431841"},{"Rate",60.48},{"Lifetime",NumberRange.new(0.214286,0.478571)},{"Speed",NumberRange.new(490.598,1244.72)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,9.31161),NumberSequenceKeypoint.new(0.1,8.56938,9.31161),NumberSequenceKeypoint.new(0.2,14.1736,9.31161),NumberSequenceKeypoint.new(0.3,18.2132,9.31161),NumberSequenceKeypoint.new(0.4,21.2341,9.31161),NumberSequenceKeypoint.new(0.5,23.5157,9.31161),NumberSequenceKeypoint.new(0.6,25.2225,9.31161),NumberSequenceKeypoint.new(0.7,26.4592,9.31161),NumberSequenceKeypoint.new(0.8,27.2954,9.31161),NumberSequenceKeypoint.new(0.9,27.7778,9.31161),NumberSequenceKeypoint.new(1,27.9348,9.31161)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.1,0.322833,0),NumberSequenceKeypoint.new(0.2,0.539543,0),NumberSequenceKeypoint.new(0.3,0.691059,0),NumberSequenceKeypoint.new(0.4,0.798594,0),NumberSequenceKeypoint.new(0.5,0.874758,0),NumberSequenceKeypoint.new(0.6,0.92773,0),NumberSequenceKeypoint.new(0.7,0.963151,0),NumberSequenceKeypoint.new(0.8,0.985092,0),NumberSequenceKeypoint.new(0.9,0.996596,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(-360,360)},{"RotSpeed",NumberRange.new(-621.6,621.6)},{"SpreadAngle",Vector2.new(4,4)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",68.3594},{"EmissionDirection",Enum.NormalId.Front},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityPerpendicular},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(2.34748,2.34748)},{"FlipbookStartRandom",false},{"Brightness",0.15}},["name"]="4wardwind",["ref"]="file|131",["kind"]="vfx",["dur0"]=0.978571,["class"]="ParticleEmitter"} },
+	} },
+	["Dashies crystal attack"] = { values = {  }, movement = {
+	}, fx = {
+		{ ref = "custom|Dash crystal slash", name = "Dash crystal slash", t = 0, data = {["props"]={{"SoundId","rbxassetid://110086889584801"},{"Volume",1},{"PlaybackSpeed",1.5},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="Dash crystal slash",["ref"]="custom|Dash crystal slash",["kind"]="sfx",["t"]=0,["dur"]=1.5,["pos"]=true} },
+		{ ref = "file|3694", name = "Wind2", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=0,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",80},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(5,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",0}},["name"]="Wind2",["ref"]="file|3694",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "custom|Dash crystal hit", name = "Dash crystal hit", t = 0, data = {["dur"]=0.3,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=12,["props"]={{"Texture","rbxassetid://8303971558"},{"Lifetime",NumberRange.new(0.18,0.3)},{"Speed",NumberRange.new(9,18)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,2.4,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.3529412,0.7843137)),ColorSequenceKeypoint.new(1,Color3.new(1,0.3529412,0.7843137))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"SpreadAngle",Vector2.new(180,180)},{"LightEmission",1},{"Enabled",false}},["name"]="Dash crystal hit",["kind"]="vfx",["ref"]="custom|Dash crystal hit",["class"]="ParticleEmitter"} },
+		{ ref = "file|3698", name = "Wind2", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",200},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(5,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0.333333,1,1)),ColorSequenceKeypoint.new(1,Color3.new(0,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Surface},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Wind2",["ref"]="file|3698",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+		{ ref = "file|3663", name = "Wind1", t = 0, data = {["enabled"]=true,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=0,["props"]={{"Texture","rbxassetid://7994629137"},{"Rate",80},{"Lifetime",NumberRange.new(0.1,0.2)},{"Speed",NumberRange.new(5,100)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,5,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,1,1)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(0,0)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",0},{"EmissionDirection",Enum.NormalId.Back},{"LightEmission",1},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",1}},["name"]="Wind1",["ref"]="file|3663",["kind"]="vfx",["dur0"]=1.5,["class"]="ParticleEmitter"} },
+	} },
+	["Dashies crystal return"] = { values = {  }, movement = {
+	}, fx = {
+		{ ref = "custom|Dash crystal return", name = "Dash crystal return", t = 0, data = {["props"]={{"SoundId","rbxassetid://82405804083158"},{"Volume",0.6},{"PlaybackSpeed",1.4},{"Looped",false},{"RollOffMode",Enum.RollOffMode.Linear},{"RollOffMinDistance",10},{"RollOffMaxDistance",300}},["name"]="Dash crystal return",["ref"]="custom|Dash crystal return",["kind"]="sfx",["t"]=0,["dur"]=1.5,["pos"]=true} },
+		{ ref = "file|538", name = "BloodSpread", t = 0, data = {["enabled"]=false,["dur"]=6.5,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=15,["props"]={{"Texture","rbxassetid://8733226116"},{"Rate",400},{"Lifetime",NumberRange.new(4,6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,1.8125,0),NumberSequenceKeypoint.new(0.109244,0.4375,0),NumberSequenceKeypoint.new(1,0.4,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0.133333,0.133333)),ColorSequenceKeypoint.new(0.122837,Color3.new(0.666667,0,0)),ColorSequenceKeypoint.new(1,Color3.new(0.666667,0,0))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(0,0)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(40,360)},{"Acceleration",Vector3.new(0,1,0)},{"Drag",8},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.6,0),NumberSequenceKeypoint.new(0.0715397,-1.2,0),NumberSequenceKeypoint.new(0.2,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Grid4x4},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",true},{"Brightness",15}},["name"]="BloodSpread",["ref"]="file|538",["kind"]="vfx",["dur0"]=6.5,["class"]="ParticleEmitter"} },
 	} },
 	["Crystal M1 4"] = { values = { outTime = 0.06, flyTime = 0.32, distance = 1, spin = 14 }, movement = {
 	}, fx = {
-		{ ref = "file|562", name = "Burst", t = 0, data = {["enabled"]=false,["dur"]=1,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=20,["props"]={{"Texture","rbxassetid://127261152401550"},{"Rate",200},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(200,200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,2.00772),NumberSequenceKeypoint.new(0.00479353,1.57108,2.00772),NumberSequenceKeypoint.new(0.0177677,3.12661,2.00772),NumberSequenceKeypoint.new(0.0375049,4.65789,2.00772),NumberSequenceKeypoint.new(0.0631634,6.15909,2.00772),NumberSequenceKeypoint.new(0.0942321,7.62513,2.00772),NumberSequenceKeypoint.new(0.130403,9.05081,2.00772),NumberSequenceKeypoint.new(0.171501,10.4303,2.00772),NumberSequenceKeypoint.new(0.217431,11.757,2.00772),NumberSequenceKeypoint.new(0.268144,13.023,2.00772),NumberSequenceKeypoint.new(0.323608,14.2192,2.00772),NumberSequenceKeypoint.new(0.383777,15.3354,2.00772),NumberSequenceKeypoint.new(0.448549,16.3601,2.00772),NumberSequenceKeypoint.new(0.517744,17.2812,2.00772),NumberSequenceKeypoint.new(0.591061,18.0865,2.00772),NumberSequenceKeypoint.new(0.668061,18.7647,2.00772),NumberSequenceKeypoint.new(0.74817,19.3067,2.00772),NumberSequenceKeypoint.new(0.830697,19.7068,2.00772),NumberSequenceKeypoint.new(0.914891,19.9628,2.00772),NumberSequenceKeypoint.new(1,20.0772,2.00772)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0.0509804,1)),ColorSequenceKeypoint.new(0.401384,Color3.new(0.00325667,0.0604247,1)),ColorSequenceKeypoint.new(1,Color3.new(0.235294,0.733333,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(25,180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",20},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0.5},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.25,0.5),NumberSequenceKeypoint.new(1,0.25,0.5)})},{"Shape",Enum.ParticleEmitterShape.Disc},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",0.252},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Custom},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(16,16)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Burst",["scale"]=0.1,["ref"]="file|562",["kind"]="vfx",["dur0"]=0.6,["class"]="ParticleEmitter"} },
-		{ ref = "file|509", name = "BlockBreak", t = 0, data = {["enabled"]=false,["dur"]=1.1,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=10,["props"]={{"Texture","rbxassetid://6118439008"},{"Rate",400},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.4,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.557745,0.18209,0),NumberSequenceKeypoint.new(0.894022,0.871642,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(180,-180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="BlockBreak",["ref"]="file|509",["kind"]="vfx",["dur0"]=1.1,["class"]="ParticleEmitter"} },
+		{ ref = "file|562", name = "Burst", t = 0, data = {["enabled"]=false,["dur"]=1,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=20,["props"]={{"Texture","rbxassetid://127261152401550"},{"Rate",200},{"Lifetime",NumberRange.new(0.05,0.1)},{"Speed",NumberRange.new(200,200)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0,2.00772),NumberSequenceKeypoint.new(0.00479353,1.57108,2.00772),NumberSequenceKeypoint.new(0.0177677,3.12661,2.00772),NumberSequenceKeypoint.new(0.0375049,4.65789,2.00772),NumberSequenceKeypoint.new(0.0631634,6.15909,2.00772),NumberSequenceKeypoint.new(0.0942321,7.62513,2.00772),NumberSequenceKeypoint.new(0.130403,9.05081,2.00772),NumberSequenceKeypoint.new(0.171501,10.4303,2.00772),NumberSequenceKeypoint.new(0.217431,11.757,2.00772),NumberSequenceKeypoint.new(0.268144,13.023,2.00772),NumberSequenceKeypoint.new(0.323608,14.2192,2.00772),NumberSequenceKeypoint.new(0.383777,15.3354,2.00772),NumberSequenceKeypoint.new(0.448549,16.3601,2.00772),NumberSequenceKeypoint.new(0.517744,17.2812,2.00772),NumberSequenceKeypoint.new(0.591061,18.0865,2.00772),NumberSequenceKeypoint.new(0.668061,18.7647,2.00772),NumberSequenceKeypoint.new(0.74817,19.3067,2.00772),NumberSequenceKeypoint.new(0.830697,19.7068,2.00772),NumberSequenceKeypoint.new(0.914891,19.9628,2.00772),NumberSequenceKeypoint.new(1,20.0772,2.00772)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(0,0.0509804,1)),ColorSequenceKeypoint.new(0.401384,Color3.new(0.00325667,0.0604247,1)),ColorSequenceKeypoint.new(1,Color3.new(0.235294,0.733333,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Rotation",NumberRange.new(90,90)},{"RotSpeed",NumberRange.new(0,0)},{"SpreadAngle",Vector2.new(25,180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",20},{"EmissionDirection",Enum.NormalId.Left},{"LightEmission",0.5},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",0},{"Orientation",Enum.ParticleOrientation.VelocityParallel},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0.25,0.5),NumberSequenceKeypoint.new(1,0.25,0.5)})},{"Shape",Enum.ParticleEmitterShape.Disc},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",0.252},{"FlipbookLayout",Enum.ParticleFlipbookLayout.Custom},{"FlipbookMode",Enum.ParticleFlipbookMode.OneShot},{"FlipbookFramerate",NumberRange.new(16,16)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="Burst",["scale"]=0.1,["kind"]="vfx",["ref"]="file|562",["dur0"]=0.6,["class"]="ParticleEmitter"} },
+		{ ref = "file|509", name = "BlockBreak", t = 0, data = {["enabled"]=false,["dur"]=1.1,["mount"]={["cf"]=CFrame.new(0,0,0,1,0,0,0,1,0,0,0,1)},["t"]=0,["emit"]=10,["props"]={{"Texture","rbxassetid://6118439008"},{"Rate",400},{"Lifetime",NumberRange.new(0.4,0.6)},{"Speed",NumberRange.new(30,50)},{"Size",NumberSequence.new({NumberSequenceKeypoint.new(0,0.4,0),NumberSequenceKeypoint.new(1,0,0)})},{"Color",ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.new(1,0,0)),ColorSequenceKeypoint.new(1,Color3.new(1,1,1))})},{"Transparency",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(0.557745,0.18209,0),NumberSequenceKeypoint.new(0.894022,0.871642,0),NumberSequenceKeypoint.new(1,1,0)})},{"Rotation",NumberRange.new(0,360)},{"RotSpeed",NumberRange.new(-200,200)},{"SpreadAngle",Vector2.new(180,-180)},{"Acceleration",Vector3.new(0,0,0)},{"Drag",10},{"EmissionDirection",Enum.NormalId.Top},{"LightEmission",0},{"LightInfluence",0},{"LockedToPart",false},{"ZOffset",1},{"Orientation",Enum.ParticleOrientation.FacingCamera},{"VelocityInheritance",0},{"TimeScale",1},{"Squash",NumberSequence.new({NumberSequenceKeypoint.new(0,0,0),NumberSequenceKeypoint.new(1,0,0)})},{"Shape",Enum.ParticleEmitterShape.Box},{"ShapeInOut",Enum.ParticleEmitterShapeInOut.Outward},{"ShapeStyle",Enum.ParticleEmitterShapeStyle.Volume},{"ShapePartial",1},{"FlipbookLayout",Enum.ParticleFlipbookLayout.None},{"FlipbookMode",Enum.ParticleFlipbookMode.Loop},{"FlipbookFramerate",NumberRange.new(1,1)},{"FlipbookStartRandom",false},{"Brightness",5}},["name"]="BlockBreak",["kind"]="vfx",["ref"]="file|509",["dur0"]=1.1,["class"]="ParticleEmitter"} },
 	} },
 }
 	genv0.ABILITY_HUD_SAVED = genv0.ABILITY_HUD_SAVED or { x = 12, y = 0, size = 58, gap = 8, textSize = 14, color = "FFFFFF", bg = "1E2028", showCd = 1, title = "Moves" }
 end
 
----------------------------------------------------------------------
--- ABILITY EDITOR (EDIT button on the left): edit abilities, movement timeline and HUD
----------------------------------------------------------------------
 task.spawn(function()
 --[[
 	AbilityEditor_Template.lua   (client / executor)
@@ -40826,17 +41168,11 @@ local function hex(h, fb)
 	return fb or Color3.new(1, 1, 1)
 end
 
----------------------------------------------------------------------
--- 1. YOUR ABILITIES  (edit this part)
---   movement events move the player relative to where he was facing when the
---   ability started:  fwd = forward, side = right, up = up (negative = down)
----------------------------------------------------------------------
 local ABILITIES = {
 	{
 		key = "Leap",
 		label = "Leap Slam",
 		bind = Enum.KeyCode.Z,
-		-- animId = "rbxassetid://0",        -- optional animation to play on cast
 		noclip = true,                        -- no collision while the move runs (avoids flinging)
 		values = { cooldown = 4, damage = 20, range = 12 },
 		fields = { { "cooldown", "cooldown" }, { "damage", "damage" }, { "range", "range" } },
@@ -40876,9 +41212,6 @@ local ABILITIES = {
 	},
 }
 
--- the tool abilities (absolusionSlash, dashies, NewShoot, Slash) are editable here too.
--- Cooldown / damage / range (and the dash numbers) are read again every time the ability is used,
--- from the tool or from the button. A movement timeline added here also plays when it is used.
 for _, def in ipairs(state.hatMoves or {}) do
 	local vals = { cooldown = def.cd, damage = def.dmg, range = def.range }
 	local fields = { { "cooldown", "cooldown" }, { "damage", "damage" }, { "range", "range" } }
@@ -40902,7 +41235,8 @@ for _, def in ipairs(state.hatMoves or {}) do
 		table.insert(fields, { "gunFlip", "flip 0/1" })
 	end
 	if def.dash then
-		vals.dashAt, vals.dashTime, vals.dashSpeed = def.dash.at, def.dash.time, def.dash.speed
+		vals.dashAt, vals.dashTime, vals.dashSpeed, vals.dashLift = def.dash.at, def.dash.time, def.dash.speed, def.dash.lift
+		table.insert(fields, { "dashLift", "dash up" })
 		table.insert(fields, { "dashAt", "dash at" })
 		table.insert(fields, { "dashTime", "dash time" })
 		table.insert(fields, { "dashSpeed", "dash spd" })
@@ -40944,6 +41278,24 @@ do -- FX-only entries: M1 and the crystals (no HUD button, edit them in the FX t
 	addFx("Crystal launch", "CrystalLaunch", true, testCharge)
 	addFx("Crystal attack", "CrystalAttack", true, testCharge)
 	addFx("Crystal return", "CrystalReturn", true, testCharge)
+	local function testDash()
+		if not state.npcAlive() then
+			state.npcSpawn()
+			task.wait(0.6)
+		end
+		for _, def in ipairs(state.hatMoves or {}) do
+			if def.tool == "dashies" then
+				state.hatLock[def.anim] = 0
+				state.hatCast(def)
+			end
+		end
+	end
+	addFx("Crystal merge", "CrystalMerge", true, testCharge)
+	addFx("Crystal blood", "CrystalBlood", true, testCharge)
+	addFx("Dashies crystal start", "CrystalDashStart", true, testDash)
+	addFx("Dashies crystal launch", "CrystalDashLaunch", true, testDash)
+	addFx("Dashies crystal attack", "CrystalDashAttack", true, testDash)
+	addFx("Dashies crystal return", "CrystalDashReturn", true, testDash)
 	addFx("Crystal M1 4", "CrystalStrike", true, function()
 		local g = (getgenv and getgenv()) or _G
 		g.AngelStrike = os.clock()
@@ -40977,13 +41329,13 @@ state.hatSync = function(def)
 				def.dash.at = tonumber(v.dashAt) or def.dash.at
 				def.dash.time = tonumber(v.dashTime) or def.dash.time
 				def.dash.speed = tonumber(v.dashSpeed) or def.dash.speed
+				def.dash.lift = tonumber(v.dashLift) or def.dash.lift
 			end
 			def.extraMove = (#ab.movement > 0) and ab.movement or nil
 		end
 	end
 end
 
--- quick buttons in the Ability tab (apply a timeline to the selected ability)
 local PRESETS = {
 	{ name = "Leap", ev = {
 		{ t = 0, dur = 0.35, fwd = 14, side = 0, up = 10, ease = "out" },
@@ -40998,7 +41350,6 @@ local PRESETS = {
 		{ t = 0.45, dur = 0.15, fwd = 4, side = 0, up = -14, ease = "in" } } }, -- hangs 0.15s, then drops fast
 }
 
--- HUD fields: { id, title, kind (num/hex/text), step }
 local HUD = { x = 12, y = 0, size = 58, gap = 8, textSize = 14, color = "FFFFFF", bg = "1E2028", showCd = 1, title = "Moves" }
 local HUD_FIELDS = {
 	{ "x", "Offset X", "num", 4 },
@@ -41013,7 +41364,6 @@ local HUD_FIELDS = {
 }
 local HUD_DEFAULT = deepcopy(HUD)
 
--- defaults (for Reset) + load pasted ABILITY_EDITOR_SAVED / ABILITY_HUD_SAVED
 for _, ab in ipairs(ABILITIES) do
 	ab._defV, ab._defM = deepcopy(ab.values), deepcopy(ab.movement)
 end
@@ -41036,9 +41386,6 @@ local function sortMovement(ab)
 end
 for _, ab in ipairs(ABILITIES) do sortMovement(ab) end
 
----------------------------------------------------------------------
--- 2. MOVEMENT RUNNER (moves YOUR character along the timeline)
----------------------------------------------------------------------
 local function ease(kind, x)
 	x = math.clamp(x, 0, 1)
 	if kind == "out" then return 1 - (1 - x) * (1 - x) end
@@ -41186,9 +41533,6 @@ track(UIS.InputBegan:Connect(function(inp, gp)
 	end
 end))
 
----------------------------------------------------------------------
--- 3. UI TOOLKIT (copy this section into any other script)
----------------------------------------------------------------------
 local okF, FONT = pcall(Font.new, "rbxassetid://12187375716", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
 if not okF then FONT = Font.fromEnum(Enum.Font.Gotham) end
 local C = { bg = Color3.fromRGB(24, 26, 32), bg2 = Color3.fromRGB(40, 43, 52), acc = Color3.fromRGB(0, 150, 220),
@@ -41226,7 +41570,6 @@ function UI.label(text, pos, size, par, ts, color, xa)
 end
 local btn, box, label = UI.btn, UI.box, UI.label
 
--- draggable window with an open/close button. returns { gui, panel, toggle }
 function UI.window(name, title, w, h, togglePos)
 	local sg = mk("ScreenGui", { Name = name, ResetOnSpawn = false, DisplayOrder = 60, IgnoreGuiInset = true,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, nil)
@@ -41238,7 +41581,7 @@ function UI.window(name, title, w, h, togglePos)
 		local view = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
 		mk("UIScale", { Scale = math.clamp(math.min((view.X - 80) / w, (view.Y - 30) / h), 0.45, 1) }, panel)
 	end
-	local toggle = btn("EDIT", togglePos or UDim2.new(0, 6, 0.35, 0), UDim2.fromOffset(52, 30), sg, function()
+	local toggle = btn("NPC", togglePos or UDim2.new(0, 6, 0.35, 0), UDim2.fromOffset(52, 30), sg, function()
 		panel.Visible = not panel.Visible
 	end, C.acc)
 	toggle.ZIndex = 5
@@ -41264,7 +41607,6 @@ function UI.window(name, title, w, h, togglePos)
 	return { gui = sg, panel = panel, toggle = toggle }
 end
 
--- number row:  title [box] [-] [+]
 function UI.numRow(par, y, title, get, set, step)
 	label(title, UDim2.fromOffset(10, y), UDim2.fromOffset(110, 24), par, 12, nil, LEFT)
 	local b
@@ -41277,7 +41619,6 @@ function UI.numRow(par, y, title, get, set, step)
 	btn("+", UDim2.fromOffset(240, y), UDim2.fromOffset(36, 24), par, function() set(get() + step) b.Text = fmt(get()) end)
 	return function() b.Text = fmt(get()) end
 end
--- color row:  title [#RRGGBB] [swatch]
 function UI.hexRow(par, y, title, get, set)
 	label(title, UDim2.fromOffset(10, y), UDim2.fromOffset(110, 24), par, 12, nil, LEFT)
 	local sw = mk("Frame", { Position = UDim2.fromOffset(240, y), Size = UDim2.fromOffset(24, 24), BorderSizePixel = 0 }, par)
@@ -41293,7 +41634,6 @@ function UI.hexRow(par, y, title, get, set)
 	paint()
 	return function() b.Text = "#" .. get() paint() end
 end
--- text row
 function UI.textRow(par, y, title, get, set)
 	label(title, UDim2.fromOffset(10, y), UDim2.fromOffset(110, 24), par, 12, nil, LEFT)
 	local b = box(get(), UDim2.fromOffset(124, y), UDim2.fromOffset(150, 24), par, function(t)
@@ -41303,9 +41643,6 @@ function UI.textRow(par, y, title, get, set)
 	return function() b.Text = get() end
 end
 
----------------------------------------------------------------------
--- 4. ON-SCREEN HUD (ability buttons + cooldown numbers)
----------------------------------------------------------------------
 local hudGui, hudFrame
 local hudBtns = {}
 local function renderHud()
@@ -41317,6 +41654,7 @@ local function renderHud()
 	end
 	if hudFrame then hudFrame:Destroy() end
 	hudBtns = {}
+	do return end -- the ability buttons on the right are removed (tools and keys still work)
 	local shown = {}
 	for _, ab in ipairs(ABILITIES) do
 		if not ab.fxOnly then shown[#shown + 1] = ab end
@@ -41357,14 +41695,6 @@ track(RunService.Heartbeat:Connect(function()
 	end
 end))
 
----------------------------------------------------------------------
--- 5. THE EDITOR WINDOW
----------------------------------------------------------------------
----------------------------------------------------------------------
--- FX LIBRARY + FX EDITING (the "FX" tab). Every ability that plays an animation can have any number of
--- sounds / effects. Sources: the JJS moves of this script, the Incursion picks, every Incursion SFX,
--- and (if the dump file is in your workspace) ANY particle effect of the Incursion VFX dump.
----------------------------------------------------------------------
 local SFX_LIB = { -- { name, id, volume, speed, length }
 	{ "Accent1", 260433768, 3, 1, 0.61 },
 	{ "Ambience", 4138167041, 1, 1.25, 0.66 },
@@ -43567,8 +43897,6 @@ local function jjsEntry(anim, idx)
 	return c
 end
 
--- extra FX files in your workspace (or the HatredAngel folder): VFXDA.lua, VFXDA2.lua, VFXDA3.lua ... and SFXDA.lua, SFXDA2.lua ...
--- (the files made by the recorder). Effects keep their number, so saved settings still find them.
 local fxFileCache = {}
 local function readFxFile(prefix, k)
 	local name = prefix .. (k > 1 and tostring(k) or "") .. ".lua"
@@ -43611,7 +43939,6 @@ local function normalizeFileEntry(e) -- recorded in the world: bring it in front
 	end
 end
 
--- the effects your saved abilities use, built in so they work even without VFXDA.lua (same numbers as in that file)
 local EMBED_VFXDA = {
 	[2676] = { t = 2675, kind = "vfx", class = "ParticleEmitter", name = "slashenabled6", enabled = true, emit = 6,
 				mount = { part = nil, cf = CFrame.new(-32.3,70.761,-68.7,0,-0.2588,-0.9659,0,0.9659,-0.2588,1,0,0) },
@@ -44890,7 +45217,6 @@ local EMBED_VFXDA = {
 					{"Brightness", 20},
 				} },
 }
--- sounds the abilities use, built in (same numbers as in SFXDA.lua)
 local EMBED_SFXDA = {
 	[1760] = { t = 1759, kind = "sfx", name = "UnleashWhoosh", dur = 1.5305, pos = true,
 				props = {
@@ -45077,7 +45403,6 @@ local function fromRef(ref, builtinFirst)
 	elseif kind:match("^sfxf%d*$") then return fileEntry("SFXDA", "SFX", tonumber(kind:match("%d+")) or 1, tonumber(a), builtinFirst) end
 end
 
--- editable numbers of one effect. a = amount (effect) / volume (sound), b = size (effect) / speed (sound)
 local FXCOLS = { { "t", 34 }, { "dur", 34 }, { "a", 36 }, { "b", 36 }, { "fwd", 32 }, { "up", 32 } }
 local function fxGet(e, f)
 	if f == "t" then return e.t or 0
@@ -45111,7 +45436,6 @@ local function fxListOf(ab)
 	return a.fx
 end
 
--- defaults for Reset + restore what "Copy Code" saved
 for _, ab in ipairs(ABILITIES) do
 	local list = fxListOf(ab)
 	if list then
@@ -45157,7 +45481,6 @@ do -- dash effects stay on your body while you dash
 	end
 end
 
--- turns any value of an effect into Lua code
 local function toCode(v)
 	local kind = typeof(v)
 	local function n(x)
@@ -45234,475 +45557,29 @@ local function serialize()
 		local v = HUD[f[1]]
 		h[#h + 1] = (type(v) == "number") and string.format("%s = %s", f[1], fmt(v)) or string.format("%s = %q", f[1], tostring(v))
 	end
+	out[#out + 1] = "getgenv().ABILITY_NPC_SAVED = {"
+	for _, key in ipairs(state.npcKeys) do
+		out[#out + 1] = "\t[" .. toCode(key) .. "] = {"
+		for _, e in ipairs(state.npcProfiles[key]) do
+			out[#out + 1] = string.format("\t\t{ t = %s, action = %s, power = %s, dur = %s, range = %s, cone = %s },",
+				fmt(e.t), toCode(e.action), fmt(e.power), fmt(e.dur), fmt(e.range), fmt(e.cone))
+		end
+		out[#out + 1] = "\t},"
+	end
+	out[#out + 1] = "}"
 	out[#out + 1] = "getgenv().ABILITY_HUD_SAVED = { " .. table.concat(h, ", ") .. " }"
 	return table.concat(out, "\n")
 end
 
-local function buildEditor()
-	local W, H = 440, 440
-	local win = UI.window("AbilityEditor", "Ability editor", W, H)
-	local panel = win.panel
-	local sel = ABILITIES[1]
-	local selBtns = {}
-	local rebuildMovement, rebuildSettings
-
-	local status = label("", UDim2.fromOffset(8, H - 18), UDim2.new(1, -16, 0, 14), panel, 11, Color3.fromRGB(170, 220, 255), LEFT)
-	local function note(t) status.Text = t end
-	local function refreshTotal()
-		note(string.format("%s: total %.2fs, %d segment(s)", sel.label, totalTime(sel.movement), #sel.movement))
-	end
-
-	-- tabs
-	local pages = {
-		Ability = mk("Frame", { Position = UDim2.fromOffset(0, 56), Size = UDim2.new(1, 0, 0, 320), BackgroundTransparency = 1 }, panel),
-		HUD = mk("Frame", { Position = UDim2.fromOffset(0, 56), Size = UDim2.new(1, 0, 0, 320), BackgroundTransparency = 1, Visible = false }, panel),
-		FX = mk("Frame", { Position = UDim2.fromOffset(0, 56), Size = UDim2.new(1, 0, 0, 320), BackgroundTransparency = 1, Visible = false }, panel),
-	}
-	local tabBtns = {}
-	local function setTab(name)
-		for k, p in pairs(pages) do p.Visible = (k == name) end
-		for k, b in pairs(tabBtns) do b.BackgroundColor3 = (k == name) and C.acc or C.bg2 end
-	end
-	tabBtns.Ability = btn("Ability", UDim2.fromOffset(8, 30), UDim2.fromOffset(90, 22), panel, function() setTab("Ability") end)
-	tabBtns.HUD = btn("HUD", UDim2.fromOffset(102, 30), UDim2.fromOffset(90, 22), panel, function() setTab("HUD") end)
-	local openFxTab
-	tabBtns.FX = btn("FX", UDim2.fromOffset(196, 30), UDim2.fromOffset(90, 22), panel, function() openFxTab() end)
-
-	---------------- Ability tab ----------------
-	local ap = pages.Ability
-	local selector = mk("ScrollingFrame", { Position = UDim2.fromOffset(6, 0), Size = UDim2.new(1, -12, 0, 28), BackgroundTransparency = 1,
-		BorderSizePixel = 0, ScrollBarThickness = 2, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.X,
-		ScrollingDirection = Enum.ScrollingDirection.X }, ap)
-	mk("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, selector)
-	local function refreshSel()
-		for k, b in pairs(selBtns) do b.BackgroundColor3 = (k == sel.key) and C.acc or C.bg2 end
-	end
-	for i, ab in ipairs(ABILITIES) do
-		local b = btn(ab.label, UDim2.fromOffset(0, 0), UDim2.fromOffset(100, 24), selector, function()
-			sel = ab
-			refreshSel()
-			rebuildSettings()
-			rebuildMovement()
-		end)
-		b.LayoutOrder = i
-		selBtns[ab.key] = b
-	end
-
-	local setFrame = mk("Frame", { Position = UDim2.fromOffset(0, 30), Size = UDim2.new(1, 0, 0, 50), BackgroundTransparency = 1 }, ap)
-	function rebuildSettings()
-		for _, c in ipairs(setFrame:GetChildren()) do c:Destroy() end
-		for i, f in ipairs(sel.fields or {}) do
-			local col, rw = (i - 1) % 4, math.floor((i - 1) / 4)
-			local x, y = 8 + col * 106, 1 + rw * 25
-			label(f[2], UDim2.fromOffset(x, y), UDim2.fromOffset(50, 22), setFrame, 11, nil, LEFT)
-			box(fmt(sel.values[f[1]]), UDim2.fromOffset(x + 50, y), UDim2.fromOffset(44, 22), setFrame, function(t)
-				local n = tonumber(t.Text)
-				if n then sel.values[f[1]] = n end
-				t.Text = fmt(sel.values[f[1]])
-			end)
-		end
-	end
-
-	-- movement header + list
-	local head = mk("Frame", { Position = UDim2.fromOffset(0, 84), Size = UDim2.new(1, 0, 0, 14), BackgroundTransparency = 1 }, ap)
-	do
-		local x = 8
-		for _, c in ipairs({ { "t", 38 }, { "dur", 38 }, { "fwd", 38 }, { "side", 38 }, { "up", 38 }, { "spd", 44 }, { "ease", 50 } }) do
-			label(c[1], UDim2.fromOffset(x, 0), UDim2.fromOffset(c[2], 14), head, 11, Color3.fromRGB(140, 200, 255))
-			x += c[2] + 3
-		end
-	end
-	local list = mk("ScrollingFrame", { Position = UDim2.fromOffset(6, 99), Size = UDim2.new(1, -12, 0, 130), BackgroundColor3 = C.bg2,
-		BackgroundTransparency = 0.5, BorderSizePixel = 0, ScrollBarThickness = 4, CanvasSize = UDim2.new(0, 0, 0, 0),
-		AutomaticCanvasSize = Enum.AutomaticSize.Y }, ap)
-	mk("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, list)
-
-	local EASES = { "linear", "out", "in", "smooth" }
-	local function nextOf(arr, v)
-		for i, x in ipairs(arr) do if x == v then return arr[(i % #arr) + 1] end end
-		return arr[1]
-	end
-
-	function rebuildMovement()
-		for _, c in ipairs(list:GetChildren()) do
-			if c:IsA("Frame") then c:Destroy() end
-		end
-		for i, e in ipairs(sel.movement) do
-			local row = mk("Frame", { Size = UDim2.new(1, -6, 0, 24), BackgroundTransparency = 1, LayoutOrder = i }, list)
-			local x = 2
-			local durBox, spdBox
-			local function sync()
-				if durBox then durBox.Text = fmt(e.dur) end
-				if spdBox then spdBox.Text = fmt(speedOf(e)) end
-				refreshTotal()
-			end
-			local function num(field, w, resort)
-				local b = box(fmt(e[field]), UDim2.fromOffset(x, 1), UDim2.fromOffset(w, 22), row, function(t)
-					local n = tonumber(t.Text)
-					if n then
-						if field == "dur" then n = math.max(n, 0.02) end
-						if field == "t" then n = math.max(n, 0) end
-						e[field] = n
-						if resort then
-							sortMovement(sel)
-							rebuildMovement()
-							refreshTotal()
-							return
-						end
-					end
-					t.Text = fmt(e[field])
-					sync()
-				end)
-				x += w + 3
-				return b
-			end
-			num("t", 38, true)
-			durBox = num("dur", 38)
-			num("fwd", 38)
-			num("side", 38)
-			num("up", 38)
-			spdBox = box(fmt(speedOf(e)), UDim2.fromOffset(x, 1), UDim2.fromOffset(44, 22), row, function(t)
-				local n = tonumber(t.Text)
-				local d = dist(e)
-				if n and n > 0 and d > 0 then e.dur = math.max(d / n, 0.02) end
-				sync()
-			end)
-			x += 47
-			local eb = btn(e.ease or "linear", UDim2.fromOffset(x, 1), UDim2.fromOffset(50, 22), row, nil)
-			eb.TextSize = 11
-			eb.Activated:Connect(function() e.ease = nextOf(EASES, e.ease or "linear") eb.Text = e.ease end)
-			x += 53
-			btn("x", UDim2.fromOffset(x, 1), UDim2.fromOffset(22, 22), row, function()
-				table.remove(sel.movement, i)
-				rebuildMovement()
-				refreshTotal()
-			end, C.red)
-		end
-		refreshTotal()
-	end
-
-	btn("+ Segment", UDim2.fromOffset(8, 233), UDim2.fromOffset(84, 24), ap, function()
-		sel.movement[#sel.movement + 1] = { t = totalTime(sel.movement), dur = 0.3, fwd = 8, side = 0, up = 0, ease = "linear" }
-		sortMovement(sel)
-		rebuildMovement()
-	end)
-	for i, p in ipairs(PRESETS) do
-		if i <= 4 then
-			local b = btn(p.name, UDim2.fromOffset(98 + (i - 1) * 84, 233), UDim2.fromOffset(80, 24), ap, function()
-				sel.movement = deepcopy(p.ev)
-				rebuildMovement()
-			end)
-			b.TextSize = 11
-		end
-	end
-	mk("TextLabel", { Position = UDim2.fromOffset(8, 262), Size = UDim2.new(1, -16, 0, 56), BackgroundTransparency = 1, TextWrapped = true,
-		TextXAlignment = LEFT, TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = Color3.fromRGB(150, 150, 160), TextSize = 10, FontFace = FONT,
-		Text = "Each row moves YOU: starts at t (s), takes dur (s), travels fwd / side / up studs (up negative = down). Rows can overlap: go up + forward together = one row; add a second row later with up negative to come down. spd = studs/s (edit it and dur changes; smaller dur = faster). ease: out = fast start, in = fast end." }, ap)
-
-	---------------- FX tab ----------------
-	local fp = pages.FX
-	local fxList, libFrame
-	local rebuildFx
-	local fxSelBtns = {}
-	local fxSelector = mk("ScrollingFrame", { Position = UDim2.fromOffset(6, 0), Size = UDim2.new(1, -12, 0, 28), BackgroundTransparency = 1,
-		BorderSizePixel = 0, ScrollBarThickness = 2, CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.X,
-		ScrollingDirection = Enum.ScrollingDirection.X }, fp)
-	mk("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, fxSelector)
-	local function refreshFxSel()
-		for k, b in pairs(fxSelBtns) do b.BackgroundColor3 = (k == sel.key) and C.acc or C.bg2 end
-	end
-	for i, ab in ipairs(ABILITIES) do
-		if ab.animName then
-			local b = btn(ab.label, UDim2.fromOffset(0, 0), UDim2.fromOffset(100, 24), fxSelector, function()
-				sel = ab
-				refreshSel()
-				refreshFxSel()
-				rebuildSettings()
-				rebuildMovement()
-				rebuildFx()
-			end)
-			b.LayoutOrder = i
-			fxSelBtns[ab.key] = b
-		end
-	end
-
-	do -- column titles
-		local head = mk("Frame", { Position = UDim2.fromOffset(0, 30), Size = UDim2.new(1, 0, 0, 14), BackgroundTransparency = 1 }, fp)
-		local x = 92
-		for _, c in ipairs({ { "time", 34 }, { "length", 34 }, { "amt/vol", 36 }, { "size/spd", 36 }, { "fwd", 32 }, { "up", 32 } }) do
-			label(c[1], UDim2.fromOffset(x, 0), UDim2.fromOffset(c[2], 14), head, 10, Color3.fromRGB(140, 200, 255))
-			x += c[2] + 2
-		end
-	end
-	fxList = mk("ScrollingFrame", { Position = UDim2.fromOffset(6, 46), Size = UDim2.new(1, -12, 0, 190), BackgroundColor3 = C.bg2,
-		BackgroundTransparency = 0.5, BorderSizePixel = 0, ScrollBarThickness = 4, CanvasSize = UDim2.new(0, 0, 0, 0),
-		AutomaticCanvasSize = Enum.AutomaticSize.Y }, fp)
-	mk("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, fxList)
-
-	function rebuildFx()
-		for _, c in ipairs(fxList:GetChildren()) do
-			if c:IsA("Frame") then c:Destroy() end
-		end
-		local list = fxListOf(sel)
-		if not list then note("this ability has no animation, so no FX") return end
-		for i, e in ipairs(list) do
-			local row = mk("Frame", { Size = UDim2.new(1, -6, 0, 24), BackgroundTransparency = 1, LayoutOrder = i }, fxList)
-			label((e.kind == "sfx" and "[S] " or "[V] ") .. tostring(e.name or e.class or "?"), UDim2.fromOffset(2, 1), UDim2.fromOffset(86, 22), row, 11,
-				e.kind == "sfx" and Color3.fromRGB(255, 220, 140) or Color3.fromRGB(160, 230, 200), LEFT)
-			local x = 90
-			for _, c in ipairs(FXCOLS) do
-				local f, w = c[1], c[2]
-				local usable = not (e.kind == "sfx" and (f == "fwd" or f == "up")) and not ((f == "fwd" or f == "up") and not (e.mount and e.mount.cf))
-				if usable then
-					box(fmt(fxGet(e, f)), UDim2.fromOffset(x, 1), UDim2.fromOffset(w, 22), row, function(t)
-						local n = tonumber(t.Text)
-						if n then
-							fxSet(e, f, n)
-							if f == "t" then sortFx(list) rebuildFx() return end
-						end
-						t.Text = fmt(fxGet(e, f))
-					end)
-				end
-				x += w + 2
-			end
-			btn(">", UDim2.fromOffset(x, 1), UDim2.fromOffset(22, 22), row, function() -- play just this one
-				local _, _, root = getRig()
-				if not root then return end
-				local pe = copyEntry(e)
-				pe.t = 0
-				if pe.kind == "vfx" and string.match(sel.animName or "", "^Punch%d$") and state.fxOnCrystals(state.rainbowFx(pe)) then return end
-				local ok, err = pcall(spawnFx, state.onHand(sel.animName, pe), root.Parent, root)
-				if not ok then note("could not play it: " .. tostring(err):sub(1, 60)) end
-			end, C.green)
-			btn("x", UDim2.fromOffset(x + 24, 1), UDim2.fromOffset(22, 22), row, function()
-				table.remove(list, i)
-				rebuildFx()
-			end, C.red)
-		end
-		note(string.format("%s: %d effect(s) / sound(s)", sel.label, #list))
-	end
-
-	btn("+ Add FX", UDim2.fromOffset(8, 241), UDim2.fromOffset(84, 24), fp, function()
-		if fxListOf(sel) then libFrame.Visible = true end
-	end, C.green)
-	mk("TextLabel", { Position = UDim2.fromOffset(8, 270), Size = UDim2.new(1, -16, 0, 48), BackgroundTransparency = 1, TextWrapped = true,
-		TextXAlignment = LEFT, TextYAlignment = Enum.TextYAlignment.Top, TextColor3 = Color3.fromRGB(150, 150, 160), TextSize = 10, FontFace = FONT,
-		Text = "time = second of the ability it plays at. length = how long it lasts (sound length / how long the effect stays). amt = how many particles (effect) or volume (sound). size = effect size x or sound speed. fwd / up = where the effect appears in front of you. Press Test (bottom) to see it. Copy Code saves everything." }, fp)
-
-	-- library window (covers the FX tab)
-	libFrame = mk("Frame", { Size = UDim2.new(1, 0, 0, 320), BackgroundColor3 = C.bg, BorderSizePixel = 0, Visible = false, ZIndex = 3 }, fp)
-	local libSrc = "jjs"
-	local srcBtns = {}
-	local libList
-	local search
-	local jjsCache
-	local function items(src, q)
-		local out = {}
-		local function add(labelText, make)
-			if q == "" or labelText:lower():find(q, 1, true) then out[#out + 1] = { labelText, make } end
-		end
-		if src == "jjs" then
-			if not jjsCache then
-				jjsCache = {}
-				local names = {}
-				for name, a in pairs(ANIMS) do
-					if type(a) == "table" and a.fx and #a.fx > 0 and not name:find("^Hat") then names[#names + 1] = name end
-				end
-				table.sort(names)
-				for _, name in ipairs(names) do
-					for i, e in ipairs(ANIMS[name].fx) do
-						if e.kind == "sfx" or e.kind == "vfx" then
-							jjsCache[#jjsCache + 1] = { name .. ": " .. (e.kind == "sfx" and "[S] " or "[V] ") .. tostring(e.name or e.class), name, i }
-						end
-					end
-				end
-			end
-			for _, it in ipairs(jjsCache) do add(it[1], function() return jjsEntry(it[2], it[3]) end) end
-		elseif src == "inc" then
-			for i, d in ipairs(INC_VFX) do add(d[1], function() return incEntry(i) end) end
-		elseif src == "sfx" then
-			for i, d in ipairs(SFX_LIB) do add(d[1] .. " (" .. d[2] .. ")", function() return sfxEntry(i) end) end
-		else -- SFXDA.lua / VFXDA.lua files (and the numbered ones)
-			local prefix, kind = (src == "sfxf") and "SFXDA" or "VFXDA", (src == "sfxf") and "SFX" or "VFX"
-			local idx = buildFileIdx(prefix, kind)
-			if not idx then return nil end
-			for _, d in ipairs(idx) do add("[" .. d[2] .. "] " .. d[3], function() return fileEntry(prefix, kind, d[1], d[2]) end) end
-		end
-		return out
-	end
-
-	local renderToken, page, PAGE = 0, 1, 80
-	local pager
-	local function renderLib()
-		renderToken += 1
-		local my = renderToken
-		for _, c in ipairs(libList:GetChildren()) do
-			if c:IsA("Frame") or c:IsA("TextLabel") then c:Destroy() end
-		end
-		pager.Text = ""
-		local q = search.Text:lower()
-		local prefix = (libSrc == "sfxf") and "SFXDA" or "VFXDA"
-		if (libSrc == "sfxf" or libSrc == "vfxf") and not fileIdxCache[prefix] and #fxFiles(prefix) > 0 then
-			mk("TextLabel", { Size = UDim2.new(1, -6, 0, 20), BackgroundTransparency = 1, TextColor3 = WHITE, TextSize = 11, FontFace = FONT,
-				Text = "reading " .. prefix .. " files...", LayoutOrder = 0 }, libList)
-			task.spawn(function()
-				buildFileIdx(prefix, (libSrc == "sfxf") and "SFX" or "VFX")
-				if my == renderToken then renderLib() end
-			end)
-			return
-		end
-		local res = items(libSrc, q)
-		if not res then
-			mk("TextLabel", { Size = UDim2.new(1, -6, 0, 80), BackgroundTransparency = 1, TextColor3 = Color3.fromRGB(255, 200, 150), TextSize = 11, FontFace = FONT,
-				TextWrapped = true, Text = "No " .. prefix .. ".lua found. Put it in your executor's workspace folder (or in the HatredAngel folder inside it). More files: " .. prefix .. "2.lua, " .. prefix .. "3.lua ... then run the script again." }, libList)
-			return
-		end
-		local pages = math.max(math.ceil(#res / PAGE), 1)
-		page = math.clamp(page, 1, pages)
-		for i = (page - 1) * PAGE + 1, math.min(page * PAGE, #res) do
-			local it = res[i]
-			local row = mk("Frame", { Size = UDim2.new(1, -6, 0, 24), BackgroundTransparency = 1, LayoutOrder = i }, libList)
-			label(it[1], UDim2.fromOffset(2, 1), UDim2.new(1, -92, 0, 22), row, 11, WHITE, LEFT)
-			btn("play", UDim2.new(1, -88, 0, 1), UDim2.fromOffset(40, 22), row, function()
-				local _, _, root = getRig()
-				local e = it[2]()
-				if e and root then
-					e.t = 0
-					local ok, err = pcall(spawnFx, e, root.Parent, root)
-					if not ok then note("preview failed: " .. tostring(err):sub(1, 60)) end
-				else
-					note("could not load that one")
-				end
-			end)
-			btn("add", UDim2.new(1, -44, 0, 1), UDim2.fromOffset(40, 22), row, function()
-				local list = fxListOf(sel)
-				local e = it[2]()
-				if not (list and e) then note("could not load that one") return end
-				local def
-				for _, d in ipairs(state.hatMoves or {}) do if d.tool == sel.key then def = d end end
-				e.t = (def and def.hits and def.hits[1]) or 0.5
-				if sel.fxOnly then e.t = 0 end
-				if sel.onTarget then
-					local mid = e.mount and e.mount.cf and e.mount.cf.Position
-					if e.att0 and e.att1 and e.att0.cf and e.att1.cf then mid = (e.att0.cf.Position + e.att1.cf.Position) / 2 end
-					if mid then
-						for _, k in ipairs({ "mount", "att0", "att1" }) do
-							if e[k] and e[k].cf then e[k] = { part = nil, cf = e[k].cf - mid } end
-						end
-					end
-				end
-				list[#list + 1] = e
-				sortFx(list)
-				libFrame.Visible = false
-				rebuildFx()
-			end, C.green)
-		end
-		pager.Text = string.format("%d results   page %d / %d", #res, page, pages)
-	end
-
-	local srcNames = { { "jjs", "JJS" }, { "inc", "Picks" }, { "sfx", "Old SFX" }, { "sfxf", "SFX files" }, { "vfxf", "VFX files" } }
-	for i, s in ipairs(srcNames) do
-		srcBtns[s[1]] = btn(s[2], UDim2.fromOffset(6 + (i - 1) * 70, 4), UDim2.fromOffset(66, 24), libFrame, function()
-			libSrc = s[1]
-			page = 1
-			for k, b in pairs(srcBtns) do b.BackgroundColor3 = (k == libSrc) and C.acc or C.bg2 end
-			renderLib()
-		end)
-	end
-	btn("close", UDim2.new(1, -60, 0, 4), UDim2.fromOffset(54, 24), libFrame, function() libFrame.Visible = false end, C.red)
-	search = mk("TextBox", { Position = UDim2.fromOffset(6, 32), Size = UDim2.new(1, -12, 0, 24), BackgroundColor3 = C.bg2, TextColor3 = WHITE, TextSize = 12,
-		FontFace = FONT, PlaceholderText = "search by name...", Text = "", ClearTextOnFocus = false, BorderSizePixel = 0 }, libFrame)
-	mk("UICorner", { CornerRadius = UDim.new(0, 4) }, search)
-	libList = mk("ScrollingFrame", { Position = UDim2.fromOffset(6, 60), Size = UDim2.new(1, -12, 0, 228), BackgroundColor3 = C.bg2,
-		BackgroundTransparency = 0.5, BorderSizePixel = 0, ScrollBarThickness = 4, CanvasSize = UDim2.new(0, 0, 0, 0),
-		AutomaticCanvasSize = Enum.AutomaticSize.Y }, libFrame)
-	mk("UIListLayout", { Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, libList)
-	pager = mk("TextLabel", { Position = UDim2.fromOffset(96, 292), Size = UDim2.new(1, -192, 0, 24), BackgroundTransparency = 1, TextColor3 = C.dim,
-		TextSize = 11, FontFace = FONT, Text = "" }, libFrame)
-	btn("< prev", UDim2.fromOffset(6, 292), UDim2.fromOffset(84, 24), libFrame, function() page -= 1 renderLib() end)
-	btn("next >", UDim2.new(1, -90, 0, 292), UDim2.fromOffset(84, 24), libFrame, function() page += 1 renderLib() end)
-	search:GetPropertyChangedSignal("Text"):Connect(function() page = 1 renderLib() end)
-	srcBtns.jjs.BackgroundColor3 = C.acc
-	libFrame:GetPropertyChangedSignal("Visible"):Connect(function() if libFrame.Visible then renderLib() end end)
-
-	function openFxTab()
-		if not sel.animName then -- Leap / Dash / Hop have no animation: jump to the first tool ability
-			for _, ab in ipairs(ABILITIES) do
-				if ab.animName then sel = ab break end
-			end
-			refreshSel()
-			rebuildSettings()
-			rebuildMovement()
-		end
-		refreshFxSel()
-		rebuildFx()
-		setTab("FX")
-	end
-
-	---------------- HUD tab ----------------
-	local hp = pages.HUD
-	local refreshers = {}
-	for i, f in ipairs(HUD_FIELDS) do
-		local id, title, kind, step = f[1], f[2], f[3], f[4] or 1
-		local y = 4 + (i - 1) * 28
-		local get = function() return HUD[id] end
-		local set = function(v) HUD[id] = v renderHud() end
-		if kind == "num" then refreshers[#refreshers + 1] = UI.numRow(hp, y, title, get, set, step)
-		elseif kind == "hex" then refreshers[#refreshers + 1] = UI.hexRow(hp, y, title, get, set)
-		else refreshers[#refreshers + 1] = UI.textRow(hp, y, title, get, set) end
-	end
-	btn("Reset HUD", UDim2.fromOffset(10, 4 + #HUD_FIELDS * 28 + 6), UDim2.fromOffset(100, 24), hp, function()
-		for k, v in pairs(HUD_DEFAULT) do HUD[k] = v end
-		for _, r in ipairs(refreshers) do r() end
-		renderHud()
-	end, C.red)
-
-	---------------- shared bottom buttons ----------------
-	local by = 382
-	btn("Test", UDim2.fromOffset(8, by), UDim2.fromOffset(80, 26), panel, function() cast(sel, true) end, C.acc)
-	btn("Stop", UDim2.fromOffset(94, by), UDim2.fromOffset(80, 26), panel, stopMovement)
-	btn("Copy Code", UDim2.fromOffset(180, by), UDim2.fromOffset(100, 26), panel, function()
-		local txt = serialize()
-		local fn = setclipboard or toclipboard or (syn and syn.write_clipboard) or writeclipboard
-		if fn and pcall(fn, txt) then
-			note(string.format("copied all (%d KB). paste it ABOVE the script next run", math.ceil(#txt / 1024)))
-		else
-			print(txt)
-			note("no clipboard here: printed in the console (F9)")
-		end
-	end, C.green)
-	btn("Reset", UDim2.fromOffset(286, by), UDim2.fromOffset(100, 26), panel, function()
-		sel.values = deepcopy(sel._defV)
-		sel.movement = deepcopy(sel._defM)
-		if sel._defFx and sel.animName then
-			local l = {}
-			for i, e in ipairs(sel._defFx) do l[i] = copyEntry(e) end
-			ANIMS[sel.animName].fx = l
-			rebuildFx()
-		end
-		rebuildSettings()
-		rebuildMovement()
-		note("reset " .. sel.label)
-	end)
-
-	refreshSel()
-	rebuildSettings()
-	rebuildMovement()
-	setTab("Ability")
-	win.gui.Parent = guiParent()
-	guis[#guis + 1] = win.gui
-end
-
 renderHud()
-buildEditor()
 
 genv.AbilityEditor = { abilities = ABILITIES, cast = cast, runMovement = runMovement, UI = UI, HUD = HUD }
 genv.AbilityEditorDestroy = function()
 	stopMovement()
+	state.npcClear()
 	for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
 	for _, g in ipairs(guis) do pcall(function() g:Destroy() end) end
 	genv.AbilityEditor = nil
 	genv.AbilityEditorDestroy = nil
 end
-print("[AbilityEditor] loaded: press EDIT (left side)")
 end)
