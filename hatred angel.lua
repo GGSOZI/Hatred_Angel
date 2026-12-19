@@ -25238,7 +25238,10 @@ local function playSfx(cur, root)
 				elseif not CONFIG.Effects then
 					return
 				end
-				if e.kind == "vfx" and string.match(cur.name, "^Punch%d$") and state.fxOnCrystals(state.rainbowFx(e)) then return end
+				if e.kind == "vfx" and string.match(cur.name, "^Punch%d$") and state.fxOnCrystals(state.rainbowFx(e)) then
+					if state.crystalFxSend then pcall(state.crystalFxSend, cur.name, anim.fx, e) end
+					return
+				end
 				local ok, err = pcall(spawnFx, state.onHand(cur.name, e), root.Parent, root)
 				if not ok then warn("[Yuji FX] ignored:", err) end
 			end)
@@ -25253,8 +25256,8 @@ do -- M1 #1-#4: their visual effects appear on the 3 crystals, not on you (sound
 		if (cf.Position - Vector3.new(0, 1, -3)).Magnitude < 0.05 then return cf.Rotation end
 		return cf
 	end
-	state.fxOnCrystals = function(e)
-		local list = state.crystals
+	state.fxOnCrystals = function(e, other)
+		local list = other or state.crystals
 		if not (list and list[1] and list[1].anchor.Parent) then return false end
 		local c = {}
 		for k, v in pairs(e) do c[k] = v end
@@ -26625,7 +26628,26 @@ do -- NPC effects per ability (edited in the NPC tab)
 		state.npcProfiles[key] = copyList(list or state.npcDefaults[key])
 	end
 
-	local function targets(root, range, cone)
+	local SKIP_MODEL = { AngelCrystals = true, ClientWings = true, NpcLimb = true }
+	local function loneModel(part) -- a model that is an NPC without Humanoid (moves, has joints / animator, or loose parts)
+		local m = part:FindFirstAncestorOfClass("Model")
+		if not m then return nil end
+		while m.Parent and m.Parent ~= workspace and m.Parent:IsA("Model") do m = m.Parent end
+		if m.Parent ~= workspace or SKIP_MODEL[m.Name] or m:FindFirstChildOfClass("Humanoid") then return nil end
+		if lp.Character and (m == lp.Character or m:IsDescendantOf(lp.Character)) then return nil end
+		if Players:GetPlayerFromCharacter(m) then return nil end
+		local ok, size = pcall(function() return m:GetExtentsSize() end)
+		if not ok or size.Magnitude > 90 then return nil end
+		local alive = false
+		for _, d in ipairs(m:GetDescendants()) do
+			if d:IsA("Motor6D") or d:IsA("AnimationController") or d:IsA("Animator") or (d:IsA("BasePart") and not d.Anchored) then
+				alive = true
+				break
+			end
+		end
+		return alive and m or nil
+	end
+	local function targets(root, range, cone, withModels)
 		local out, seen = {}, {}
 		local look = Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z)
 		if look.Magnitude < 0.01 then return out end
@@ -26636,6 +26658,18 @@ do -- NPC effects per ability (edited in the NPC tab)
 		for _, part in ipairs(workspace:GetPartBoundsInRadius(root.Position, range, params)) do
 			local model = part:FindFirstAncestorOfClass("Model")
 			local hum = model and model:FindFirstChildOfClass("Humanoid")
+			if not hum and withModels then
+				local lone = loneModel(part)
+				if lone and not seen[lone] then
+					seen[lone] = true
+					local mroot = lone.PrimaryPart or part
+					local to = mroot.Position - root.Position
+					local flat = Vector3.new(to.X, 0, to.Z)
+					if flat.Magnitude < 3 or flat.Unit:Dot(look) >= cone then
+						out[#out + 1] = { model = lone, root = mroot }
+					end
+				end
+			end
 			if hum and not seen[hum] and hum.Health > 0 and not Players:GetPlayerFromCharacter(model) then
 				seen[hum] = true
 				local mroot = bodyOf(model) or part
@@ -26682,9 +26716,60 @@ do -- NPC effects per ability (edited in the NPC tab)
 		end)
 	end
 
+	-- kill methods, they can all be on at once: edit getgenv().HATRED_KILL = { health = true, ownership = true, velocity = true, void = "auto" }
+	-- void = "auto" sends only models without Humanoid to the void (a Humanoid NPC keeps its body so the death effects can play)
+	state.killMethods = { health = true, ownership = true, velocity = true, void = "auto" }
+	state.killNpc = function(hit, root)
+		local model, hum, mroot = hit.model, hit.hum, hit.root
+		if not (model and model.Parent) then return end
+		local cfg = state.killMethods
+		local user = ((getgenv and getgenv()) or _G).HATRED_KILL
+		if type(user) == "table" then
+			cfg = {}
+			for k, v in pairs(state.killMethods) do cfg[k] = v end
+			for k, v in pairs(user) do cfg[k] = v end
+		end
+		local useVoid = cfg.void == true or (cfg.void == "auto" and not hum)
+		if cfg.health and hum then
+			pcall(damageNpc, model, hum, mroot, root, 100000, "Timeline", 4)
+			pcall(function() hum.Health = 0 end)
+		end
+		if not (cfg.ownership or cfg.velocity or useVoid) then return end
+		task.spawn(function()
+			local t0 = os.clock()
+			local floor = (workspace.FallenPartsDestroyHeight or -500) - 60
+			local spun = false
+			while model.Parent and os.clock() - t0 < 1.6 do
+				if cfg.ownership then boostFor(2) end
+				local owned = not cfg.ownership or ownsPart(mroot) or os.clock() - t0 > 0.45 -- wait until the physics is yours
+				if owned then
+					for _, d in ipairs(model:GetDescendants()) do
+						if d:IsA("BasePart") then
+							if cfg.velocity then
+								d.Anchored = false
+								d.AssemblyLinearVelocity = Vector3.new(math.random(-400, 400), -3000, math.random(-400, 400))
+								d.AssemblyAngularVelocity = Vector3.new(math.random(-300, 300), math.random(-300, 300), math.random(-300, 300))
+								spun = true
+							end
+							if useVoid and (os.clock() - t0 > 0.25 or not cfg.velocity) then
+								d.Anchored = false
+								d.CFrame = CFrame.new(d.Position.X, floor, d.Position.Z)
+							end
+						end
+					end
+				end
+				RunService.Heartbeat:Wait()
+			end
+		end)
+	end
+
 	local function apply(e, hit, root, index)
 		local model, hum, mroot = hit.model, hit.hum, hit.root
 		if not mroot.Parent then return end
+		if not hum then -- a model without Humanoid: only the kill reaches it
+			if e.action == "kill" then state.killNpc(hit, root) end
+			return
+		end
 		if CONFIG.OwnershipTrick then
 			ownershipUntil = os.clock() + 4
 			boostSimulation()
@@ -26757,8 +26842,7 @@ do -- NPC effects per ability (edited in the NPC tab)
 				if model.Parent and hum.Health > 0 then pcall(function() model:ScaleTo(from) end) end
 			end)
 		elseif action == "kill" then
-			pcall(damageNpc, model, hum, mroot, root, 100000, "Timeline", 4)
-			pcall(function() hum.Health = 0 end)
+			state.killNpc(hit, root)
 		elseif action == "grab" then -- one crystal carries the NPC to where the crystals return
 			loose(hum, dur)
 			holdAt(mroot, dur, function()
@@ -26949,6 +27033,7 @@ do -- NPC effects per ability (edited in the NPC tab)
 	end
 
 	state.npcRun = function(key, root, cur)
+		if state.peerRun then pcall(state.peerRun, key, root, cur) end
 		local list = state.npcProfiles[key]
 		if not list then return false end
 		if not CONFIG.Damage then return true end
@@ -26962,7 +27047,7 @@ do -- NPC effects per ability (edited in the NPC tab)
 				if e.action == "hit" and PVP.send then
 					pcall(PVP.send, root, "M1", "Punch" .. ((index - 1) % 3 + 1), math.min(range, 20), cone)
 				end
-				for _, hit in ipairs(targets(root, range, cone)) do
+				for _, hit in ipairs(targets(root, range, cone, e.action == "kill")) do
 					local ok, err = pcall(apply, e, hit, root, index)
 					if not ok then warn("[NPC] ignored:", err) end
 				end
@@ -32058,6 +32143,282 @@ local PG = { grab = nil }
 	end
 
 	startPvp()
+end)()
+
+;(function() -- players that run this script see each other: wings, crystals, animations; shot knocks back, absorb shrinks
+	local RunService = game:GetService("RunService")
+	local me = lp.UserId
+	local env = (getgenv and getgenv()) or _G
+	if env.HatredPeerConn then pcall(function() env.HatredPeerConn:Disconnect() end) end
+	for _, o in ipairs(workspace:GetChildren()) do
+		if o.Name:sub(1, 12) == "PeerCrystals" then o:Destroy() end
+	end
+	local peers = {} -- userId -> { at, char, folder, cr, pos, tgt, size, tsize, trail, rot, wingsAt }
+
+	local function round(x) return math.floor(x * 20 + 0.5) / 20 end
+	local function dropPeer(uid)
+		local p = peers[uid]
+		peers[uid] = nil
+		if not p then return end
+		if p.folder then p.folder:Destroy() end
+		local w = p.char and p.char:FindFirstChild("ClientWings")
+		if w then w:Destroy() end
+	end
+
+	-- send my crystals 10 times per second (only while somebody is near)
+	task.spawn(function()
+		while true do
+			task.wait(0.1)
+			local list = state.crystals
+			if list and state.reg and state.reg.send and lp.Character then
+				local c = {}
+				for _, cr in ipairs(list) do
+					local pos = cr.out
+					if not pos then c = nil break end
+					c[#c + 1], c[#c + 2], c[#c + 3] = round(pos.X), round(pos.Y), round(pos.Z)
+					c[#c + 1] = round(cr.outSize or 1)
+					c[#c + 1] = (cr.trail and cr.trail.Enabled) and 1 or 0
+				end
+				local g = state.gunOut
+				if c and g and os.clock() - g.t < 0.25 then
+					local comps = { g.cf:GetComponents() }
+					for i, v in ipairs(comps) do comps[i] = math.floor(v * 100 + 0.5) / 100 end
+					comps[#comps + 1], comps[#comps + 2] = round(g.scale * 20) / 20, round(g.k * 20) / 20
+					c = c
+					if pcall(state.reg.send, "ha", { c = c, g = comps }) then c = nil end
+				end
+				if c then pcall(state.reg.send, "ha", { c = c }) end
+			end
+		end
+	end)
+
+	state.reg.events.ha = function(ev)
+		if type(ev.c) ~= "table" or #ev.c < 15 then return end
+		local plr = Players:GetPlayerByUserId(ev.from)
+		local char = plr and plr.Character
+		if not char then return end
+		local p = peers[ev.from]
+		if p and p.char ~= char then
+			dropPeer(ev.from)
+			p = nil
+		end
+		if not p and state.makePeerCrystals then
+			local folder = Instance.new("Folder")
+			folder.Name = "PeerCrystals" .. ev.from
+			folder.Parent = workspace
+			p = { char = char, folder = folder, cr = state.makePeerCrystals(folder), pos = {}, tgt = {}, size = {}, tsize = {}, trail = {}, rot = {} }
+			peers[ev.from] = p
+		end
+		if not p then return end
+		p.at = os.clock()
+		if type(ev.g) == "table" and #ev.g >= 14 then
+			p.gunT = { cf = CFrame.new(table.unpack(ev.g, 1, 12)), scale = ev.g[13], k = ev.g[14], at = p.at }
+		end
+		for n = 1, #p.cr do
+			local i = (n - 1) * 5
+			p.tgt[n] = Vector3.new(ev.c[i + 1], ev.c[i + 2], ev.c[i + 3])
+			p.tsize[n] = ev.c[i + 4]
+			p.trail[n] = ev.c[i + 5] == 1
+		end
+		if state.wingsEquip and not char:FindFirstChild("ClientWings") and (not p.wingsAt or os.clock() - p.wingsAt > 3) then
+			p.wingsAt = os.clock()
+			task.spawn(state.wingsEquip, char)
+		end
+	end
+
+	local colorAt = 0
+	env.HatredPeerConn = RunService.RenderStepped:Connect(function(dt)
+		if next(peers) == nil then return end
+		local t = os.clock()
+		local recolor = t - colorAt >= state.colorStep()
+		if recolor then colorAt = t end
+		local parts, cfs = {}, {}
+		for uid, p in pairs(peers) do
+			if t - p.at > 3 or not p.char.Parent or not p.folder.Parent then
+				dropPeer(uid)
+			else
+				for n, cr in ipairs(p.cr) do
+					local goal = p.tgt[n]
+					if goal then
+						local pos = p.pos[n]
+						if not pos or (pos - goal).Magnitude > 40 then pos = goal end
+						local nxt = pos:Lerp(goal, 1 - math.exp(-20 * dt))
+						local dir = nxt - pos
+						local fast = dir.Magnitude / math.max(dt, 1e-3) > 12
+						if fast then p.rot[n] = CFrame.lookAt(Vector3.zero, dir) * CFrame.Angles(-math.pi / 2, 0, 0) end
+						if not fast and p.rot[n] then p.rot[n] = p.rot[n]:Lerp(CFrame.new(), 1 - math.exp(-6 * dt)) end
+						p.pos[n] = nxt
+						p.size[n] = (p.size[n] or p.tsize[n]) + (p.tsize[n] - (p.size[n] or p.tsize[n])) * (1 - math.exp(-14 * dt))
+						local size = math.max(p.size[n], 0.05)
+						local rot = p.rot[n] or CFrame.new()
+						local spin = CFrame.Angles(0, t * (fast and 14 or 0.9) + n, 0)
+						local cf = CFrame.new(nxt) * rot * spin
+						if cr.trail then
+							cr.trail.Enabled = p.trail[n]
+							if p.trail[n] then cr.trail.Color = ColorSequence.new(state.newColor()) end
+						end
+						parts[#parts + 1], cfs[#cfs + 1] = cr.anchor, CFrame.new(nxt) * rot
+						local lastFace, faceColor
+						for _, piece in ipairs(cr.pieces) do
+							piece.p.Size = piece.size * size
+							piece.p.Transparency = size <= 0.06 and 1 or 0
+							parts[#parts + 1] = piece.p
+							cfs[#cfs + 1] = cf * (piece.cf.Rotation + piece.cf.Position * size)
+							if recolor then
+								if piece.face ~= lastFace then lastFace, faceColor = piece.face, state.newColor() end
+								piece.p.Color = faceColor
+							end
+						end
+					end
+				end
+			end
+		end
+		if #parts > 0 then workspace:BulkMoveTo(parts, cfs, Enum.BulkMoveMode.FireCFrameChanged) end
+		for _, p in pairs(peers) do -- the crystal gun in their hand
+			local g = p.gunT
+			if g and t - g.at < 0.35 and g.k > 0.02 then
+				if not p.gun and state.makePeerGun then p.gun = state.makePeerGun(p.folder) end
+				local gun = p.gun
+				if gun then
+					if gun.model.Parent ~= p.folder then gun.model.Parent = p.folder end
+					if math.abs(g.k - gun.k) > 0.005 then
+						gun.k = g.k
+						gun.model:ScaleTo(g.scale * math.max(g.k, 0.05))
+						for _, x in ipairs(gun.parts) do x.p.Transparency = 1 - (1 - x.alpha) * math.min(g.k * 1.4, 1) end
+					end
+					gun.model:PivotTo(g.cf)
+					if recolor then
+						local color = state.newColor()
+						for _, x in ipairs(gun.parts) do x.p.Color = color end
+					end
+				end
+			elseif p.gun and p.gun.model.Parent then
+				p.gun.model.Parent = nil
+			end
+		end
+	end)
+
+	-- the exact effects that play on the crystals (phases of the abilities and the M1 effects)
+	local plainFxAt = state.fxAt
+	state.fxAt = function(listName, model, part, mountName, withSound)
+		plainFxAt(listName, model, part, mountName, withSound)
+		if mountName == "Anchor" and state.crystals and state.reg and state.reg.send then
+			for i, c in ipairs(state.crystals) do
+				if c.model == model then
+					pcall(state.reg.send, "hafx", { l = listName, n = i, s = withSound ~= false })
+					break
+				end
+			end
+		end
+	end
+	state.reg.events.hafx = function(ev)
+		local p = peers[ev.from]
+		local cr = p and p.cr[ev.n]
+		if cr and type(ev.l) == "string" and ev.l:sub(1, 7) == "Crystal" and cr.anchor then
+			plainFxAt(ev.l, cr.model, cr.anchor, "Anchor", ev.s ~= false)
+		end
+	end
+	state.crystalFxSend = function(animName, list, e)
+		for i, x in ipairs(list) do
+			if x == e then
+				pcall(state.reg.send, "hafxm", { a = animName, i = i })
+				return
+			end
+		end
+	end
+	state.reg.events.hafxm = function(ev)
+		local p = peers[ev.from]
+		local a = ANIMS[ev.a]
+		local e = p and a and a.fx and a.fx[ev.i]
+		if e then pcall(state.fxOnCrystals, state.rainbowFx(e), p.cr) end
+	end
+
+	-- shrink: the body, the wings and the crystals of that player (back to normal after `dur` seconds)
+	local shrinks = {}
+	local function setScale(char, k)
+		local w = char:FindFirstChild("ClientWings")
+		if w then w.Parent = nil end
+		pcall(function() char:ScaleTo(k) end)
+		if w then w.Parent = char end
+	end
+	local function applyShrink(uid, f, dur)
+		local plr = Players:GetPlayerByUserId(uid)
+		local char = plr and plr.Character
+		if not char then return end
+		local st = shrinks[uid]
+		if not st or st.char ~= char then
+			st = { char = char, base = char:GetScale(), token = 0 }
+			shrinks[uid] = st
+		end
+		st.token += 1
+		local token = st.token
+		task.spawn(function()
+			local t0, total = os.clock(), 0.3 + dur + 0.4
+			while char.Parent and st.token == token and os.clock() - t0 < total do
+				local t = os.clock() - t0
+				local k = t < 0.3 and t / 0.3 or (t < 0.3 + dur and 1 or 1 - (t - 0.3 - dur) / 0.4)
+				local f2 = 1 + (f - 1) * k
+				setScale(char, st.base * f2)
+				local w = char:FindFirstChild("ClientWings")
+				if w then w:SetAttribute("Shrink", f2) end
+				if uid == me then state.crystalShrink = f2 end
+				RunService.Heartbeat:Wait()
+			end
+			if st.token == token then
+				if char.Parent then setScale(char, st.base) end
+				local w = char:FindFirstChild("ClientWings")
+				if w then w:SetAttribute("Shrink", 1) end
+				if uid == me then state.crystalShrink = nil end
+				shrinks[uid] = nil
+			end
+		end)
+	end
+	state.reg.events.hashrink = function(ev)
+		if type(ev.u) == "number" and type(ev.f) == "number" then
+			applyShrink(ev.u, math.clamp(ev.f, 0.2, 1), math.clamp(tonumber(ev.dur) or 3, 0.5, 6))
+		end
+	end
+	state.reg.events.haknock = function(ev) -- only the player that got hit receives this (no damage)
+		local char = lp.Character
+		local root = char and char:FindFirstChild("HumanoidRootPart")
+		if not root or type(ev.v) ~= "table" then return end
+		state.hurtUntil = os.clock() + 0.35
+		pcall(function() root.AssemblyLinearVelocity = Vector3.new(ev.v[1], ev.v[2], ev.v[3]) end)
+		pcall(state.fxAt, "ImpactLight", char, root)
+	end
+
+	-- my abilities against other players that have the script
+	local function hits(root, range, cone)
+		local out = {}
+		local look = root.CFrame.LookVector
+		for uid, p in pairs(peers) do
+			local r = os.clock() - p.at < 4 and p.char and p.char:FindFirstChild("HumanoidRootPart")
+			if r then
+				local to = r.Position - root.Position
+				if to.Magnitude <= range and (to.Magnitude < 3 or to.Unit:Dot(look) >= cone) then out[#out + 1] = uid end
+			end
+		end
+		return out
+	end
+	state.peerRun = function(key, root)
+		if key == "Crystal shot" then
+			task.delay(1.58, function()
+				if not root.Parent then return end
+				local look = root.CFrame.LookVector
+				for _, uid in ipairs(hits(root, 150, 0.96)) do -- far less knockback than on an NPC
+					pcall(state.reg.send, "haknock", { to = uid, v = { look.X * 38, 14, look.Z * 38 } })
+				end
+			end)
+		elseif key == "absolusionSlash" then
+			task.delay(1.0, function()
+				if not root.Parent then return end
+				for _, uid in ipairs(hits(root, 22, -1)) do
+					pcall(state.reg.send, "hashrink", { u = uid, f = 0.55, dur = 3 })
+					applyShrink(uid, 0.55, 3)
+				end
+			end)
+		end
+	end
 end)()
 
 task.spawn(function()
@@ -39910,6 +40271,7 @@ local function animate(hum, root, model, wings)
 	local phase = math.random()
 	local flare = 0
 	local wasAir = false
+	local lastSf, origC0 = 1, {}
 	local conn
 	conn = RunService.RenderStepped:Connect(function(dt)
 		if not model.Parent then
@@ -39940,6 +40302,18 @@ local function animate(hum, root, model, wings)
 		local amp = cur.amp * CONFIG.Intensity
 		local sweepAmp = cur.sweepAmp * CONFIG.Intensity
 		local t = os.clock()
+		local sf = model:GetAttribute("Shrink") or 1 -- set when the player gets shrunk
+		if math.abs(sf - lastSf) > 0.002 then
+			lastSf = sf
+			for _, d in ipairs(model:GetDescendants()) do
+				if d:IsA("Weld") and d.Part1 and d.Part1.Name == "Feathers" then
+					origC0[d] = origC0[d] or d.C0
+					d.C0 = CFrame.new(origC0[d].Position * sf) * origC0[d].Rotation
+				elseif d:IsA("SpecialMesh") then
+					d.Scale = Vector3.new(SCALE, SCALE, SCALE) * sf
+				end
+			end
+		end
 
 		colorTime = colorTime + dt
 		local newColor = colorTime >= state.colorStep()
@@ -39980,10 +40354,10 @@ local function animate(hum, root, model, wings)
 			local erz = stepSpring(wing.ez, flex, dt, we, 0.45)
 
 			local side = wing.side
-			wing.shoulderWeld.C0 = wing.base
-				* CFrame.new(wing.shoulderPos)
+			wing.shoulderWeld.C0 = CFrame.new(wing.base.Position * sf) * wing.base.Rotation
+				* CFrame.new(wing.shoulderPos * sf)
 				* CFrame.Angles(rx, side * ry, side * rz)
-			wing.elbowWeld.C0 = CFrame.new(wing.elbowPos - wing.shoulderPos)
+			wing.elbowWeld.C0 = CFrame.new((wing.elbowPos - wing.shoulderPos) * sf)
 				* CFrame.Angles(erx, side * ery, side * erz)
 		end
 	end)
@@ -40014,6 +40388,7 @@ local function equip(character)
 	model.Parent = character
 	animate(hum, root, model, wings)
 end
+state.wingsEquip = equip
 
 local env = (getgenv and getgenv()) or _G
 if env.ClientWingsConn then
@@ -40372,6 +40747,25 @@ end
 			return a * (u * u * u) + b * (3 * u * u * t) + c * (3 * u * t * t) + d * (t * t * t)
 		end
 
+		state.makePeerCrystals = function(parent) -- copies of the crystals for another player that has the script
+			local list = {}
+			for n, src in ipairs(crystals) do
+				local model = src.model:Clone()
+				model.Name = "PeerCrystal" .. n
+				model.Parent = parent
+				local anchor = model:FindFirstChild("Anchor")
+				local pieces = {}
+				for i, piece in ipairs(src.pieces) do
+					local part = piece.p:Clone()
+					part.Size, part.Transparency = piece.size, 0
+					part.Parent = parent
+					pieces[i] = { p = part, cf = piece.cf, face = piece.face, size = piece.size }
+				end
+				list[n] = { model = model, anchor = anchor, trail = anchor and anchor:FindFirstChildOfClass("Trail"), pieces = pieces }
+			end
+			return list
+		end
+
 		local shotStep -- defined below
 		local RETURN_TIME = 0.5
 		local run, seenCharge = nil, state.charge
@@ -40598,7 +40992,20 @@ end
 		end)
 
 		local function hideShot()
+			state.gunOut = nil
 			if gun then gun.model.Parent = nil end
+		end
+		state.makePeerGun = function(parent)
+			if not gun then return nil end
+			local m = gun.model:Clone()
+			local alpha, parts = {}, {}
+			for _, g in ipairs(gun.parts) do alpha[g.p] = g.alpha end
+			local src, dst = gun.model:GetDescendants(), m:GetDescendants()
+			for i, d in ipairs(src) do
+				if alpha[d] and dst[i] then parts[#parts + 1] = { p = dst[i], alpha = alpha[d] } end
+			end
+			m.Parent = parent
+			return { model = m, parts = parts, fit = gun.fit, k = -1 }
 		end
 
 		local shot, seenShot = nil, state.shot
@@ -40649,6 +41056,7 @@ end
 						math.rad(cfg.roll) + (1 - grow) * math.pi * 2)
 					local at = (aim - aim.Position) + center - look * (kick * 0.7)
 					gun.model:PivotTo(at * twist * gun.align)
+					state.gunOut = { cf = at * twist * gun.align, scale = gun.fit * length, k = k, t = t }
 					if recolor or not shot.done.colored then
 						shot.done.colored = true
 						local color = flashOn and state.newColor() or Color3.fromHSV((t * 2) % 1, 0.8, 1)
@@ -40656,6 +41064,7 @@ end
 					end
 				else
 					gun.model.Parent = nil
+					state.gunOut = nil
 				end
 			end
 
@@ -40819,13 +41228,14 @@ end
 					end
 				end
 				c.shown = pos
-				local size = 1
+				local size = state.crystalShrink or 1
 				local gunPose = shotPose and shotPose[c.n]
 				if gunPose then
 					pos, size = gunPose.pos or goal, gunPose.size
 					if gunPose.rot then rot = gunPose.rot end
 				end
 				setSize(c, size)
+				c.out, c.outSize = pos, size
 				local carried = state.limbCarry and state.limbCarry[c.n] -- body part held by this crystal
 				if carried and carried.Parent then
 					carried.CFrame = CFrame.new(pos + Vector3.new(0, -0.5, 0)) * CFrame.Angles(t * 7, t * 4, 0)
