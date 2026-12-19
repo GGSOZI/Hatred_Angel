@@ -30811,17 +30811,16 @@ end
 do
 	local TextChatService = game:GetService("TextChatService")
 	local function sysMessage(text)
-		pcall(function()
+		return (pcall(function()
 			if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
 				local tc = TextChatService:FindFirstChild("TextChannels")
 				local ch = tc and tc:FindFirstChild("RBXGeneral")
-				if ch then
-					ch:DisplaySystemMessage(text)
-					return
-				end
+				if not ch then error("chat not ready") end
+				ch:DisplaySystemMessage(text)
+				return
 			end
 			StarterGui:SetCore("ChatMakeSystemMessage", { Text = text, Color = Color3.fromRGB(255, 90, 90) })
-		end)
+		end))
 	end
 	local clearing = false
 	local function onChat(text)
@@ -30830,7 +30829,7 @@ do
 		clearing = true
 		task.defer(function()
 			if genv.YujiMovesetCleanup then pcall(genv.YujiMovesetCleanup) end
-			sysMessage("System and buttons removed.")
+			sysMessage("Script removed. You are back to normal.")
 		end)
 	end
 	track(lp.Chatted:Connect(onChat))
@@ -30839,8 +30838,17 @@ do
 			if msg.TextSource and msg.TextSource.UserId == lp.UserId then onChat(msg.Text) end
 		end))
 	end)
-	task.delay(1.5, function()
-		if genv.YujiMovesetCleanup then sysMessage("Type !clear to remove the system and buttons") end
+	task.spawn(function()
+		local shown = 0
+		for i = 1, 30 do
+			task.wait(i == 1 and 1.5 or 1)
+			if not genv.YujiMovesetCleanup then return end
+			if sysMessage("Type !clear to remove script") then
+				shown += 1
+				if shown >= 2 then return end -- once now and once again after the intro song
+				task.wait(9)
+			end
+		end
 	end)
 end
 
@@ -32166,8 +32174,9 @@ end)()
 	end
 
 	-- send my crystals 10 times per second (only while somebody is near)
+	local sending = true
 	task.spawn(function()
-		while true do
+		while sending do
 			task.wait(0.1)
 			local list = state.crystals
 			if list and state.reg and state.reg.send and lp.Character then
@@ -32385,6 +32394,49 @@ end)()
 		state.hurtUntil = os.clock() + 0.35
 		pcall(function() root.AssemblyLinearVelocity = Vector3.new(ev.v[1], ev.v[2], ev.v[3]) end)
 		pcall(state.fxAt, "ImpactLight", char, root)
+	end
+
+	local function peerCleanup()
+		if env.HatredPeerConn then pcall(function() env.HatredPeerConn:Disconnect() end) env.HatredPeerConn = nil end
+		for uid in pairs(peers) do dropPeer(uid) end
+		for _, o in ipairs(workspace:GetChildren()) do
+			if o.Name:sub(1, 12) == "PeerCrystals" then o:Destroy() end
+		end
+		for _, plr in ipairs(Players:GetPlayers()) do
+			local w = plr.Character and plr.Character:FindFirstChild("ClientWings")
+			if w then w:Destroy() end
+		end
+		for uid, st in pairs(shrinks) do
+			st.token += 1
+			if st.char and st.char.Parent then pcall(setScale, st.char, st.base) end
+			shrinks[uid] = nil
+		end
+		state.crystalShrink = nil
+		state.peerRun, state.gunOut, state.crystalFxSend = nil, nil, nil
+		state.fxAt = plainFxAt
+		if state.reg then
+			state.reg.send = function() end
+			state.reg.events.ha, state.reg.events.hafx, state.reg.events.hafxm = nil, nil, nil
+			state.reg.events.hashrink, state.reg.events.haknock = nil, nil
+		end
+		-- walking / jumping back if an ability was locking them
+		state.moveToken = (state.moveToken or 0) + 1
+		local lock = state.moveSaved
+		state.moveSaved = nil
+		local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")
+		if lock and hum then
+			hum.WalkSpeed, hum.JumpPower, hum.JumpHeight = lock.speed, lock.power, lock.height
+			pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Jumping, true) end)
+		end
+		pcall(function() lp.Character:ScaleTo(1) end)
+		sending = false
+	end
+	local g0 = (getgenv and getgenv()) or _G
+	local prev = g0.YujiMovesetCleanup
+	g0.YujiMovesetCleanup = function()
+		pcall(peerCleanup)
+		if prev then pcall(prev) end
+		g0.YujiMovesetCleanup = nil
 	end
 
 	-- my abilities against other players that have the script
